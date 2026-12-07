@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences
+DELETE,api DELETE /events/:id/join-requests/me,CatchResponseError('cancel join-request HTTP 409'),23

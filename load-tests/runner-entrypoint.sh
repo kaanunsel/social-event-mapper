@@ -19,6 +19,7 @@ SPAWN_RATE=$(meta spawn-rate)
 DURATION=$(meta duration)
 RESULTS_BUCKET=$(meta results-bucket)
 LOCUSTFILE_GCS=$(meta locustfile-gcs)
+TOKENS_GCS=$(meta tokens-gcs 2>/dev/null || true)
 GATEWAY_IP=$(meta gateway-ip 2>/dev/null || true)
 PROCESSES=$(meta processes 2>/dev/null || nproc)
 
@@ -83,6 +84,12 @@ python3 -m venv "${WORKDIR}/venv"
 "${WORKDIR}/venv/bin/pip" install --no-cache-dir locust==2.32.2 google-cloud-storage==2.19.0
 
 gcloud storage cp "${LOCUSTFILE_GCS}" "${WORKDIR}/locustfile.py"
+if [ -n "${TOKENS_GCS}" ]; then
+  gcloud storage cp "${TOKENS_GCS}" "${WORKDIR}/tokens.json"
+  chmod 600 "${WORKDIR}/tokens.json"
+  export LOADTEST_TOKENS_FILE="${WORKDIR}/tokens.json"
+  echo "[$(date -u +%FT%TZ)] Loaded pre-authenticated tokens from ${TOKENS_GCS}"
+fi
 
 "${WORKDIR}/venv/bin/python3" - <<PYEOF
 import json, datetime

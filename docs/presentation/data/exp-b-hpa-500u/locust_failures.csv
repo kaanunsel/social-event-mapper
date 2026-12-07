@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences
+POST,api POST /events/:id/join-request,CatchResponseError('join-request HTTP 500'),1

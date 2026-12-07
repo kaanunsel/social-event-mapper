@@ -1,0 +1,395 @@
+{
+  "nodes": {
+    "sem-db": {
+      "xact_commit": 52345,
+      "xact_rollback": 9438,
+      "blks_read": 2759,
+      "blks_hit": 1886065,
+      "tup_returned": 3301359,
+      "tup_fetched": 2668284,
+      "tup_inserted": 1407,
+      "tup_updated": 27658,
+      "tup_deleted": 12,
+      "cache_hit_ratio_pct": 99.854,
+      "total_table_scans": 202068,
+      "total_table_row_writes": 28703,
+      "is_replica": false,
+      "peak_numbackends": 29,
+      "peak_active_queries": 4,
+      "max_replay_lag_bytes": 40,
+      "table_deltas": {
+        "app_user": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 1395,
+          "idx_tup_fetch": 1395,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event": {
+          "seq_scan": 3358,
+          "seq_tup_read": 100740,
+          "idx_scan": 78089,
+          "idx_tup_fetch": 77911,
+          "n_tup_ins": 0,
+          "n_tup_upd": 7195,
+          "n_tup_del": 0
+        },
+        "join_request": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 18468,
+          "idx_tup_fetch": 18003,
+          "n_tup_ins": 465,
+          "n_tup_upd": 6653,
+          "n_tup_del": 0
+        },
+        "participation": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 89358,
+          "idx_tup_fetch": 2468304,
+          "n_tup_ins": 465,
+          "n_tup_upd": 6730,
+          "n_tup_del": 0
+        },
+        "ticket": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 11400,
+          "idx_tup_fetch": 10005,
+          "n_tup_ins": 465,
+          "n_tup_upd": 6730,
+          "n_tup_del": 0
+        }
+      }
+    },
+    "sem-db-replica-1": {
+      "xact_commit": 204370,
+      "xact_rollback": 0,
+      "blks_read": 14,
+      "blks_hit": 5578283,
+      "tup_returned": 9614965,
+      "tup_fetched": 792602,
+      "tup_inserted": 0,
+      "tup_updated": 0,
+      "tup_deleted": 0,
+      "cache_hit_ratio_pct": 100.0,
+      "total_table_scans": 3953665,
+      "total_table_row_writes": 0,
+      "is_replica": true,
+      "peak_numbackends": 27,
+      "peak_active_queries": 2,
+      "table_deltas": {
+        "app_user": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 569863,
+          "idx_tup_fetch": 569863,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event": {
+          "seq_scan": 35964,
+          "seq_tup_read": 1078920,
+          "idx_scan": 83799,
+          "idx_tup_fetch": 82331,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event_category": {
+          "seq_scan": 1004555,
+          "seq_tup_read": 5768227,
+          "idx_scan": 36296,
+          "idx_tup_fetch": 36296,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event_comment": {
+          "seq_scan": 29317,
+          "seq_tup_read": 58634,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event_constraint": {
+          "seq_scan": 11762,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event_location": {
+          "seq_scan": 59483,
+          "seq_tup_read": 1784490,
+          "idx_scan": 72012,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event_tag": {
+          "seq_scan": 11738,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "favorite_event": {
+          "seq_scan": 992421,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "invitation": {
+          "seq_scan": 11787,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "join_request": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 11787,
+          "idx_tup_fetch": 5683,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "notification": {
+          "seq_scan": 5783,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "participation": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 11787,
+          "idx_tup_fetch": 5688,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "profile": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 12848,
+          "idx_tup_fetch": 12848,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "spatial_ref_sys": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 42,
+          "idx_tup_fetch": 42,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "user_score": {
+          "seq_scan": 992421,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        }
+      }
+    },
+    "sem-db-replica-2": {
+      "xact_commit": 204366,
+      "xact_rollback": 0,
+      "blks_read": 12,
+      "blks_hit": 5602726,
+      "tup_returned": 9662116,
+      "tup_fetched": 792231,
+      "tup_inserted": 0,
+      "tup_updated": 0,
+      "tup_deleted": 0,
+      "cache_hit_ratio_pct": 100.0,
+      "total_table_scans": 3979116,
+      "total_table_row_writes": 0,
+      "is_replica": true,
+      "peak_numbackends": 27,
+      "peak_active_queries": 3,
+      "table_deltas": {
+        "app_user": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 574325,
+          "idx_tup_fetch": 574325,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event": {
+          "seq_scan": 36178,
+          "seq_tup_read": 1085340,
+          "idx_scan": 84109,
+          "idx_tup_fetch": 82605,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event_category": {
+          "seq_scan": 1011308,
+          "seq_tup_read": 5805527,
+          "idx_scan": 36475,
+          "idx_tup_fetch": 36475,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event_comment": {
+          "seq_scan": 29269,
+          "seq_tup_read": 58538,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event_constraint": {
+          "seq_scan": 11706,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event_location": {
+          "seq_scan": 59595,
+          "seq_tup_read": 1787850,
+          "idx_scan": 72428,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "event_tag": {
+          "seq_scan": 11730,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "favorite_event": {
+          "seq_scan": 999173,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "invitation": {
+          "seq_scan": 11681,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "join_request": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 11681,
+          "idx_tup_fetch": 5607,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "notification": {
+          "seq_scan": 5784,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "participation": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 11681,
+          "idx_tup_fetch": 5683,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "profile": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 12784,
+          "idx_tup_fetch": 12784,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "spatial_ref_sys": {
+          "seq_scan": 0,
+          "seq_tup_read": 0,
+          "idx_scan": 36,
+          "idx_tup_fetch": 36,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        },
+        "user_score": {
+          "seq_scan": 999173,
+          "seq_tup_read": 0,
+          "idx_scan": 0,
+          "idx_tup_fetch": 0,
+          "n_tup_ins": 0,
+          "n_tup_upd": 0,
+          "n_tup_del": 0
+        }
+      }
+    }
+  },
+  "read_replica_offload": {
+    "primary_xact_commit": 52345,
+    "replica_1_xact_commit": 204370,
+    "replica_2_xact_commit": 204366,
+    "replica_xact_commit_share_pct": 88.65,
+    "primary_table_scans": 202068,
+    "replica_1_table_scans": 3953665,
+    "replica_2_table_scans": 3979116,
+    "replica_table_scans_share_pct": 97.52,
+    "primary_tup_returned": 3301359,
+    "replica_1_tup_returned": 9614965,
+    "replica_2_tup_returned": 9662116,
+    "replica_tup_returned_share_pct": 85.38,
+    "replica_blks_hit_share_pct": 85.57,
+    "primary_row_writes": 29077,
+    "replica_row_writes": 0,
+    "max_replay_lag_bytes": 40
+  }
+}

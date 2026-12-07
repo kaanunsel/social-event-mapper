@@ -1,0 +1,1586 @@
+[2026-12-07T17:30:53Z] Starting load test run=exp-smoke-40u target=https://socialeventmapper.com users=40 rate=10 duration=90s
+Get:1 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:5 file:/etc/apt/mirrors/debian-security.list Mirrorlist [39 B]
+Hit:2 https://deb.debian.org/debian bookworm InRelease
+Get:3 https://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:4 https://deb.debian.org/debian bookworm-backports InRelease [59.4 kB]
+Get:6 https://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:7 https://packages.cloud.google.com/apt google-compute-engine-bookworm-stable InRelease [1321 B]
+Get:8 https://deb.debian.org/debian-security bookworm-security/main Sources [312 kB]
+Get:9 https://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
+Get:10 https://deb.debian.org/debian-security bookworm-security/main Translation-en [244 kB]
+Hit:11 https://packages.cloud.google.com/apt cloud-sdk-bookworm InRelease
+Fetched 1095 kB in 1s (1849 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+curl is already the newest version (7.88.1-10+deb12u15).
+The following additional packages will be installed:
+  binutils binutils-common binutils-x86-64-linux-gnu build-essential bzip2 cpp
+  cpp-12 dpkg-dev fakeroot fontconfig-config fonts-dejavu-core g++ g++-12 gcc
+  gcc-12 javascript-common libabsl20220623 libalgorithm-diff-perl
+  libalgorithm-diff-xs-perl libalgorithm-merge-perl libaom3 libasan8
+  libatomic1 libavif15 libbinutils libc-dev-bin libc-devtools libc6-dev
+  libcc1-0 libcrypt-dev libctf-nobfd0 libctf0 libdav1d6 libde265-0 libdeflate0
+  libdpkg-perl libexpat1-dev libfakeroot libfile-fcntllock-perl libfontconfig1
+  libgav1-1 libgcc-12-dev libgd3 libgdbm-compat4 libgomp1 libgprofng0 libheif1
+  libisl23 libitm1 libjansson4 libjbig0 libjpeg62-turbo libjs-jquery
+  libjs-sphinxdoc libjs-underscore liblerc4 liblocale-gettext-perl liblsan0
+  libmpc3 libmpfr6 libnsl-dev libnuma1 libperl5.36 libpython3-dev
+  libpython3.11 libpython3.11-dev libquadmath0 librav1e0 libstdc++-12-dev
+  libsvtav1enc1 libtiff6 libtirpc-dev libtsan2 libubsan1 libwebp7 libx11-6
+  libx11-data libx265-199 libxau6 libxcb1 libxdmcp6 libxpm4 libyuv0
+  linux-libc-dev make manpages-dev patch perl perl-modules-5.36 python3-dev
+  python3-distutils python3-lib2to3 python3-pip-whl python3-setuptools
+  python3-setuptools-whl python3-wheel python3.11-dev python3.11-venv
+  rpcsvc-proto zlib1g-dev
+Suggested packages:
+  binutils-doc bzip2-doc cpp-doc gcc-12-locales cpp-12-doc debian-keyring
+  g++-multilib g++-12-multilib gcc-12-doc gcc-multilib autoconf automake
+  libtool flex bison gdb gcc-doc gcc-12-multilib apache2 | lighttpd | httpd
+  glibc-doc git bzr libgd-tools libstdc++-12-doc make-doc ed diffutils-doc
+  perl-doc libterm-readline-gnu-perl | libterm-readline-perl-perl
+  libtap-harness-archive-perl python-setuptools-doc
+The following NEW packages will be installed:
+  binutils binutils-common binutils-x86-64-linux-gnu build-essential bzip2 cpp
+  cpp-12 dpkg-dev fakeroot fontconfig-config fonts-dejavu-core g++ g++-12 gcc
+  gcc-12 javascript-common libabsl20220623 libalgorithm-diff-perl
+  libalgorithm-diff-xs-perl libalgorithm-merge-perl libaom3 libasan8
+  libatomic1 libavif15 libbinutils libc-dev-bin libc-devtools libc6-dev
+  libcc1-0 libcrypt-dev libctf-nobfd0 libctf0 libdav1d6 libde265-0 libdeflate0
+  libdpkg-perl libexpat1-dev libfakeroot libfile-fcntllock-perl libfontconfig1
+  libgav1-1 libgcc-12-dev libgd3 libgdbm-compat4 libgomp1 libgprofng0 libheif1
+  libisl23 libitm1 libjansson4 libjbig0 libjpeg62-turbo libjs-jquery
+  libjs-sphinxdoc libjs-underscore liblerc4 liblocale-gettext-perl liblsan0
+  libmpc3 libmpfr6 libnsl-dev libnuma1 libperl5.36 libpython3-dev
+  libpython3.11 libpython3.11-dev libquadmath0 librav1e0 libstdc++-12-dev
+  libsvtav1enc1 libtiff6 libtirpc-dev libtsan2 libubsan1 libwebp7 libx11-6
+  libx11-data libx265-199 libxau6 libxcb1 libxdmcp6 libxpm4 libyuv0
+  linux-libc-dev make manpages-dev patch perl perl-modules-5.36 python3-dev
+  python3-distutils python3-lib2to3 python3-pip python3-pip-whl
+  python3-setuptools python3-setuptools-whl python3-venv python3-wheel
+  python3.11-dev python3.11-venv rpcsvc-proto zlib1g-dev
+0 upgraded, 102 newly installed, 0 to remove and 0 not upgraded.
+Need to get 102 MB of archives.
+After this operation, 420 MB of additional disk space will be used.
+Get:1 file:/etc/apt/mirrors/debian-security.list Mirrorlist [39 B]
+Get:2 file:/etc/apt/mirrors/debian.list Mirrorlist [30 B]
+Get:3 https://deb.debian.org/debian-security bookworm-security/main amd64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+Get:4 https://deb.debian.org/debian-security bookworm-security/main amd64 libperl5.36 amd64 5.36.0-7+deb12u4 [4208 kB]
+Get:5 https://deb.debian.org/debian-security bookworm-security/main amd64 perl amd64 5.36.0-7+deb12u4 [239 kB]
+Get:6 https://deb.debian.org/debian bookworm/main amd64 libgdbm-compat4 amd64 1.23-3 [48.2 kB]
+Get:7 https://deb.debian.org/debian bookworm/main amd64 liblocale-gettext-perl amd64 1.07-5 [15.4 kB]
+Get:8 https://deb.debian.org/debian bookworm/main amd64 bzip2 amd64 1.0.8-5+b1 [49.8 kB]
+Get:9 https://deb.debian.org/debian bookworm/main amd64 binutils-common amd64 2.40-2 [2487 kB]
+Get:10 https://deb.debian.org/debian bookworm/main amd64 libbinutils amd64 2.40-2 [572 kB]
+Get:11 https://deb.debian.org/debian bookworm/main amd64 libctf-nobfd0 amd64 2.40-2 [153 kB]
+Get:12 https://deb.debian.org/debian bookworm/main amd64 libctf0 amd64 2.40-2 [89.8 kB]
+Get:13 https://deb.debian.org/debian bookworm/main amd64 libgprofng0 amd64 2.40-2 [812 kB]
+Get:14 https://deb.debian.org/debian bookworm/main amd64 libjansson4 amd64 2.14-2 [40.8 kB]
+Get:15 https://deb.debian.org/debian bookworm/main amd64 binutils-x86-64-linux-gnu amd64 2.40-2 [2246 kB]
+Get:16 https://deb.debian.org/debian bookworm/main amd64 binutils amd64 2.40-2 [65.0 kB]
+Get:17 https://deb.debian.org/debian bookworm/main amd64 libc-dev-bin amd64 2.36-9+deb12u14 [48.1 kB]
+Get:18 https://deb.debian.org/debian-security bookworm-security/main amd64 linux-libc-dev amd64 6.1.192-3 [2458 kB]
+Get:19 https://deb.debian.org/debian bookworm/main amd64 libcrypt-dev amd64 1:4.4.33-2 [118 kB]
+Get:20 https://deb.debian.org/debian bookworm/main amd64 libtirpc-dev amd64 1.3.3+ds-1 [191 kB]
+Get:21 https://deb.debian.org/debian bookworm/main amd64 libnsl-dev amd64 1.3.0-2 [66.4 kB]
+Get:22 https://deb.debian.org/debian bookworm/main amd64 rpcsvc-proto amd64 1.4.3-1 [63.3 kB]
+Get:23 https://deb.debian.org/debian bookworm/main amd64 libc6-dev amd64 2.36-9+deb12u14 [1904 kB]
+Get:24 https://deb.debian.org/debian bookworm/main amd64 libisl23 amd64 0.25-1.1 [683 kB]
+Get:25 https://deb.debian.org/debian bookworm/main amd64 libmpfr6 amd64 4.2.0-1 [701 kB]
+Get:26 https://deb.debian.org/debian bookworm/main amd64 libmpc3 amd64 1.3.1-1 [51.5 kB]
+Get:27 https://deb.debian.org/debian bookworm/main amd64 cpp-12 amd64 12.2.0-14+deb12u1 [9768 kB]
+Get:28 https://deb.debian.org/debian bookworm/main amd64 cpp amd64 4:12.2.0-3 [6836 B]
+Get:29 https://deb.debian.org/debian bookworm/main amd64 libcc1-0 amd64 12.2.0-14+deb12u1 [41.7 kB]
+Get:30 https://deb.debian.org/debian bookworm/main amd64 libgomp1 amd64 12.2.0-14+deb12u1 [116 kB]
+Get:31 https://deb.debian.org/debian bookworm/main amd64 libitm1 amd64 12.2.0-14+deb12u1 [26.1 kB]
+Get:32 https://deb.debian.org/debian bookworm/main amd64 libatomic1 amd64 12.2.0-14+deb12u1 [9376 B]
+Get:33 https://deb.debian.org/debian bookworm/main amd64 libasan8 amd64 12.2.0-14+deb12u1 [2193 kB]
+Get:34 https://deb.debian.org/debian bookworm/main amd64 liblsan0 amd64 12.2.0-14+deb12u1 [969 kB]
+Get:35 https://deb.debian.org/debian bookworm/main amd64 libtsan2 amd64 12.2.0-14+deb12u1 [2197 kB]
+Get:36 https://deb.debian.org/debian bookworm/main amd64 libubsan1 amd64 12.2.0-14+deb12u1 [883 kB]
+Get:37 https://deb.debian.org/debian bookworm/main amd64 libquadmath0 amd64 12.2.0-14+deb12u1 [145 kB]
+Get:38 https://deb.debian.org/debian bookworm/main amd64 libgcc-12-dev amd64 12.2.0-14+deb12u1 [2437 kB]
+Get:39 https://deb.debian.org/debian bookworm/main amd64 gcc-12 amd64 12.2.0-14+deb12u1 [19.3 MB]
+Get:40 https://deb.debian.org/debian bookworm/main amd64 gcc amd64 4:12.2.0-3 [5216 B]
+Get:41 https://deb.debian.org/debian bookworm/main amd64 libstdc++-12-dev amd64 12.2.0-14+deb12u1 [2047 kB]
+Get:42 https://deb.debian.org/debian bookworm/main amd64 g++-12 amd64 12.2.0-14+deb12u1 [10.7 MB]
+Get:43 https://deb.debian.org/debian bookworm/main amd64 g++ amd64 4:12.2.0-3 [1356 B]
+Get:44 https://deb.debian.org/debian bookworm/main amd64 make amd64 4.3-4.1 [396 kB]
+Get:45 https://deb.debian.org/debian bookworm/main amd64 libdpkg-perl all 1.21.23 [604 kB]
+Get:46 https://deb.debian.org/debian-security bookworm-security/main amd64 patch amd64 2.7.6-7+deb12u1 [123 kB]
+Get:47 https://deb.debian.org/debian bookworm/main amd64 dpkg-dev all 1.21.23 [1354 kB]
+Get:48 https://deb.debian.org/debian bookworm/main amd64 build-essential amd64 12.9 [7704 B]
+Get:49 https://deb.debian.org/debian bookworm/main amd64 libfakeroot amd64 1.31-1.2 [28.3 kB]
+Get:50 https://deb.debian.org/debian bookworm/main amd64 fakeroot amd64 1.31-1.2 [66.9 kB]
+Get:51 https://deb.debian.org/debian bookworm/main amd64 fonts-dejavu-core all 2.37-6 [1068 kB]
+Get:52 https://deb.debian.org/debian bookworm/main amd64 fontconfig-config amd64 2.14.1-4 [315 kB]
+Get:53 https://deb.debian.org/debian bookworm/main amd64 javascript-common all 11+nmu1 [6260 B]
+Get:54 https://deb.debian.org/debian bookworm/main amd64 libabsl20220623 amd64 20220623.1-1+deb12u2 [391 kB]
+Get:55 https://deb.debian.org/debian bookworm/main amd64 libalgorithm-diff-perl all 1.201-1 [43.3 kB]
+Get:56 https://deb.debian.org/debian bookworm/main amd64 libalgorithm-diff-xs-perl amd64 0.04-8+b1 [11.4 kB]
+Get:57 https://deb.debian.org/debian bookworm/main amd64 libalgorithm-merge-perl all 0.08-5 [11.8 kB]
+Get:58 https://deb.debian.org/debian-security bookworm-security/main amd64 libaom3 amd64 3.6.0-1+deb12u3 [1851 kB]
+Get:59 https://deb.debian.org/debian bookworm/main amd64 libdav1d6 amd64 1.0.0-2+deb12u1 [513 kB]
+Get:60 https://deb.debian.org/debian bookworm/main amd64 libgav1-1 amd64 0.18.0-1+b1 [332 kB]
+Get:61 https://deb.debian.org/debian bookworm/main amd64 librav1e0 amd64 0.5.1-6 [763 kB]
+Get:62 https://deb.debian.org/debian bookworm/main amd64 libsvtav1enc1 amd64 1.4.1+dfsg-1 [2121 kB]
+Get:63 https://deb.debian.org/debian bookworm/main amd64 libjpeg62-turbo amd64 1:2.1.5-2 [166 kB]
+Get:64 https://deb.debian.org/debian bookworm/main amd64 libyuv0 amd64 0.0~git20230123.b2528b0-1 [168 kB]
+Get:65 https://deb.debian.org/debian bookworm/main amd64 libavif15 amd64 0.11.1-1+deb12u1 [94.4 kB]
+Get:66 https://deb.debian.org/debian bookworm/main amd64 libfontconfig1 amd64 2.14.1-4 [386 kB]
+Get:67 https://deb.debian.org/debian-security bookworm-security/main amd64 libde265-0 amd64 1.0.11-1+deb12u4 [187 kB]
+Get:68 https://deb.debian.org/debian bookworm/main amd64 libnuma1 amd64 2.0.16-1 [21.0 kB]
+Get:69 https://deb.debian.org/debian bookworm/main amd64 libx265-199 amd64 3.5-2+b1 [1150 kB]
+Get:70 https://deb.debian.org/debian-security bookworm-security/main amd64 libheif1 amd64 1.15.1-1+deb12u3 [228 kB]
+Get:71 https://deb.debian.org/debian bookworm/main amd64 libdeflate0 amd64 1.14-1 [61.4 kB]
+Get:72 https://deb.debian.org/debian bookworm/main amd64 libjbig0 amd64 2.1-6.1 [31.7 kB]
+Get:73 https://deb.debian.org/debian bookworm/main amd64 liblerc4 amd64 4.0.0+ds-2 [170 kB]
+Get:74 https://deb.debian.org/debian bookworm/main amd64 libwebp7 amd64 1.2.4-0.2+deb12u1 [286 kB]
+Get:75 https://deb.debian.org/debian-security bookworm-security/main amd64 libtiff6 amd64 4.5.0-6+deb12u5 [316 kB]
+Get:76 https://deb.debian.org/debian bookworm/main amd64 libxau6 amd64 1:1.0.9-1 [19.7 kB]
+Get:77 https://deb.debian.org/debian bookworm/main amd64 libxdmcp6 amd64 1:1.1.2-3 [26.3 kB]
+Get:78 https://deb.debian.org/debian bookworm/main amd64 libxcb1 amd64 1.15-1 [144 kB]
+Get:79 https://deb.debian.org/debian bookworm/main amd64 libx11-data all 2:1.8.4-2+deb12u2 [292 kB]
+Get:80 https://deb.debian.org/debian bookworm/main amd64 libx11-6 amd64 2:1.8.4-2+deb12u2 [760 kB]
+Get:81 https://deb.debian.org/debian bookworm/main amd64 libxpm4 amd64 1:3.5.12-1.1+deb12u1 [48.6 kB]
+Get:82 https://deb.debian.org/debian-security bookworm-security/main amd64 libgd3 amd64 2.3.3-9+deb12u1 [124 kB]
+Get:83 https://deb.debian.org/debian bookworm/main amd64 libc-devtools amd64 2.36-9+deb12u14 [55.7 kB]
+Get:84 https://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1-dev amd64 2.5.0-1+deb12u5 [159 kB]
+Get:85 https://deb.debian.org/debian bookworm/main amd64 libfile-fcntllock-perl amd64 0.22-4+b1 [34.8 kB]
+Get:86 https://deb.debian.org/debian bookworm/main amd64 libjs-jquery all 3.6.1+dfsg+~3.5.14-1 [326 kB]
+Get:87 https://deb.debian.org/debian bookworm/main amd64 libjs-underscore all 1.13.4~dfsg+~1.11.4-3 [116 kB]
+Get:88 https://deb.debian.org/debian bookworm/main amd64 libjs-sphinxdoc all 5.3.0-4 [130 kB]
+Get:89 https://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11 amd64 3.11.2-6+deb12u9 [1989 kB]
+Get:90 https://deb.debian.org/debian-security bookworm-security/main amd64 zlib1g-dev amd64 1:1.2.13.dfsg-1+deb12u1 [916 kB]
+Get:91 https://deb.debian.org/debian-security bookworm-security/main amd64 libpython3.11-dev amd64 3.11.2-6+deb12u9 [4739 kB]
+Get:92 https://deb.debian.org/debian bookworm/main amd64 libpython3-dev amd64 3.11.2-1+b1 [9572 B]
+Get:93 https://deb.debian.org/debian bookworm/main amd64 manpages-dev all 6.03-2 [2030 kB]
+Get:94 https://deb.debian.org/debian-security bookworm-security/main amd64 python3.11-dev amd64 3.11.2-6+deb12u9 [619 kB]
+Get:95 https://deb.debian.org/debian bookworm/main amd64 python3-lib2to3 all 3.11.2-3 [76.3 kB]
+Get:96 https://deb.debian.org/debian bookworm/main amd64 python3-distutils all 3.11.2-3 [131 kB]
+Get:97 https://deb.debian.org/debian bookworm/main amd64 python3-dev amd64 3.11.2-1+b1 [26.2 kB]
+Get:98 https://deb.debian.org/debian bookworm/main amd64 python3-setuptools all 66.1.1-1+deb12u2 [522 kB]
+Get:99 https://deb.debian.org/debian bookworm/main amd64 python3-wheel all 0.38.4-2 [30.8 kB]
+Get:100 https://deb.debian.org/debian bookworm/main amd64 python3-pip all 23.0.1+dfsg-1 [1325 kB]
+Get:101 https://deb.debian.org/debian bookworm/main amd64 python3-pip-whl all 23.0.1+dfsg-1 [1717 kB]
+Get:102 https://deb.debian.org/debian bookworm/main amd64 python3-setuptools-whl all 66.1.1-1+deb12u2 [1112 kB]
+Get:103 https://deb.debian.org/debian-security bookworm-security/main amd64 python3.11-venv amd64 3.11.2-6+deb12u9 [5896 B]
+Get:104 https://deb.debian.org/debian bookworm/main amd64 python3-venv amd64 3.11.2-1+b1 [1200 B]
+Preconfiguring packages ...
+Fetched 102 MB in 34s (2985 kB/s)
+Selecting previously unselected package perl-modules-5.36.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 62774 files and directories currently installed.)
+Preparing to unpack .../000-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+Selecting previously unselected package libgdbm-compat4:amd64.
+Preparing to unpack .../001-libgdbm-compat4_1.23-3_amd64.deb ...
+Unpacking libgdbm-compat4:amd64 (1.23-3) ...
+Selecting previously unselected package libperl5.36:amd64.
+Preparing to unpack .../002-libperl5.36_5.36.0-7+deb12u4_amd64.deb ...
+Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../003-perl_5.36.0-7+deb12u4_amd64.deb ...
+Unpacking perl (5.36.0-7+deb12u4) ...
+Selecting previously unselected package liblocale-gettext-perl.
+Preparing to unpack .../004-liblocale-gettext-perl_1.07-5_amd64.deb ...
+Unpacking liblocale-gettext-perl (1.07-5) ...
+Selecting previously unselected package bzip2.
+Preparing to unpack .../005-bzip2_1.0.8-5+b1_amd64.deb ...
+Unpacking bzip2 (1.0.8-5+b1) ...
+Selecting previously unselected package binutils-common:amd64.
+Preparing to unpack .../006-binutils-common_2.40-2_amd64.deb ...
+Unpacking binutils-common:amd64 (2.40-2) ...
+Selecting previously unselected package libbinutils:amd64.
+Preparing to unpack .../007-libbinutils_2.40-2_amd64.deb ...
+Unpacking libbinutils:amd64 (2.40-2) ...
+Selecting previously unselected package libctf-nobfd0:amd64.
+Preparing to unpack .../008-libctf-nobfd0_2.40-2_amd64.deb ...
+Unpacking libctf-nobfd0:amd64 (2.40-2) ...
+Selecting previously unselected package libctf0:amd64.
+Preparing to unpack .../009-libctf0_2.40-2_amd64.deb ...
+Unpacking libctf0:amd64 (2.40-2) ...
+Selecting previously unselected package libgprofng0:amd64.
+Preparing to unpack .../010-libgprofng0_2.40-2_amd64.deb ...
+Unpacking libgprofng0:amd64 (2.40-2) ...
+Selecting previously unselected package libjansson4:amd64.
+Preparing to unpack .../011-libjansson4_2.14-2_amd64.deb ...
+Unpacking libjansson4:amd64 (2.14-2) ...
+Selecting previously unselected package binutils-x86-64-linux-gnu.
+Preparing to unpack .../012-binutils-x86-64-linux-gnu_2.40-2_amd64.deb ...
+Unpacking binutils-x86-64-linux-gnu (2.40-2) ...
+Selecting previously unselected package binutils.
+Preparing to unpack .../013-binutils_2.40-2_amd64.deb ...
+Unpacking binutils (2.40-2) ...
+Selecting previously unselected package libc-dev-bin.
+Preparing to unpack .../014-libc-dev-bin_2.36-9+deb12u14_amd64.deb ...
+Unpacking libc-dev-bin (2.36-9+deb12u14) ...
+Selecting previously unselected package linux-libc-dev:amd64.
+Preparing to unpack .../015-linux-libc-dev_6.1.192-3_amd64.deb ...
+Unpacking linux-libc-dev:amd64 (6.1.192-3) ...
+Selecting previously unselected package libcrypt-dev:amd64.
+Preparing to unpack .../016-libcrypt-dev_1%3a4.4.33-2_amd64.deb ...
+Unpacking libcrypt-dev:amd64 (1:4.4.33-2) ...
+Selecting previously unselected package libtirpc-dev:amd64.
+Preparing to unpack .../017-libtirpc-dev_1.3.3+ds-1_amd64.deb ...
+Unpacking libtirpc-dev:amd64 (1.3.3+ds-1) ...
+Selecting previously unselected package libnsl-dev:amd64.
+Preparing to unpack .../018-libnsl-dev_1.3.0-2_amd64.deb ...
+Unpacking libnsl-dev:amd64 (1.3.0-2) ...
+Selecting previously unselected package rpcsvc-proto.
+Preparing to unpack .../019-rpcsvc-proto_1.4.3-1_amd64.deb ...
+Unpacking rpcsvc-proto (1.4.3-1) ...
+Selecting previously unselected package libc6-dev:amd64.
+Preparing to unpack .../020-libc6-dev_2.36-9+deb12u14_amd64.deb ...
+Unpacking libc6-dev:amd64 (2.36-9+deb12u14) ...
+Selecting previously unselected package libisl23:amd64.
+Preparing to unpack .../021-libisl23_0.25-1.1_amd64.deb ...
+Unpacking libisl23:amd64 (0.25-1.1) ...
+Selecting previously unselected package libmpfr6:amd64.
+Preparing to unpack .../022-libmpfr6_4.2.0-1_amd64.deb ...
+Unpacking libmpfr6:amd64 (4.2.0-1) ...
+Selecting previously unselected package libmpc3:amd64.
+Preparing to unpack .../023-libmpc3_1.3.1-1_amd64.deb ...
+Unpacking libmpc3:amd64 (1.3.1-1) ...
+Selecting previously unselected package cpp-12.
+Preparing to unpack .../024-cpp-12_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking cpp-12 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package cpp.
+Preparing to unpack .../025-cpp_4%3a12.2.0-3_amd64.deb ...
+Unpacking cpp (4:12.2.0-3) ...
+Selecting previously unselected package libcc1-0:amd64.
+Preparing to unpack .../026-libcc1-0_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking libcc1-0:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package libgomp1:amd64.
+Preparing to unpack .../027-libgomp1_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking libgomp1:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package libitm1:amd64.
+Preparing to unpack .../028-libitm1_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking libitm1:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package libatomic1:amd64.
+Preparing to unpack .../029-libatomic1_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking libatomic1:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package libasan8:amd64.
+Preparing to unpack .../030-libasan8_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking libasan8:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package liblsan0:amd64.
+Preparing to unpack .../031-liblsan0_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking liblsan0:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package libtsan2:amd64.
+Preparing to unpack .../032-libtsan2_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking libtsan2:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package libubsan1:amd64.
+Preparing to unpack .../033-libubsan1_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking libubsan1:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package libquadmath0:amd64.
+Preparing to unpack .../034-libquadmath0_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking libquadmath0:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package libgcc-12-dev:amd64.
+Preparing to unpack .../035-libgcc-12-dev_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking libgcc-12-dev:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package gcc-12.
+Preparing to unpack .../036-gcc-12_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking gcc-12 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package gcc.
+Preparing to unpack .../037-gcc_4%3a12.2.0-3_amd64.deb ...
+Unpacking gcc (4:12.2.0-3) ...
+Selecting previously unselected package libstdc++-12-dev:amd64.
+Preparing to unpack .../038-libstdc++-12-dev_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking libstdc++-12-dev:amd64 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package g++-12.
+Preparing to unpack .../039-g++-12_12.2.0-14+deb12u1_amd64.deb ...
+Unpacking g++-12 (12.2.0-14+deb12u1) ...
+Selecting previously unselected package g++.
+Preparing to unpack .../040-g++_4%3a12.2.0-3_amd64.deb ...
+Unpacking g++ (4:12.2.0-3) ...
+Selecting previously unselected package make.
+Preparing to unpack .../041-make_4.3-4.1_amd64.deb ...
+Unpacking make (4.3-4.1) ...
+Selecting previously unselected package libdpkg-perl.
+Preparing to unpack .../042-libdpkg-perl_1.21.23_all.deb ...
+Unpacking libdpkg-perl (1.21.23) ...
+Selecting previously unselected package patch.
+Preparing to unpack .../043-patch_2.7.6-7+deb12u1_amd64.deb ...
+Unpacking patch (2.7.6-7+deb12u1) ...
+Selecting previously unselected package dpkg-dev.
+Preparing to unpack .../044-dpkg-dev_1.21.23_all.deb ...
+Unpacking dpkg-dev (1.21.23) ...
+Selecting previously unselected package build-essential.
+Preparing to unpack .../045-build-essential_12.9_amd64.deb ...
+Unpacking build-essential (12.9) ...
+Selecting previously unselected package libfakeroot:amd64.
+Preparing to unpack .../046-libfakeroot_1.31-1.2_amd64.deb ...
+Unpacking libfakeroot:amd64 (1.31-1.2) ...
+Selecting previously unselected package fakeroot.
+Preparing to unpack .../047-fakeroot_1.31-1.2_amd64.deb ...
+Unpacking fakeroot (1.31-1.2) ...
+Selecting previously unselected package fonts-dejavu-core.
+Preparing to unpack .../048-fonts-dejavu-core_2.37-6_all.deb ...
+Unpacking fonts-dejavu-core (2.37-6) ...
+Selecting previously unselected package fontconfig-config.
+Preparing to unpack .../049-fontconfig-config_2.14.1-4_amd64.deb ...
+Unpacking fontconfig-config (2.14.1-4) ...
+Selecting previously unselected package javascript-common.
+Preparing to unpack .../050-javascript-common_11+nmu1_all.deb ...
+Unpacking javascript-common (11+nmu1) ...
+Selecting previously unselected package libabsl20220623:amd64.
+Preparing to unpack .../051-libabsl20220623_20220623.1-1+deb12u2_amd64.deb ...
+Unpacking libabsl20220623:amd64 (20220623.1-1+deb12u2) ...
+Selecting previously unselected package libalgorithm-diff-perl.
+Preparing to unpack .../052-libalgorithm-diff-perl_1.201-1_all.deb ...
+Unpacking libalgorithm-diff-perl (1.201-1) ...
+Selecting previously unselected package libalgorithm-diff-xs-perl:amd64.
+Preparing to unpack .../053-libalgorithm-diff-xs-perl_0.04-8+b1_amd64.deb ...
+Unpacking libalgorithm-diff-xs-perl:amd64 (0.04-8+b1) ...
+Selecting previously unselected package libalgorithm-merge-perl.
+Preparing to unpack .../054-libalgorithm-merge-perl_0.08-5_all.deb ...
+Unpacking libalgorithm-merge-perl (0.08-5) ...
+Selecting previously unselected package libaom3:amd64.
+Preparing to unpack .../055-libaom3_3.6.0-1+deb12u3_amd64.deb ...
+Unpacking libaom3:amd64 (3.6.0-1+deb12u3) ...
+Selecting previously unselected package libdav1d6:amd64.
+Preparing to unpack .../056-libdav1d6_1.0.0-2+deb12u1_amd64.deb ...
+Unpacking libdav1d6:amd64 (1.0.0-2+deb12u1) ...
+Selecting previously unselected package libgav1-1:amd64.
+Preparing to unpack .../057-libgav1-1_0.18.0-1+b1_amd64.deb ...
+Unpacking libgav1-1:amd64 (0.18.0-1+b1) ...
+Selecting previously unselected package librav1e0:amd64.
+Preparing to unpack .../058-librav1e0_0.5.1-6_amd64.deb ...
+Unpacking librav1e0:amd64 (0.5.1-6) ...
+Selecting previously unselected package libsvtav1enc1:amd64.
+Preparing to unpack .../059-libsvtav1enc1_1.4.1+dfsg-1_amd64.deb ...
+Unpacking libsvtav1enc1:amd64 (1.4.1+dfsg-1) ...
+Selecting previously unselected package libjpeg62-turbo:amd64.
+Preparing to unpack .../060-libjpeg62-turbo_1%3a2.1.5-2_amd64.deb ...
+Unpacking libjpeg62-turbo:amd64 (1:2.1.5-2) ...
+Selecting previously unselected package libyuv0:amd64.
+Preparing to unpack .../061-libyuv0_0.0~git20230123.b2528b0-1_amd64.deb ...
+Unpacking libyuv0:amd64 (0.0~git20230123.b2528b0-1) ...
+Selecting previously unselected package libavif15:amd64.
+Preparing to unpack .../062-libavif15_0.11.1-1+deb12u1_amd64.deb ...
+Unpacking libavif15:amd64 (0.11.1-1+deb12u1) ...
+Selecting previously unselected package libfontconfig1:amd64.
+Preparing to unpack .../063-libfontconfig1_2.14.1-4_amd64.deb ...
+Unpacking libfontconfig1:amd64 (2.14.1-4) ...
+Selecting previously unselected package libde265-0:amd64.
+Preparing to unpack .../064-libde265-0_1.0.11-1+deb12u4_amd64.deb ...
+Unpacking libde265-0:amd64 (1.0.11-1+deb12u4) ...
+Selecting previously unselected package libnuma1:amd64.
+Preparing to unpack .../065-libnuma1_2.0.16-1_amd64.deb ...
+Unpacking libnuma1:amd64 (2.0.16-1) ...
+Selecting previously unselected package libx265-199:amd64.
+Preparing to unpack .../066-libx265-199_3.5-2+b1_amd64.deb ...
+Unpacking libx265-199:amd64 (3.5-2+b1) ...
+Selecting previously unselected package libheif1:amd64.
+Preparing to unpack .../067-libheif1_1.15.1-1+deb12u3_amd64.deb ...
+Unpacking libheif1:amd64 (1.15.1-1+deb12u3) ...
+Selecting previously unselected package libdeflate0:amd64.
+Preparing to unpack .../068-libdeflate0_1.14-1_amd64.deb ...
+Unpacking libdeflate0:amd64 (1.14-1) ...
+Selecting previously unselected package libjbig0:amd64.
+Preparing to unpack .../069-libjbig0_2.1-6.1_amd64.deb ...
+Unpacking libjbig0:amd64 (2.1-6.1) ...
+Selecting previously unselected package liblerc4:amd64.
+Preparing to unpack .../070-liblerc4_4.0.0+ds-2_amd64.deb ...
+Unpacking liblerc4:amd64 (4.0.0+ds-2) ...
+Selecting previously unselected package libwebp7:amd64.
+Preparing to unpack .../071-libwebp7_1.2.4-0.2+deb12u1_amd64.deb ...
+Unpacking libwebp7:amd64 (1.2.4-0.2+deb12u1) ...
+Selecting previously unselected package libtiff6:amd64.
+Preparing to unpack .../072-libtiff6_4.5.0-6+deb12u5_amd64.deb ...
+Unpacking libtiff6:amd64 (4.5.0-6+deb12u5) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../073-libxau6_1%3a1.0.9-1_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.9-1) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../074-libxdmcp6_1%3a1.1.2-3_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.2-3) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../075-libxcb1_1.15-1_amd64.deb ...
+Unpacking libxcb1:amd64 (1.15-1) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../076-libx11-data_2%3a1.8.4-2+deb12u2_all.deb ...
+Unpacking libx11-data (2:1.8.4-2+deb12u2) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../077-libx11-6_2%3a1.8.4-2+deb12u2_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.8.4-2+deb12u2) ...
+Selecting previously unselected package libxpm4:amd64.
+Preparing to unpack .../078-libxpm4_1%3a3.5.12-1.1+deb12u1_amd64.deb ...
+Unpacking libxpm4:amd64 (1:3.5.12-1.1+deb12u1) ...
+Selecting previously unselected package libgd3:amd64.
+Preparing to unpack .../079-libgd3_2.3.3-9+deb12u1_amd64.deb ...
+Unpacking libgd3:amd64 (2.3.3-9+deb12u1) ...
+Selecting previously unselected package libc-devtools.
+Preparing to unpack .../080-libc-devtools_2.36-9+deb12u14_amd64.deb ...
+Unpacking libc-devtools (2.36-9+deb12u14) ...
+Selecting previously unselected package libexpat1-dev:amd64.
+Preparing to unpack .../081-libexpat1-dev_2.5.0-1+deb12u5_amd64.deb ...
+Unpacking libexpat1-dev:amd64 (2.5.0-1+deb12u5) ...
+Selecting previously unselected package libfile-fcntllock-perl.
+Preparing to unpack .../082-libfile-fcntllock-perl_0.22-4+b1_amd64.deb ...
+Unpacking libfile-fcntllock-perl (0.22-4+b1) ...
+Selecting previously unselected package libjs-jquery.
+Preparing to unpack .../083-libjs-jquery_3.6.1+dfsg+~3.5.14-1_all.deb ...
+Unpacking libjs-jquery (3.6.1+dfsg+~3.5.14-1) ...
+Selecting previously unselected package libjs-underscore.
+Preparing to unpack .../084-libjs-underscore_1.13.4~dfsg+~1.11.4-3_all.deb ...
+Unpacking libjs-underscore (1.13.4~dfsg+~1.11.4-3) ...
+Selecting previously unselected package libjs-sphinxdoc.
+Preparing to unpack .../085-libjs-sphinxdoc_5.3.0-4_all.deb ...
+Unpacking libjs-sphinxdoc (5.3.0-4) ...
+Selecting previously unselected package libpython3.11:amd64.
+Preparing to unpack .../086-libpython3.11_3.11.2-6+deb12u9_amd64.deb ...
+Unpacking libpython3.11:amd64 (3.11.2-6+deb12u9) ...
+Selecting previously unselected package zlib1g-dev:amd64.
+Preparing to unpack .../087-zlib1g-dev_1%3a1.2.13.dfsg-1+deb12u1_amd64.deb ...
+Unpacking zlib1g-dev:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+Selecting previously unselected package libpython3.11-dev:amd64.
+Preparing to unpack .../088-libpython3.11-dev_3.11.2-6+deb12u9_amd64.deb ...
+Unpacking libpython3.11-dev:amd64 (3.11.2-6+deb12u9) ...
+Selecting previously unselected package libpython3-dev:amd64.
+Preparing to unpack .../089-libpython3-dev_3.11.2-1+b1_amd64.deb ...
+Unpacking libpython3-dev:amd64 (3.11.2-1+b1) ...
+Selecting previously unselected package manpages-dev.
+Preparing to unpack .../090-manpages-dev_6.03-2_all.deb ...
+Unpacking manpages-dev (6.03-2) ...
+Selecting previously unselected package python3.11-dev.
+Preparing to unpack .../091-python3.11-dev_3.11.2-6+deb12u9_amd64.deb ...
+Unpacking python3.11-dev (3.11.2-6+deb12u9) ...
+Selecting previously unselected package python3-lib2to3.
+Preparing to unpack .../092-python3-lib2to3_3.11.2-3_all.deb ...
+Unpacking python3-lib2to3 (3.11.2-3) ...
+Selecting previously unselected package python3-distutils.
+Preparing to unpack .../093-python3-distutils_3.11.2-3_all.deb ...
+Unpacking python3-distutils (3.11.2-3) ...
+Selecting previously unselected package python3-dev.
+Preparing to unpack .../094-python3-dev_3.11.2-1+b1_amd64.deb ...
+Unpacking python3-dev (3.11.2-1+b1) ...
+Selecting previously unselected package python3-setuptools.
+Preparing to unpack .../095-python3-setuptools_66.1.1-1+deb12u2_all.deb ...
+Unpacking python3-setuptools (66.1.1-1+deb12u2) ...
+Selecting previously unselected package python3-wheel.
+Preparing to unpack .../096-python3-wheel_0.38.4-2_all.deb ...
+Unpacking python3-wheel (0.38.4-2) ...
+Selecting previously unselected package python3-pip.
+Preparing to unpack .../097-python3-pip_23.0.1+dfsg-1_all.deb ...
+Unpacking python3-pip (23.0.1+dfsg-1) ...
+Selecting previously unselected package python3-pip-whl.
+Preparing to unpack .../098-python3-pip-whl_23.0.1+dfsg-1_all.deb ...
+Unpacking python3-pip-whl (23.0.1+dfsg-1) ...
+Selecting previously unselected package python3-setuptools-whl.
+Preparing to unpack .../099-python3-setuptools-whl_66.1.1-1+deb12u2_all.deb ...
+Unpacking python3-setuptools-whl (66.1.1-1+deb12u2) ...
+Selecting previously unselected package python3.11-venv.
+Preparing to unpack .../100-python3.11-venv_3.11.2-6+deb12u9_amd64.deb ...
+Unpacking python3.11-venv (3.11.2-6+deb12u9) ...
+Selecting previously unselected package python3-venv.
+Preparing to unpack .../101-python3-venv_3.11.2-1+b1_amd64.deb ...
+Unpacking python3-venv (3.11.2-1+b1) ...
+Setting up javascript-common (11+nmu1) ...
+Setting up libaom3:amd64 (3.6.0-1+deb12u3) ...
+Setting up manpages-dev (6.03-2) ...
+Setting up libabsl20220623:amd64 (20220623.1-1+deb12u2) ...
+Setting up libxau6:amd64 (1:1.0.9-1) ...
+Setting up libxdmcp6:amd64 (1:1.1.2-3) ...
+Setting up python3-setuptools-whl (66.1.1-1+deb12u2) ...
+Setting up libxcb1:amd64 (1.15-1) ...
+Setting up liblerc4:amd64 (4.0.0+ds-2) ...
+Setting up libpython3.11:amd64 (3.11.2-6+deb12u9) ...
+Setting up python3-pip-whl (23.0.1+dfsg-1) ...
+Setting up binutils-common:amd64 (2.40-2) ...
+Setting up libdeflate0:amd64 (1.14-1) ...
+Setting up linux-libc-dev:amd64 (6.1.192-3) ...
+Setting up libctf-nobfd0:amd64 (2.40-2) ...
+Setting up libsvtav1enc1:amd64 (1.4.1+dfsg-1) ...
+Setting up libgomp1:amd64 (12.2.0-14+deb12u1) ...
+Setting up bzip2 (1.0.8-5+b1) ...
+Setting up libjbig0:amd64 (2.1-6.1) ...
+Setting up librav1e0:amd64 (0.5.1-6) ...
+Setting up libfakeroot:amd64 (1.31-1.2) ...
+Setting up libjansson4:amd64 (2.14-2) ...
+Setting up fakeroot (1.31-1.2) ...
+update-alternatives: using /usr/bin/fakeroot-sysv to provide /usr/bin/fakeroot (fakeroot) in auto mode
+Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+Setting up libtirpc-dev:amd64 (1.3.3+ds-1) ...
+Setting up rpcsvc-proto (1.4.3-1) ...
+Setting up libjpeg62-turbo:amd64 (1:2.1.5-2) ...
+Setting up libx11-data (2:1.8.4-2+deb12u2) ...
+Setting up make (4.3-4.1) ...
+Setting up libmpfr6:amd64 (4.2.0-1) ...
+Setting up libquadmath0:amd64 (12.2.0-14+deb12u1) ...
+Setting up libmpc3:amd64 (1.3.1-1) ...
+Setting up libatomic1:amd64 (12.2.0-14+deb12u1) ...
+Setting up patch (2.7.6-7+deb12u1) ...
+Setting up fonts-dejavu-core (2.37-6) ...
+Setting up libgdbm-compat4:amd64 (1.23-3) ...
+Setting up libgav1-1:amd64 (0.18.0-1+b1) ...
+Setting up libdav1d6:amd64 (1.0.0-2+deb12u1) ...
+Setting up libwebp7:amd64 (1.2.4-0.2+deb12u1) ...
+Setting up libubsan1:amd64 (12.2.0-14+deb12u1) ...
+Setting up libnuma1:amd64 (2.0.16-1) ...
+Setting up libnsl-dev:amd64 (1.3.0-2) ...
+Setting up libcrypt-dev:amd64 (1:4.4.33-2) ...
+Setting up libtiff6:amd64 (4.5.0-6+deb12u5) ...
+Setting up libasan8:amd64 (12.2.0-14+deb12u1) ...
+Setting up libx11-6:amd64 (2:1.8.4-2+deb12u2) ...
+Setting up libtsan2:amd64 (12.2.0-14+deb12u1) ...
+Setting up libjs-jquery (3.6.1+dfsg+~3.5.14-1) ...
+Setting up libbinutils:amd64 (2.40-2) ...
+Setting up libisl23:amd64 (0.25-1.1) ...
+Setting up libde265-0:amd64 (1.0.11-1+deb12u4) ...
+Setting up libc-dev-bin (2.36-9+deb12u14) ...
+Setting up python3-lib2to3 (3.11.2-3) ...
+Setting up libyuv0:amd64 (0.0~git20230123.b2528b0-1) ...
+Setting up libcc1-0:amd64 (12.2.0-14+deb12u1) ...
+Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+Setting up liblocale-gettext-perl (1.07-5) ...
+Setting up liblsan0:amd64 (12.2.0-14+deb12u1) ...
+Setting up libitm1:amd64 (12.2.0-14+deb12u1) ...
+Setting up libjs-underscore (1.13.4~dfsg+~1.11.4-3) ...
+Setting up libctf0:amd64 (2.40-2) ...
+Setting up python3-distutils (3.11.2-3) ...
+Setting up cpp-12 (12.2.0-14+deb12u1) ...
+Setting up python3-setuptools (66.1.1-1+deb12u2) ...
+Setting up libxpm4:amd64 (1:3.5.12-1.1+deb12u1) ...
+Setting up libavif15:amd64 (0.11.1-1+deb12u1) ...
+Setting up fontconfig-config (2.14.1-4) ...
+Setting up python3-wheel (0.38.4-2) ...
+Setting up perl (5.36.0-7+deb12u4) ...
+Setting up libgprofng0:amd64 (2.40-2) ...
+Setting up python3.11-venv (3.11.2-6+deb12u9) ...
+Setting up libgcc-12-dev:amd64 (12.2.0-14+deb12u1) ...
+Setting up python3-pip (23.0.1+dfsg-1) ...
+Setting up libjs-sphinxdoc (5.3.0-4) ...
+Setting up libdpkg-perl (1.21.23) ...
+Setting up libx265-199:amd64 (3.5-2+b1) ...
+Setting up cpp (4:12.2.0-3) ...
+Setting up libc6-dev:amd64 (2.36-9+deb12u14) ...
+Setting up binutils-x86-64-linux-gnu (2.40-2) ...
+Setting up libstdc++-12-dev:amd64 (12.2.0-14+deb12u1) ...
+Setting up libfile-fcntllock-perl (0.22-4+b1) ...
+Setting up libalgorithm-diff-perl (1.201-1) ...
+Setting up libheif1:amd64 (1.15.1-1+deb12u3) ...
+Setting up binutils (2.40-2) ...
+Setting up dpkg-dev (1.21.23) ...
+Setting up libexpat1-dev:amd64 (2.5.0-1+deb12u5) ...
+Setting up python3-venv (3.11.2-1+b1) ...
+Setting up gcc-12 (12.2.0-14+deb12u1) ...
+Setting up zlib1g-dev:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+Setting up libalgorithm-diff-xs-perl:amd64 (0.04-8+b1) ...
+Setting up libalgorithm-merge-perl (0.08-5) ...
+Setting up g++-12 (12.2.0-14+deb12u1) ...
+Setting up gcc (4:12.2.0-3) ...
+Setting up libpython3.11-dev:amd64 (3.11.2-6+deb12u9) ...
+Setting up g++ (4:12.2.0-3) ...
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+Setting up build-essential (12.9) ...
+Setting up libpython3-dev:amd64 (3.11.2-1+b1) ...
+Setting up python3.11-dev (3.11.2-6+deb12u9) ...
+Setting up python3-dev (3.11.2-1+b1) ...
+Processing triggers for sgml-base (1.31) ...
+Setting up libfontconfig1:amd64 (2.14.1-4) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+Processing triggers for man-db (2.11.2-2) ...
+Setting up libgd3:amd64 (2.3.3-9+deb12u1) ...
+Setting up libc-devtools (2.36-9+deb12u14) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+Collecting locust==2.32.2
+  Downloading locust-2.32.2-py3-none-any.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 13.8 MB/s eta 0:00:00
+Collecting google-cloud-storage==2.19.0
+  Downloading google_cloud_storage-2.19.0-py2.py3-none-any.whl (131 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 131.8/131.8 kB 28.1 MB/s eta 0:00:00
+Collecting ConfigArgParse>=1.5.5
+  Downloading configargparse-1.10.2-py3-none-any.whl (49 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 49.7/49.7 kB 143.3 MB/s eta 0:00:00
+Collecting Flask-Cors>=3.0.10
+  Downloading flask_cors-6.0.5-py3-none-any.whl (16 kB)
+Collecting Flask-Login>=0.6.3
+  Downloading Flask_Login-0.6.3-py3-none-any.whl (17 kB)
+Collecting Werkzeug>=2.0.0
+  Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 26.2 MB/s eta 0:00:00
+Collecting flask>=2.0.0
+  Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 58.4 MB/s eta 0:00:00
+Collecting gevent>=22.10.2
+  Downloading gevent-26.9.0-cp311-cp311-manylinux_2_28_x86_64.whl (2.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 31.4 MB/s eta 0:00:00
+Collecting geventhttpclient>=2.3.1
+  Downloading geventhttpclient-2.6.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (163 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 163.4/163.4 kB 116.8 MB/s eta 0:00:00
+Collecting msgpack>=1.0.0
+  Downloading msgpack-1.2.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (480 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 480.2/480.2 kB 55.7 MB/s eta 0:00:00
+Collecting psutil>=5.9.1
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 175.6 MB/s eta 0:00:00
+Collecting pyzmq>=25.0.0
+  Downloading pyzmq-27.3.0-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (875 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 875.0/875.0 kB 55.6 MB/s eta 0:00:00
+Collecting requests>=2.32.2
+  Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 225.6 MB/s eta 0:00:00
+Collecting google-auth<3.0dev,>=2.26.1
+  Downloading google_auth-2.63.3-py3-none-any.whl (275 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 275.5/275.5 kB 104.3 MB/s eta 0:00:00
+Collecting google-api-core<3.0.0dev,>=2.15.0
+  Downloading google_api_core-2.45.0-py3-none-any.whl (235 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 235.6/235.6 kB 116.4 MB/s eta 0:00:00
+Collecting google-cloud-core<3.0dev,>=2.3.0
+  Downloading google_cloud_core-2.8.0-py3-none-any.whl (31 kB)
+Collecting google-resumable-media>=2.7.2
+  Downloading google_resumable_media-2.11.0-py3-none-any.whl (81 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 81.5/81.5 kB 273.0 MB/s eta 0:00:00
+Collecting google-crc32c<2.0dev,>=1.0
+  Downloading google_crc32c-1.9.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (38 kB)
+Collecting blinker>=1.9.0
+  Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Collecting click>=8.1.3
+  Downloading click-8.5.1-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 297.4 MB/s eta 0:00:00
+Collecting itsdangerous>=2.2.0
+  Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Collecting jinja2>=3.1.2
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 262.8 MB/s eta 0:00:00
+Collecting markupsafe>=2.1.1
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Collecting greenlet>=3.2.2
+  Downloading greenlet-3.5.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (624 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 624.4/624.4 kB 59.9 MB/s eta 0:00:00
+Collecting zope.event
+  Downloading zope_event-6.2-py3-none-any.whl (6.5 kB)
+Collecting zope.interface
+  Downloading zope_interface-8.7-cp311-cp311-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (276 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 276.2/276.2 kB 145.9 MB/s eta 0:00:00
+Collecting certifi
+  Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 239.1 MB/s eta 0:00:00
+Collecting brotli
+  Downloading brotli-1.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 66.1 MB/s eta 0:00:00
+Collecting googleapis-common-protos<2.0.0,>=1.69.2
+  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 307.7/307.7 kB 111.3 MB/s eta 0:00:00
+Collecting protobuf<8.0.0,>=6.33.5
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 214.2 MB/s eta 0:00:00
+Collecting proto-plus<2.0.0,>=1.26.1
+  Downloading proto_plus-1.29.0-py3-none-any.whl (50 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.8/50.8 kB 178.4 MB/s eta 0:00:00
+Collecting opentelemetry-api<2.0.0,>=1.44.0
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.4/65.4 kB 249.2 MB/s eta 0:00:00
+Collecting pyasn1-modules>=0.2.1
+  Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.3/181.3 kB 273.4 MB/s eta 0:00:00
+Collecting cryptography>=38.0.3
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 86.8 MB/s eta 0:00:00
+Collecting charset_normalizer<4,>=2
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 263.8 MB/s eta 0:00:00
+Collecting idna<4,>=2.5
+  Downloading idna-3.21-py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 188.7 MB/s eta 0:00:00
+Collecting urllib3<3,>=1.26
+  Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 225.7 MB/s eta 0:00:00
+Collecting cffi>=2.0.0
+  Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.8/217.8 kB 286.2 MB/s eta 0:00:00
+Collecting typing-extensions>=4.5.0
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 224.3 MB/s eta 0:00:00
+Collecting pyasn1<0.7.0,>=0.6.1
+  Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 84.8/84.8 kB 234.0 MB/s eta 0:00:00
+Collecting pycparser
+  Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.6/62.6 kB 204.2 MB/s eta 0:00:00
+Installing collected packages: brotli, zope.interface, zope.event, urllib3, typing-extensions, pyzmq, pycparser, pyasn1, psutil, protobuf, msgpack, markupsafe, itsdangerous, idna, greenlet, google-crc32c, ConfigArgParse, click, charset_normalizer, certifi, blinker, Werkzeug, requests, pyasn1-modules, proto-plus, opentelemetry-api, jinja2, googleapis-common-protos, google-resumable-media, gevent, cffi, geventhttpclient, flask, cryptography, google-auth, Flask-Login, Flask-Cors, locust, google-api-core, google-cloud-core, google-cloud-storage
+Successfully installed ConfigArgParse-1.10.2 Flask-Cors-6.0.5 Flask-Login-0.6.3 Werkzeug-3.1.9 blinker-1.9.0 brotli-1.2.1 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cryptography-51.0.1 flask-3.1.3 gevent-26.9.0 geventhttpclient-2.6.2 google-api-core-2.45.0 google-auth-2.63.3 google-cloud-core-2.8.0 google-cloud-storage-2.19.0 google-crc32c-1.9.1 google-resumable-media-2.11.0 googleapis-common-protos-1.76.0 greenlet-3.5.6 idna-3.21 itsdangerous-2.2.0 jinja2-3.1.6 locust-2.32.2 markupsafe-3.0.4 msgpack-1.2.4 opentelemetry-api-1.46.1 proto-plus-1.29.0 protobuf-7.36.2 psutil-7.2.2 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pyzmq-27.3.0 requests-2.34.2 typing-extensions-4.16.0 urllib3-2.8.0 zope.event-6.2 zope.interface-8.7
+Copying gs://sem-test-results-project-72f15835-9e20-4691-877/scripts/locustfile.py to file:///opt/sem-loadtest/locustfile.py
+  
+
+Copying gs://sem-test-results-project-72f15835-9e20-4691-877/scripts/loadtest_tokens.json to file:///opt/sem-loadtest/tokens.json
+  
+
+[2026-12-07T17:32:03Z] Loaded pre-authenticated tokens from gs://sem-test-results-project-72f15835-9e20-4691-877/scripts/loadtest_tokens.json
+[2026-12-07T17:32:03Z] Launching Locust headless...
+[2026-12-07 17:32:04,267] sem-locust-exp-smoke-40u/INFO/locust.main: Starting Locust 2.32.2
+[2026-12-07 17:32:04,297] sem-locust-exp-smoke-40u/INFO/root: Waiting for workers to be ready, 0 of 4 connected
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                         0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+
+[2026-12-07 17:32:04,300] sem-locust-exp-smoke-40u/INFO/locust.runners: sem-locust-exp-smoke-40u_7da89523204a4f29a12cbe71f93b3705 (index 0) reported as ready. 1 workers connected.
+[2026-12-07 17:32:04,301] sem-locust-exp-smoke-40u/INFO/locust.runners: sem-locust-exp-smoke-40u_3ce797bdf09048cbae53c91d53628fe6 (index 1) reported as ready. 2 workers connected.
+[2026-12-07 17:32:04,479] sem-locust-exp-smoke-40u/INFO/locust.runners: sem-locust-exp-smoke-40u_a0550391342941488548ac709fcc6734 (index 2) reported as ready. 3 workers connected.
+[2026-12-07 17:32:04,480] sem-locust-exp-smoke-40u/INFO/locust.runners: sem-locust-exp-smoke-40u_310b5472c005472f8a4ffc90999da142 (index 3) reported as ready. 4 workers connected.
+[2026-12-07 17:32:05,299] sem-locust-exp-smoke-40u/INFO/locust.main: Run time limit set to 90 seconds
+[2026-12-07 17:32:05,299] sem-locust-exp-smoke-40u/INFO/locust.runners: Sending spawn jobs of 40 users at 10.00 spawn rate to 4 ready workers
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                         0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      api GET /categories                                                                2     0(0.00%) |      5       5       6      5 |    0.00        0.00
+GET      api GET /events (discover)                                                        20     0(0.00%) |     78       7     313     10 |    0.00        0.00
+GET      api GET /events/:id (detail)                                                       5     0(0.00%) |    117      12     485     36 |    0.00        0.00
+GET      api GET /events/:id/comments                                                       3     0(0.00%) |     12       9      15     14 |    0.00        0.00
+GET      api GET /me/notifications                                                          1     0(0.00%) |     10      10      10     10 |    0.00        0.00
+POST     api POST /events/:id/join                                                          1     0(0.00%) |     26      26      26     26 |    0.00        0.00
+POST     api POST /events/:id/join-request                                                  2     0(0.00%) |     11      11      12     11 |    0.00        0.00
+GET      web GET /                                                                         20     0(0.00%) |     92       3     273     76 |    0.00        0.00
+GET      web GET /api/docs/                                                                 4     0(0.00%) |     31       3     109      5 |    0.00        0.00
+GET      web GET /assets/app.css                                                            6     0(0.00%) |     58       5     208      6 |    0.00        0.00
+GET      web GET /assets/app.js                                                             1     0(0.00%) |     12      12      12     12 |    0.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        65     0(0.00%) |     70       3     485     12 |    0.00        0.00
+
+[2026-12-07 17:32:08,630] sem-locust-exp-smoke-40u/INFO/locust.runners: All users spawned: {"AuthenticatedEventUser": 25, "BrowserGuestUser": 15} (40 total users)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      api GET /categories                                                                2     0(0.00%) |      5       5       6      5 |    0.00        0.00
+GET      api GET /events (discover)                                                        20     0(0.00%) |     78       7     313     10 |    0.00        0.00
+GET      api GET /events/:id (detail)                                                       5     0(0.00%) |    117      12     485     36 |    0.00        0.00
+GET      api GET /events/:id/comments                                                       3     0(0.00%) |     12       9      15     14 |    0.00        0.00
+GET      api GET /me/notifications                                                          1     0(0.00%) |     10      10      10     10 |    0.00        0.00
+POST     api POST /events/:id/join                                                          1     0(0.00%) |     26      26      26     26 |    0.00        0.00
+POST     api POST /events/:id/join-request                                                  2     0(0.00%) |     11      11      12     11 |    0.00        0.00
+GET      web GET /                                                                         20     0(0.00%) |     92       3     273     76 |    0.00        0.00
+GET      web GET /api/docs/                                                                 4     0(0.00%) |     31       3     109      5 |    0.00        0.00
+GET      web GET /assets/app.css                                                            6     0(0.00%) |     58       5     208      6 |    0.00        0.00
+GET      web GET /assets/app.js                                                             1     0(0.00%) |     12      12      12     12 |    0.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        65     0(0.00%) |     70       3     485     12 |    0.00        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      api GET /categories                                                               17     0(0.00%) |      5       3       7      5 |    0.67        0.00
+GET      api GET /events (discover)                                                        88     0(0.00%) |     63       5     313      9 |   12.00        0.00
+GET      api GET /events/:id (detail)                                                      30     0(0.00%) |     49       8     504     13 |    3.67        0.00
+GET      api GET /events/:id/comments                                                      22     0(0.00%) |      9       6      15      8 |    1.67        0.00
+GET      api GET /me/notifications                                                         14     0(0.00%) |     13       6      64      9 |    0.67        0.00
+POST     api POST /events/:id/join                                                          9     0(0.00%) |     14       9      26     13 |    1.00        0.00
+POST     api POST /events/:id/join-request                                                 12     0(0.00%) |      9       7      12      9 |    0.67        0.00
+GET      web GET /                                                                         54     0(0.00%) |     38       2     273      4 |    7.00        0.00
+GET      web GET /api/docs/                                                                16     0(0.00%) |     31       2     206      5 |    2.00        0.00
+GET      web GET /assets/app.css                                                           34     0(0.00%) |     22       4     208      6 |    4.00        0.00
+GET      web GET /assets/app.js                                                             7     0(0.00%) |     93       7     504     12 |    1.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       303     0(0.00%) |     38       2     504      9 |   34.33        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            1     0(0.00%) |      9       9       9      9 |    0.00        0.00
+GET      api GET /categories                                                               26     0(0.00%) |      4       3       7      5 |    3.17        0.00
+GET      api GET /events (discover)                                                       161     0(0.00%) |     37       5     313      8 |   15.67        0.00
+GET      api GET /events/:id (detail)                                                      60     0(0.00%) |     28       5     504      9 |    5.33        0.00
+GET      api GET /events/:id/comments                                                      43     0(0.00%) |      8       6      15      7 |    4.17        0.00
+GET      api GET /me/notifications                                                         24     0(0.00%) |     10       6      64      8 |    2.33        0.00
+POST     api POST /events/:id/join                                                         26     0(0.00%) |     11       6      26     10 |    1.67        0.00
+POST     api POST /events/:id/join-request                                                 23     0(0.00%) |      9       7      12      9 |    2.67        0.00
+GET      web GET /                                                                         93     0(0.00%) |     24       2     273      4 |   10.00        0.00
+GET      web GET /api/docs/                                                                28     0(0.00%) |     19       2     206      4 |    2.67        0.00
+GET      web GET /assets/app.css                                                           68     0(0.00%) |     14       4     208      6 |    6.33        0.00
+GET      web GET /assets/app.js                                                            13     0(0.00%) |     54       7     504     11 |    1.33        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       566     0(0.00%) |     23       2     504      7 |   55.33        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            1     0(0.00%) |      9       9       9      9 |    0.11        0.00
+GET      api GET /categories                                                               34     0(0.00%) |      4       3       7      5 |    3.00        0.00
+GET      api GET /events (discover)                                                       175     0(0.00%) |     35       5     313      8 |   18.67        0.00
+GET      api GET /events/:id (detail)                                                      68     0(0.00%) |     26       5     504      9 |    6.78        0.00
+GET      api GET /events/:id/comments                                                      45     0(0.00%) |      8       5      15      7 |    4.78        0.00
+GET      api GET /me/notifications                                                         30     0(0.00%) |     10       6      64      8 |    2.89        0.00
+PATCH    api PATCH /events/:id/leave                                                        1     0(0.00%) |      7       7       7      7 |    0.00        0.00
+POST     api POST /events/:id/join                                                         30     0(0.00%) |     10       6      26     10 |    2.89        0.00
+POST     api POST /events/:id/join-request                                                 25     0(0.00%) |      9       7      12      9 |    2.56        0.00
+GET      web GET /                                                                         96     0(0.00%) |     23       2     273      4 |   10.67        0.00
+GET      web GET /api/docs/                                                                33     0(0.00%) |     17       2     206      4 |    3.11        0.00
+GET      web GET /assets/app.css                                                           72     0(0.00%) |     13       4     208      6 |    7.67        0.00
+GET      web GET /assets/app.js                                                            17     0(0.00%) |     44       7     504     11 |    1.44        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       627     0(0.00%) |     22       2     504      7 |   64.56        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            2     0(0.00%) |      9       9       9      9 |    0.11        0.00
+GET      api GET /categories                                                               52     0(0.00%) |      4       3       7      4 |    3.11        0.00
+GET      api GET /events (discover)                                                       225     0(0.00%) |     29       5     313      8 |   18.89        0.00
+GET      api GET /events/:id (detail)                                                      83     0(0.00%) |     22       5     504      8 |    7.11        0.00
+GET      api GET /events/:id/comments                                                      65     0(0.00%) |      7       5      15      7 |    4.78        0.00
+GET      api GET /me/notifications                                                         43     0(0.00%) |      9       5      64      8 |    2.89        0.00
+PATCH    api PATCH /events/:id/leave                                                        4     0(0.00%) |      8       7      10      8 |    0.00        0.00
+POST     api POST /events/:id/join                                                         42     0(0.00%) |     10       6      26      9 |    2.89        0.00
+POST     api POST /events/:id/join-request                                                 30     0(0.00%) |      9       7      12      9 |    2.56        0.00
+GET      web GET /                                                                        120     0(0.00%) |     19       2     273      4 |   10.89        0.00
+GET      web GET /api/docs/                                                                39     0(0.00%) |     15       2     206      4 |    3.11        0.00
+GET      web GET /assets/app.css                                                           91     0(0.00%) |     12       4     208      6 |    7.67        0.00
+GET      web GET /assets/app.js                                                            23     0(0.00%) |     35       7     504     10 |    1.56        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       819     0(0.00%) |     18       2     504      7 |   65.56        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            4     0(0.00%) |      8       7       9      9 |    0.20        0.00
+GET      api GET /categories                                                               75     0(0.00%) |      4       3       7      4 |    5.20        0.00
+GET      api GET /events (discover)                                                       294     0(0.00%) |     23       5     313      7 |   21.50        0.00
+GET      api GET /events/:id (detail)                                                     112     0(0.00%) |     18       5     504      8 |    8.30        0.00
+GET      api GET /events/:id/comments                                                      79     0(0.00%) |      7       5      15      7 |    6.30        0.00
+GET      api GET /me/notifications                                                         59     0(0.00%) |      8       5      64      8 |    4.30        0.00
+PATCH    api PATCH /events/:id/leave                                                        5     0(0.00%) |      8       7      10      9 |    0.40        0.00
+POST     api POST /events/:id/join                                                         47     0(0.00%) |     10       6      26      9 |    4.10        0.00
+POST     api POST /events/:id/join-request                                                 38     0(0.00%) |      9       6      16      9 |    2.90        0.00
+GET      web GET /                                                                        155     0(0.00%) |     15       2     273      4 |   10.30        0.00
+GET      web GET /api/docs/                                                                54     0(0.00%) |     11       2     206      4 |    3.60        0.00
+GET      web GET /assets/app.css                                                          133     0(0.00%) |     10       3     208      6 |    8.90        0.00
+GET      web GET /assets/app.js                                                            28     0(0.00%) |     30       5     504     10 |    2.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1083     0(0.00%) |     15       2     504      7 |   78.30        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            4     0(0.00%) |      8       7       9      9 |    0.40        0.00
+GET      api GET /categories                                                               79     0(0.00%) |      4       3       7      4 |    6.50        0.00
+GET      api GET /events (discover)                                                       308     0(0.00%) |     23       5     313      7 |   21.80        0.00
+GET      api GET /events/:id (detail)                                                     116     0(0.00%) |     18       5     504      8 |    9.30        0.00
+GET      api GET /events/:id/comments                                                      84     0(0.00%) |      7       5      15      7 |    6.40        0.00
+GET      api GET /me/notifications                                                         62     0(0.00%) |      8       5      64      8 |    4.80        0.00
+PATCH    api PATCH /events/:id/leave                                                        6     0(0.00%) |      9       7      10      9 |    0.50        0.00
+POST     api POST /events/:id/join                                                         48     0(0.00%) |     10       6      26      9 |    3.90        0.00
+POST     api POST /events/:id/join-request                                                 39     0(0.00%) |      9       6      16      9 |    2.70        0.00
+GET      web GET /                                                                        169     0(0.00%) |     14       2     273      4 |   11.60        0.00
+GET      web GET /api/docs/                                                                58     0(0.00%) |     11       2     206      4 |    4.30        0.00
+GET      web GET /assets/app.css                                                          144     0(0.00%) |      9       3     208      6 |   11.20        0.00
+GET      web GET /assets/app.js                                                            32     0(0.00%) |     28       5     504     10 |    2.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1149     0(0.00%) |     15       2     504      7 |   85.70        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            5     0(0.00%) |      8       7       9      9 |    0.40        0.00
+GET      api GET /categories                                                               91     0(0.00%) |      4       3       7      4 |    6.50        0.00
+GET      api GET /events (discover)                                                       362     0(0.00%) |     20       5     313      7 |   22.10        0.00
+GET      api GET /events/:id (detail)                                                     132     0(0.00%) |     17       4     504      8 |    9.40        0.00
+GET      api GET /events/:id/comments                                                     100     0(0.00%) |      7       5      15      7 |    6.40        0.00
+GET      api GET /me/notifications                                                         70     0(0.00%) |      8       5      64      7 |    4.90        0.00
+PATCH    api PATCH /events/:id/leave                                                        8     0(0.00%) |      9       7      11      9 |    0.50        0.00
+POST     api POST /events/:id/join                                                         58     0(0.00%) |      9       6      26      9 |    3.90        0.00
+POST     api POST /events/:id/join-request                                                 49     0(0.00%) |      9       6      16      9 |    2.70        0.00
+GET      web GET /                                                                        196     0(0.00%) |     13       2     273      4 |   11.70        0.00
+GET      web GET /api/docs/                                                                68     0(0.00%) |     10       2     206      4 |    4.30        0.00
+GET      web GET /assets/app.css                                                          172     0(0.00%) |      9       3     208      6 |   11.20        0.00
+GET      web GET /assets/app.js                                                            34     0(0.00%) |     27       5     504     10 |    2.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1345     0(0.00%) |     13       2     504      7 |   86.30        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            6     0(0.00%) |      8       7       9      9 |    0.40        0.00
+GET      api GET /categories                                                              104     0(0.00%) |      4       3       7      4 |    6.70        0.00
+GET      api GET /events (discover)                                                       427     0(0.00%) |     18       5     313      7 |   22.10        0.00
+GET      api GET /events/:id (detail)                                                     169     0(0.00%) |     14       4     504      7 |    8.50        0.00
+GET      api GET /events/:id/comments                                                     115     0(0.00%) |      7       5      15      7 |    6.10        0.00
+GET      api GET /me/notifications                                                         80     0(0.00%) |      8       5      64      7 |    5.00        0.00
+PATCH    api PATCH /events/:id/leave                                                        8     0(0.00%) |      9       7      11      9 |    0.80        0.00
+POST     api POST /events/:id/join                                                         74     0(0.00%) |      9       6      26      8 |    4.00        0.00
+POST     api POST /events/:id/join-request                                                 63     0(0.00%) |      9       6      16      9 |    2.80        0.00
+GET      web GET /                                                                        229     0(0.00%) |     11       2     273      4 |   11.90        0.00
+GET      web GET /api/docs/                                                                78     0(0.00%) |      9       2     206      4 |    4.40        0.00
+GET      web GET /assets/app.css                                                          199     0(0.00%) |      8       3     208      5 |   11.60        0.00
+GET      web GET /assets/app.js                                                            47     0(0.00%) |     21       5     504     10 |    2.50        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1599     0(0.00%) |     12       2     504      7 |   86.80        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            6     0(0.00%) |      8       7       9      9 |    0.40        0.00
+GET      api GET /categories                                                              105     0(0.00%) |      4       3       7      4 |    5.80        0.00
+GET      api GET /events (discover)                                                       441     0(0.00%) |     18       5     313      7 |   21.50        0.00
+GET      api GET /events/:id (detail)                                                     175     0(0.00%) |     14       4     504      7 |    9.10        0.00
+GET      api GET /events/:id/comments                                                     120     0(0.00%) |      7       5      15      7 |    5.80        0.00
+GET      api GET /me/notifications                                                         84     0(0.00%) |      8       5      64      7 |    4.60        0.00
+PATCH    api PATCH /events/:id/leave                                                        8     0(0.00%) |      9       7      11      9 |    0.50        0.00
+POST     api POST /events/:id/join                                                         77     0(0.00%) |      9       6      26      9 |    3.80        0.00
+POST     api POST /events/:id/join-request                                                 64     0(0.00%) |      9       6      16      9 |    3.60        0.00
+GET      web GET /                                                                        237     0(0.00%) |     11       2     273      4 |   11.60        0.00
+GET      web GET /api/docs/                                                                84     0(0.00%) |      9       2     206      4 |    4.20        0.00
+GET      web GET /assets/app.css                                                          211     0(0.00%) |      8       3     208      5 |   11.50        0.00
+GET      web GET /assets/app.js                                                            50     0(0.00%) |     21       5     504      9 |    2.70        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1662     0(0.00%) |     12       2     504      7 |   85.10        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            7     0(0.00%) |      8       7       9      9 |    0.50        0.00
+GET      api GET /categories                                                              121     0(0.00%) |      4       3       7      4 |    5.90        0.00
+GET      api GET /events (discover)                                                       483     0(0.00%) |     17       5     313      7 |   21.50        0.00
+GET      api GET /events/:id (detail)                                                     197     0(0.00%) |     13       4     504      7 |    9.20        0.00
+GET      api GET /events/:id/comments                                                     141     0(0.00%) |      7       5      15      7 |    5.90        0.00
+GET      api GET /me/notifications                                                         93     0(0.00%) |      8       5      64      7 |    4.60        0.00
+PATCH    api PATCH /events/:id/leave                                                       11     0(0.00%) |      9       7      11      9 |    0.60        0.00
+POST     api POST /events/:id/join                                                         87     0(0.00%) |      9       6      26      8 |    3.90        0.00
+POST     api POST /events/:id/join-request                                                 79     0(0.00%) |      9       6      16      9 |    3.90        0.00
+GET      web GET /                                                                        260     0(0.00%) |     10       2     273      4 |   11.80        0.00
+GET      web GET /api/docs/                                                                93     0(0.00%) |      8       2     206      4 |    4.40        0.00
+GET      web GET /assets/app.css                                                          233     0(0.00%) |      7       3     208      5 |   11.60        0.00
+GET      web GET /assets/app.js                                                            53     0(0.00%) |     20       5     504      9 |    2.70        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      1858     0(0.00%) |     11       2     504      7 |   86.50        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            9     0(0.00%) |     13       7      54      9 |    0.30        0.00
+GET      api GET /categories                                                              134     0(0.00%) |      4       3       7      4 |    5.30        0.00
+GET      api GET /events (discover)                                                       555     0(0.00%) |     16       5     313      7 |   21.00        0.00
+GET      api GET /events/:id (detail)                                                     221     0(0.00%) |     12       4     504      7 |    9.30        0.00
+GET      api GET /events/:id/comments                                                     167     0(0.00%) |      7       5      15      7 |    6.90        0.00
+GET      api GET /me/notifications                                                        108     0(0.00%) |      8       5      64      7 |    3.90        0.00
+PATCH    api PATCH /events/:id/leave                                                       12     0(0.00%) |      9       7      11      9 |    0.60        0.00
+POST     api POST /events/:id/join                                                         98     0(0.00%) |      9       6      26      8 |    4.30        0.00
+POST     api POST /events/:id/join-request                                                 91     0(0.00%) |      9       6      16      9 |    4.90        0.00
+GET      web GET /                                                                        299     0(0.00%) |     10       2     273      4 |   11.80        0.00
+GET      web GET /api/docs/                                                               103     0(0.00%) |      8       2     206      4 |    4.20        0.00
+GET      web GET /assets/app.css                                                          263     0(0.00%) |      7       3     208      5 |   11.50        0.00
+GET      web GET /assets/app.js                                                            58     0(0.00%) |     19       5     504      9 |    2.70        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2118     0(0.00%) |     11       2     504      7 |   86.70        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                            9     0(0.00%) |     13       7      54      9 |    0.40        0.00
+GET      api GET /categories                                                              137     0(0.00%) |      4       3       7      4 |    4.60        0.00
+GET      api GET /events (discover)                                                       565     0(0.00%) |     15       5     313      7 |   21.70        0.00
+GET      api GET /events/:id (detail)                                                     227     0(0.00%) |     12       4     504      7 |    9.40        0.00
+GET      api GET /events/:id/comments                                                     169     0(0.00%) |      7       5      15      7 |    7.30        0.00
+GET      api GET /me/notifications                                                        111     0(0.00%) |      8       5      64      7 |    4.10        0.00
+PATCH    api PATCH /events/:id/leave                                                       14     0(0.00%) |      9       7      11      9 |    0.60        0.00
+POST     api POST /events/:id/join                                                        100     0(0.00%) |      9       6      26      8 |    4.30        0.00
+POST     api POST /events/:id/join-request                                                 94     0(0.00%) |      9       6      16      9 |    4.50        0.00
+GET      web GET /                                                                        308     0(0.00%) |      9       2     273      4 |   11.10        0.00
+GET      web GET /api/docs/                                                               108     0(0.00%) |      7       2     206      4 |    4.00        0.00
+GET      web GET /assets/app.css                                                          277     0(0.00%) |      7       3     208      5 |   10.20        0.00
+GET      web GET /assets/app.js                                                            61     0(0.00%) |     19       5     504      9 |    2.60        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2180     0(0.00%) |     10       2     504      7 |   84.80        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           14     0(0.00%) |     11       7      54      9 |    0.40        0.00
+GET      api GET /categories                                                              146     0(0.00%) |      4       3       7      4 |    4.60        0.00
+GET      api GET /events (discover)                                                       608     0(0.00%) |     15       5     313      7 |   21.70        0.00
+GET      api GET /events/:id (detail)                                                     245     0(0.00%) |     12       4     504      7 |    9.50        0.00
+GET      api GET /events/:id/comments                                                     196     0(0.00%) |      7       5      15      7 |    7.40        0.00
+GET      api GET /me/notifications                                                        123     0(0.00%) |      8       5      64      7 |    4.20        0.00
+PATCH    api PATCH /events/:id/leave                                                       17     0(0.00%) |      9       7      14      9 |    0.60        0.00
+POST     api POST /events/:id/join                                                        112     0(0.00%) |      9       6      26      8 |    4.60        0.00
+POST     api POST /events/:id/join-request                                                 98     0(0.00%) |      8       6      16      9 |    4.50        0.00
+GET      web GET /                                                                        333     0(0.00%) |      9       2     273      4 |   11.10        0.00
+GET      web GET /api/docs/                                                               119     0(0.00%) |      7       2     206      4 |    4.10        0.00
+GET      web GET /assets/app.css                                                          296     0(0.00%) |      7       3     208      5 |   10.20        0.00
+GET      web GET /assets/app.js                                                            69     0(0.00%) |     17       5     504      9 |    2.60        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2376     0(0.00%) |     10       2     504      7 |   85.50        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           17     0(0.00%) |     11       7      54      9 |    0.80        0.00
+GET      api GET /categories                                                              164     0(0.00%) |      4       3       7      4 |    4.60        0.00
+GET      api GET /events (discover)                                                       673     0(0.00%) |     14       5     313      7 |   20.70        0.00
+GET      api GET /events/:id (detail)                                                     273     0(0.00%) |     11       4     504      7 |    8.40        0.00
+GET      api GET /events/:id/comments                                                     217     0(0.00%) |      7       5      15      7 |    8.50        0.00
+GET      api GET /me/notifications                                                        139     0(0.00%) |      8       5      64      7 |    4.70        0.00
+PATCH    api PATCH /events/:id/leave                                                       25     0(0.00%) |      9       6      14      9 |    0.90        0.00
+POST     api POST /events/:id/join                                                        121     0(0.00%) |      9       6      26      8 |    4.10        0.00
+POST     api POST /events/:id/join-request                                                107     0(0.00%) |      8       6      16      9 |    3.90        0.00
+GET      web GET /                                                                        368     0(0.00%) |      8       2     273      4 |   11.30        0.00
+GET      web GET /api/docs/                                                               125     0(0.00%) |      7       2     206      4 |    4.70        0.00
+GET      web GET /assets/app.css                                                          335     0(0.00%) |      7       3     208      5 |   10.40        0.00
+GET      web GET /assets/app.js                                                            79     0(0.00%) |     16       5     504      9 |    2.70        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2643     0(0.00%) |     10       2     504      7 |   85.70        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           19     0(0.00%) |     10       6      54      8 |    1.00        0.00
+GET      api GET /categories                                                              169     0(0.00%) |      4       3       7      4 |    4.90        0.00
+GET      api GET /events (discover)                                                       685     0(0.00%) |     14       5     313      7 |   20.20        0.00
+GET      api GET /events/:id (detail)                                                     278     0(0.00%) |     11       4     504      7 |    8.20        0.00
+GET      api GET /events/:id/comments                                                     221     0(0.00%) |      7       5      15      7 |    8.70        0.00
+GET      api GET /me/notifications                                                        140     0(0.00%) |      8       5      64      7 |    4.90        0.00
+PATCH    api PATCH /events/:id/leave                                                       26     0(0.00%) |      9       6      14      9 |    1.50        0.00
+POST     api POST /events/:id/join                                                        123     0(0.00%) |      9       6      26      8 |    3.90        0.00
+POST     api POST /events/:id/join-request                                                109     0(0.00%) |      8       6      16      9 |    3.20        0.00
+GET      web GET /                                                                        378     0(0.00%) |      8       2     273      4 |   11.80        0.00
+GET      web GET /api/docs/                                                               128     0(0.00%) |      7       2     206      4 |    3.50        0.00
+GET      web GET /assets/app.css                                                          347     0(0.00%) |      7       3     208      5 |   11.30        0.00
+GET      web GET /assets/app.js                                                            83     0(0.00%) |     16       5     504      9 |    3.10        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2706     0(0.00%) |     10       2     504      7 |   86.20        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           23     0(0.00%) |     10       6      54      8 |    1.00        0.00
+GET      api GET /categories                                                              183     0(0.00%) |      4       3       7      4 |    5.00        0.00
+GET      api GET /events (discover)                                                       739     0(0.00%) |     13       5     313      7 |   20.20        0.00
+GET      api GET /events/:id (detail)                                                     294     0(0.00%) |     11       4     504      7 |    8.40        0.00
+GET      api GET /events/:id/comments                                                     240     0(0.00%) |      7       5      15      7 |    8.80        0.00
+GET      api GET /me/notifications                                                        152     0(0.00%) |      8       5      64      7 |    4.90        0.00
+PATCH    api PATCH /events/:id/leave                                                       29     0(0.00%) |      9       6      14      9 |    1.50        0.00
+POST     api POST /events/:id/join                                                        130     0(0.00%) |      9       6      26      8 |    3.90        0.00
+POST     api POST /events/:id/join-request                                                114     0(0.00%) |      8       6      16      9 |    3.20        0.00
+GET      web GET /                                                                        400     0(0.00%) |      8       2     273      4 |   11.90        0.00
+GET      web GET /api/docs/                                                               136     0(0.00%) |      6       2     206      4 |    3.50        0.00
+GET      web GET /assets/app.css                                                          377     0(0.00%) |      6       3     208      5 |   11.40        0.00
+GET      web GET /assets/app.js                                                            87     0(0.00%) |     16       5     504      9 |    3.20        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2904     0(0.00%) |      9       2     504      7 |   86.90        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           25     0(0.00%) |     10       6      54      8 |    1.40        0.00
+GET      api GET /categories                                                              200     0(0.00%) |      4       3       7      4 |    5.40        0.00
+GET      api GET /events (discover)                                                       788     0(0.00%) |     13       5     313      7 |   19.90        0.00
+GET      api GET /events/:id (detail)                                                     328     0(0.00%) |     10       4     504      7 |    8.70        0.00
+GET      api GET /events/:id/comments                                                     269     0(0.00%) |      7       5      15      7 |    8.20        0.00
+GET      api GET /me/notifications                                                        164     0(0.00%) |      8       5      64      7 |    5.00        0.00
+PATCH    api PATCH /events/:id/leave                                                       33     0(0.00%) |      9       6      14      9 |    1.90        0.00
+POST     api POST /events/:id/join                                                        145     0(0.00%) |      9       6      26      8 |    3.60        0.00
+POST     api POST /events/:id/join-request                                                122     0(0.00%) |      8       6      16      9 |    2.50        0.00
+GET      web GET /                                                                        437     0(0.00%) |      8       2     273      4 |   11.70        0.00
+GET      web GET /api/docs/                                                               144     0(0.00%) |      6       2     206      4 |    3.50        0.00
+GET      web GET /assets/app.css                                                          413     0(0.00%) |      6       3     208      5 |   12.50        0.00
+GET      web GET /assets/app.js                                                            99     0(0.00%) |     15       5     504      9 |    3.10        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3167     0(0.00%) |      9       2     504      7 |   87.40        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           27     0(0.00%) |      9       6      54      8 |    1.40        0.00
+GET      api GET /categories                                                              205     0(0.00%) |      4       3       7      4 |    5.70        0.00
+GET      api GET /events (discover)                                                       802     0(0.00%) |     13       5     313      7 |   19.00        0.00
+GET      api GET /events/:id (detail)                                                     334     0(0.00%) |     10       4     504      7 |    9.10        0.00
+GET      api GET /events/:id/comments                                                     273     0(0.00%) |      7       5      15      7 |    8.80        0.00
+GET      api GET /me/notifications                                                        164     0(0.00%) |      8       5      64      7 |    4.40        0.00
+PATCH    api PATCH /events/:id/leave                                                       34     0(0.00%) |      9       6      14      9 |    1.60        0.00
+POST     api POST /events/:id/join                                                        147     0(0.00%) |      9       6      26      8 |    3.50        0.00
+POST     api POST /events/:id/join-request                                                126     0(0.00%) |      8       6      16      9 |    2.40        0.00
+GET      web GET /                                                                        443     0(0.00%) |      7       2     273      4 |   12.20        0.00
+GET      web GET /api/docs/                                                               150     0(0.00%) |      6       2     206      4 |    2.90        0.00
+GET      web GET /assets/app.css                                                          423     0(0.00%) |      6       3     208      5 |   12.80        0.00
+GET      web GET /assets/app.js                                                           102     0(0.00%) |     15       5     504      9 |    3.20        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3230     0(0.00%) |      9       2     504      7 |   87.00        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           33     2(6.06%) |      9       5      54      8 |    1.40        0.00
+GET      api GET /categories                                                              213     0(0.00%) |      4       3       7      4 |    5.80        0.00
+GET      api GET /events (discover)                                                       851     0(0.00%) |     13       5     313      7 |   19.20        0.00
+GET      api GET /events/:id (detail)                                                     360     0(0.00%) |     10       4     504      7 |    9.20        0.00
+GET      api GET /events/:id/comments                                                     289     0(0.00%) |      7       5      15      7 |    8.90        0.00
+GET      api GET /me/notifications                                                        171     0(0.00%) |      7       5      64      7 |    4.40        0.00
+PATCH    api PATCH /events/:id/leave                                                       41     0(0.00%) |      9       6      14      9 |    1.60        0.00
+POST     api POST /events/:id/join                                                        152     0(0.00%) |      9       6      26      8 |    3.50        0.00
+POST     api POST /events/:id/join-request                                                137     0(0.00%) |      8       6      16      9 |    2.50        0.00
+GET      web GET /                                                                        468     0(0.00%) |      7       2     273      4 |   12.20        0.00
+GET      web GET /api/docs/                                                               156     0(0.00%) |      6       2     206      4 |    3.00        0.00
+GET      web GET /assets/app.css                                                          441     0(0.00%) |      6       3     208      5 |   12.90        0.00
+GET      web GET /assets/app.js                                                           110     0(0.00%) |     15       5     504      9 |    3.20        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3422     2(0.06%) |      9       2     504      7 |   87.80        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           35     2(5.71%) |      9       5      54      8 |    1.80        0.20
+GET      api GET /categories                                                              229     0(0.00%) |      4       3       7      4 |    5.20        0.00
+GET      api GET /events (discover)                                                       910     0(0.00%) |     12       5     313      7 |   19.20        0.00
+GET      api GET /events/:id (detail)                                                     395     0(0.00%) |     10       4     504      7 |    9.40        0.00
+GET      api GET /events/:id/comments                                                     305     0(0.00%) |      7       5      15      7 |    8.20        0.00
+GET      api GET /me/notifications                                                        191     0(0.00%) |      7       5      64      7 |    3.70        0.00
+PATCH    api PATCH /events/:id/leave                                                       42     0(0.00%) |      9       6      14      9 |    1.80        0.00
+POST     api POST /events/:id/join                                                        163     0(0.00%) |      9       6      26      8 |    3.40        0.00
+POST     api POST /events/:id/join-request                                                149     0(0.00%) |      9       6      48      9 |    3.50        0.00
+GET      web GET /                                                                        501     0(0.00%) |      7       2     273      4 |   11.30        0.00
+GET      web GET /api/docs/                                                               170     0(0.00%) |      6       2     206      4 |    3.40        0.00
+GET      web GET /assets/app.css                                                          473     0(0.00%) |      6       3     208      5 |   12.30        0.00
+GET      web GET /assets/app.js                                                           119     0(0.00%) |     14       5     504      9 |    3.40        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3682     2(0.05%) |      9       2     504      7 |   86.60        0.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           36     2(5.56%) |      9       5      54      8 |    1.20        0.20
+GET      api GET /categories                                                              235     0(0.00%) |      4       3       7      4 |    5.30        0.00
+GET      api GET /events (discover)                                                       929     0(0.00%) |     12       5     313      7 |   18.90        0.00
+GET      api GET /events/:id (detail)                                                     399     0(0.00%) |     10       4     504      7 |   11.00        0.00
+GET      api GET /events/:id/comments                                                     308     0(0.00%) |      7       5      15      7 |    7.40        0.00
+GET      api GET /me/notifications                                                        193     0(0.00%) |      7       5      64      7 |    4.40        0.00
+PATCH    api PATCH /events/:id/leave                                                       42     0(0.00%) |      9       6      14      9 |    1.30        0.00
+POST     api POST /events/:id/join                                                        164     0(0.00%) |      9       6      26      8 |    3.50        0.00
+POST     api POST /events/:id/join-request                                                152     0(0.00%) |      9       6      48      8 |    3.60        0.00
+GET      web GET /                                                                        509     0(0.00%) |      7       2     273      4 |   11.00        0.00
+GET      web GET /api/docs/                                                               176     0(0.00%) |      6       2     206      4 |    3.60        0.00
+GET      web GET /assets/app.css                                                          479     0(0.00%) |      6       3     208      5 |   10.50        0.00
+GET      web GET /assets/app.js                                                           120     0(0.00%) |     14       5     504      9 |    3.20        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3742     2(0.05%) |      9       2     504      7 |   84.90        0.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           46     3(6.52%) |      9       5      54      8 |    1.20        0.20
+GET      api GET /categories                                                              245     0(0.00%) |      4       3       7      4 |    5.30        0.00
+GET      api GET /events (discover)                                                       978     0(0.00%) |     12       5     313      7 |   19.30        0.00
+GET      api GET /events/:id (detail)                                                     423     0(0.00%) |      9       4     504      7 |   11.10        0.00
+GET      api GET /events/:id/comments                                                     319     0(0.00%) |      7       5      15      7 |    7.50        0.00
+GET      api GET /me/notifications                                                        203     0(0.00%) |      7       5      64      7 |    4.50        0.00
+PATCH    api PATCH /events/:id/leave                                                       45     0(0.00%) |      9       6      14      9 |    1.30        0.00
+POST     api POST /events/:id/join                                                        171     0(0.00%) |      9       6      26      8 |    3.50        0.00
+POST     api POST /events/:id/join-request                                                160     0(0.00%) |      9       6      48      8 |    3.70        0.00
+GET      web GET /                                                                        533     0(0.00%) |      7       2     273      3 |   11.10        0.00
+GET      web GET /api/docs/                                                               190     0(0.00%) |      5       2     206      3 |    3.70        0.00
+GET      web GET /assets/app.css                                                          500     0(0.00%) |      6       3     208      5 |   10.60        0.00
+GET      web GET /assets/app.js                                                           125     0(0.00%) |     14       5     504      9 |    3.20        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3938     3(0.08%) |      8       2     504      7 |   86.00        0.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           51     4(7.84%) |      8       5      54      8 |    2.20        0.30
+GET      api GET /categories                                                              261     0(0.00%) |      4       3       7      4 |    4.90        0.00
+GET      api GET /events (discover)                                                      1044     0(0.00%) |     11       5     313      7 |   20.60        0.00
+GET      api GET /events/:id (detail)                                                     446     0(0.00%) |      9       4     504      7 |   10.80        0.00
+GET      api GET /events/:id/comments                                                     346     0(0.00%) |      6       5      15      7 |    5.90        0.00
+GET      api GET /me/notifications                                                        214     0(0.00%) |      7       5      64      7 |    4.20        0.00
+PATCH    api PATCH /events/:id/leave                                                       48     0(0.00%) |      9       6      14      9 |    1.30        0.00
+POST     api POST /events/:id/join                                                        183     0(0.00%) |      9       6      26      8 |    3.10        0.00
+POST     api POST /events/:id/join-request                                                172     0(0.00%) |      9       6      48      9 |    4.10        0.00
+GET      web GET /                                                                        567     0(0.00%) |      7       2     273      3 |   10.50        0.00
+GET      web GET /api/docs/                                                               204     0(0.00%) |      5       2     206      4 |    5.00        0.00
+GET      web GET /assets/app.css                                                          532     0(0.00%) |      6       3     208      5 |    9.70        0.00
+GET      web GET /assets/app.js                                                           132     0(0.00%) |     13       5     504      9 |    3.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      4200     4(0.10%) |      8       2     504      7 |   85.30        0.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           53     4(7.55%) |      8       5      54      8 |    2.00        0.30
+GET      api GET /categories                                                              267     0(0.00%) |      4       3       7      4 |    5.20        0.00
+GET      api GET /events (discover)                                                      1059     0(0.00%) |     11       5     313      7 |   21.60        0.00
+GET      api GET /events/:id (detail)                                                     452     0(0.00%) |      9       4     504      7 |    9.50        0.00
+GET      api GET /events/:id/comments                                                     352     0(0.00%) |      6       5      15      7 |    6.10        0.00
+GET      api GET /me/notifications                                                        216     0(0.00%) |      7       5      64      7 |    4.30        0.00
+PATCH    api PATCH /events/:id/leave                                                       48     0(0.00%) |      9       6      14      9 |    0.90        0.00
+POST     api POST /events/:id/join                                                        186     0(0.00%) |      9       6      26      8 |    3.10        0.00
+POST     api POST /events/:id/join-request                                                173     0(0.00%) |      9       6      48      9 |    4.10        0.00
+GET      web GET /                                                                        573     0(0.00%) |      6       2     273      3 |   10.60        0.00
+GET      web GET /api/docs/                                                               208     0(0.00%) |      5       2     206      3 |    5.10        0.00
+GET      web GET /assets/app.css                                                          539     0(0.00%) |      6       3     208      5 |    9.70        0.00
+GET      web GET /assets/app.js                                                           134     0(0.00%) |     13       5     504      9 |    2.50        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      4260     4(0.09%) |      8       2     504      7 |   84.70        0.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           60    6(10.00%) |      8       5      54      8 |    2.00        0.30
+GET      api GET /categories                                                              277     0(0.00%) |      4       3      12      4 |    5.30        0.00
+GET      api GET /events (discover)                                                      1102     0(0.00%) |     11       5     313      7 |   21.80        0.00
+GET      api GET /events/:id (detail)                                                     483     0(0.00%) |      9       4     504      7 |    9.60        0.00
+GET      api GET /events/:id/comments                                                     370     0(0.00%) |      7       5      15      7 |    6.20        0.00
+GET      api GET /me/notifications                                                        226     0(0.00%) |      7       5      64      7 |    4.30        0.00
+PATCH    api PATCH /events/:id/leave                                                       48     0(0.00%) |      9       6      14      9 |    0.90        0.00
+POST     api POST /events/:id/join                                                        194     0(0.00%) |      9       6      26      8 |    3.10        0.00
+POST     api POST /events/:id/join-request                                                178     0(0.00%) |      9       6      48      9 |    4.10        0.00
+GET      web GET /                                                                        595     0(0.00%) |      6       2     273      3 |   10.70        0.00
+GET      web GET /api/docs/                                                               217     0(0.00%) |      5       2     206      4 |    5.10        0.00
+GET      web GET /assets/app.css                                                          566     0(0.00%) |      6       3     208      5 |    9.70        0.00
+GET      web GET /assets/app.js                                                           140     0(0.00%) |     13       5     504      9 |    2.60        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      4456     6(0.13%) |      8       2     504      7 |   85.40        0.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           63     6(9.52%) |      8       5      54      8 |    2.50        0.40
+GET      api GET /categories                                                              289     0(0.00%) |      4       3      12      4 |    5.90        0.00
+GET      api GET /events (discover)                                                      1159     0(0.00%) |     11       5     313      7 |   20.80        0.00
+GET      api GET /events/:id (detail)                                                     517     0(0.00%) |      9       4     504      7 |   10.30        0.00
+GET      api GET /events/:id/comments                                                     388     0(0.00%) |      6       5      15      7 |    6.80        0.00
+GET      api GET /me/notifications                                                        247     0(0.00%) |      7       5      64      7 |    4.40        0.00
+PATCH    api PATCH /events/:id/leave                                                       54     0(0.00%) |      9       6      14      9 |    0.70        0.00
+POST     api POST /events/:id/join                                                        202     0(0.00%) |      9       6      26      8 |    3.40        0.00
+POST     api POST /events/:id/join-request                                                187     0(0.00%) |      9       6      48      9 |    3.10        0.00
+GET      web GET /                                                                        635     0(0.00%) |      6       2     273      3 |    9.80        0.00
+GET      web GET /api/docs/                                                               231     0(0.00%) |      5       2     206      3 |    5.40        0.00
+GET      web GET /assets/app.css                                                          603     0(0.00%) |      6       3     208      5 |   10.00        0.00
+GET      web GET /assets/app.js                                                           146     0(0.00%) |     13       5     504      9 |    2.70        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      4721     6(0.13%) |      8       2     504      7 |   85.80        0.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           63     6(9.52%) |      8       5      54      8 |    1.80        0.30
+GET      api GET /categories                                                              296     0(0.00%) |      4       3      12      4 |    5.00        0.00
+GET      api GET /events (discover)                                                      1169     0(0.00%) |     11       5     313      7 |   19.80        0.00
+GET      api GET /events/:id (detail)                                                     522     0(0.00%) |      9       4     504      7 |   10.50        0.00
+GET      api GET /events/:id/comments                                                     397     0(0.00%) |      6       5      15      7 |    7.40        0.00
+GET      api GET /me/notifications                                                        250     0(0.00%) |      7       5      64      7 |    4.60        0.00
+PATCH    api PATCH /events/:id/leave                                                       54     0(0.00%) |      9       6      14      9 |    1.00        0.00
+POST     api POST /events/:id/join                                                        204     0(0.00%) |      9       6      26      8 |    3.20        0.00
+POST     api POST /events/:id/join-request                                                188     0(0.00%) |      9       6      48      9 |    3.00        0.00
+GET      web GET /                                                                        645     0(0.00%) |      6       2     273      3 |   11.40        0.00
+GET      web GET /api/docs/                                                               237     0(0.00%) |      5       2     206      3 |    4.80        0.00
+GET      web GET /assets/app.css                                                          609     0(0.00%) |      6       3     208      5 |   10.90        0.00
+GET      web GET /assets/app.js                                                           149     0(0.00%) |     13       5     504      9 |    2.40        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      4783     6(0.13%) |      8       2     504      7 |   85.80        0.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           68    7(10.29%) |      8       5      54      8 |    1.80        0.30
+GET      api GET /categories                                                              307     0(0.00%) |      4       3      12      4 |    5.00        0.00
+GET      api GET /events (discover)                                                      1220     0(0.00%) |     11       5     313      7 |   20.00        0.00
+GET      api GET /events/:id (detail)                                                     550     0(0.00%) |      9       4     504      7 |   10.70        0.00
+GET      api GET /events/:id/comments                                                     410     0(0.00%) |      7       5      15      7 |    7.50        0.00
+GET      api GET /me/notifications                                                        262     0(0.00%) |      7       5      64      7 |    4.60        0.00
+PATCH    api PATCH /events/:id/leave                                                       59     0(0.00%) |      9       6      16      9 |    1.10        0.00
+POST     api POST /events/:id/join                                                        212     0(0.00%) |      9       6      26      8 |    3.20        0.00
+POST     api POST /events/:id/join-request                                                196     0(0.00%) |      9       6      48      9 |    3.10        0.00
+GET      web GET /                                                                        664     0(0.00%) |      6       2     273      3 |   11.50        0.00
+GET      web GET /api/docs/                                                               246     0(0.00%) |      5       2     206      3 |    4.90        0.00
+GET      web GET /assets/app.css                                                          630     0(0.00%) |      6       3     208      5 |   11.00        0.00
+GET      web GET /assets/app.js                                                           151     0(0.00%) |     13       5     504      9 |    2.40        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      4975     7(0.14%) |      8       2     504      7 |   86.80        0.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           75    9(12.00%) |      8       5      54      8 |    1.80        0.40
+GET      api GET /categories                                                              326     0(0.00%) |      4       3      12      4 |    5.30        0.00
+GET      api GET /events (discover)                                                      1274     0(0.00%) |     11       5     313      7 |   19.30        0.00
+GET      api GET /events/:id (detail)                                                     584     0(0.00%) |      9       4     504      7 |   11.40        0.00
+GET      api GET /events/:id/comments                                                     428     0(0.00%) |      7       5      15      7 |    6.90        0.00
+GET      api GET /me/notifications                                                        274     0(0.00%) |      7       5      64      7 |    5.20        0.00
+PATCH    api PATCH /events/:id/leave                                                       64     0(0.00%) |      9       6      16      9 |    1.20        0.00
+POST     api POST /events/:id/join                                                        222     0(0.00%) |      9       6      26      8 |    2.90        0.00
+POST     api POST /events/:id/join-request                                                201     0(0.00%) |      9       6      48      9 |    3.00        0.00
+GET      web GET /                                                                        707     0(0.00%) |      6       2     273      3 |   10.80        0.00
+GET      web GET /api/docs/                                                               260     0(0.00%) |      5       2     206      3 |    4.80        0.00
+GET      web GET /assets/app.css                                                          665     0(0.00%) |      6       3     208      5 |   10.90        0.00
+GET      web GET /assets/app.js                                                           160     0(0.00%) |     13       5     504      9 |    2.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5240     9(0.17%) |      8       2     504      7 |   85.80        0.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           76    9(11.84%) |      8       5      54      8 |    1.80        0.40
+GET      api GET /categories                                                              330     0(0.00%) |      4       3      12      4 |    5.30        0.00
+GET      api GET /events (discover)                                                      1292     0(0.00%) |     11       5     313      7 |   19.00        0.00
+GET      api GET /events/:id (detail)                                                     589     0(0.00%) |      9       4     504      7 |   10.80        0.00
+GET      api GET /events/:id/comments                                                     435     0(0.00%) |      7       5      15      7 |    6.70        0.00
+GET      api GET /me/notifications                                                        275     0(0.00%) |      7       5      64      7 |    5.20        0.00
+PATCH    api PATCH /events/:id/leave                                                       65     0(0.00%) |      9       6      16      9 |    1.70        0.00
+POST     api POST /events/:id/join                                                        223     0(0.00%) |      9       6      26      8 |    3.30        0.00
+POST     api POST /events/:id/join-request                                                201     0(0.00%) |      9       6      48      9 |    2.40        0.00
+GET      web GET /                                                                        716     0(0.00%) |      6       2     273      3 |   11.90        0.00
+GET      web GET /api/docs/                                                               263     0(0.00%) |      5       2     206      3 |    4.90        0.00
+GET      web GET /assets/app.css                                                          676     0(0.00%) |      6       3     208      5 |   10.90        0.00
+GET      web GET /assets/app.js                                                           163     0(0.00%) |     12       5     504      9 |    2.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5304     9(0.17%) |      8       2     504      7 |   86.20        0.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           82   11(13.41%) |      8       5      54      8 |    1.80        0.40
+GET      api GET /categories                                                              343     0(0.00%) |      4       3      12      4 |    5.30        0.00
+GET      api GET /events (discover)                                                      1343     0(0.00%) |     10       5     313      7 |   19.30        0.00
+GET      api GET /events/:id (detail)                                                     611     0(0.00%) |      9       4     504      7 |   11.00        0.00
+GET      api GET /events/:id/comments                                                     453     0(0.00%) |      6       5      15      7 |    6.80        0.00
+GET      api GET /me/notifications                                                        286     0(0.00%) |      7       5      64      7 |    5.20        0.00
+PATCH    api PATCH /events/:id/leave                                                       68     0(0.00%) |      9       6      16      9 |    1.70        0.00
+POST     api POST /events/:id/join                                                        227     0(0.00%) |      9       6      26      8 |    3.30        0.00
+POST     api POST /events/:id/join-request                                                206     0(0.00%) |      9       6      48      8 |    2.40        0.00
+GET      web GET /                                                                        745     0(0.00%) |      6       2     273      3 |   11.90        0.00
+GET      web GET /api/docs/                                                               268     0(0.00%) |      5       2     206      3 |    4.90        0.00
+GET      web GET /assets/app.css                                                          708     0(0.00%) |      6       3     208      5 |   10.90        0.00
+GET      web GET /assets/app.js                                                           165     0(0.00%) |     12       5     504      9 |    2.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5505    11(0.20%) |      8       2     504      7 |   86.80        0.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           86   12(13.95%) |      8       5      54      8 |    2.00        0.50
+GET      api GET /categories                                                              357     0(0.00%) |      4       3      12      4 |    5.90        0.00
+GET      api GET /events (discover)                                                      1400     0(0.00%) |     10       5     313      7 |   20.50        0.00
+GET      api GET /events/:id (detail)                                                     642     0(0.00%) |      8       4     504      7 |   10.70        0.00
+GET      api GET /events/:id/comments                                                     479     0(0.00%) |      6       5      15      7 |    6.80        0.00
+GET      api GET /me/notifications                                                        310     0(0.00%) |      7       5      64      7 |    4.70        0.00
+PATCH    api PATCH /events/:id/leave                                                       73     0(0.00%) |      9       6      16      9 |    1.50        0.00
+POST     api POST /events/:id/join                                                        236     0(0.00%) |      9       6      26      8 |    3.00        0.00
+POST     api POST /events/:id/join-request                                                215     0(0.00%) |      8       6      48      8 |    2.00        0.00
+GET      web GET /                                                                        770     0(0.00%) |      6       2     273      3 |   12.30        0.00
+GET      web GET /api/docs/                                                               281     0(0.00%) |      5       2     206      3 |    3.80        0.00
+GET      web GET /assets/app.css                                                          733     0(0.00%) |      6       3     208      5 |   11.40        0.00
+GET      web GET /assets/app.js                                                           173     0(0.00%) |     12       5     504      9 |    2.10        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5755    12(0.21%) |      8       2     504      7 |   86.70        0.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           86   12(13.95%) |      8       5      54      8 |    2.00        0.50
+GET      api GET /categories                                                              365     0(0.00%) |      4       3      12      4 |    5.60        0.00
+GET      api GET /events (discover)                                                      1416     0(0.00%) |     10       5     313      7 |   19.80        0.00
+GET      api GET /events/:id (detail)                                                     648     0(0.00%) |      8       4     504      7 |   10.20        0.00
+GET      api GET /events/:id/comments                                                     480     0(0.00%) |      6       5      15      7 |    7.30        0.00
+GET      api GET /me/notifications                                                        315     0(0.00%) |      7       5      64      7 |    5.30        0.00
+PATCH    api PATCH /events/:id/leave                                                       75     0(0.00%) |      9       6      16      9 |    1.60        0.00
+POST     api POST /events/:id/join                                                        236     0(0.00%) |      9       6      26      8 |    2.70        0.00
+POST     api POST /events/:id/join-request                                                216     0(0.00%) |      8       6      48      8 |    2.00        0.00
+GET      web GET /                                                                        778     0(0.00%) |      6       2     273      3 |   11.20        0.00
+GET      web GET /api/docs/                                                               283     0(0.00%) |      5       2     206      3 |    4.20        0.00
+GET      web GET /assets/app.css                                                          743     0(0.00%) |      6       3     208      5 |   11.20        0.00
+GET      web GET /assets/app.js                                                           175     0(0.00%) |     12       5     504      9 |    2.40        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5816    12(0.21%) |      8       2     504      7 |   85.50        0.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           89   13(14.61%) |      8       5      54      8 |    2.00        0.50
+GET      api GET /categories                                                              377     0(0.00%) |      4       3      12      4 |    5.70        0.00
+GET      api GET /events (discover)                                                      1466     0(0.00%) |     10       5     313      7 |   20.10        0.00
+GET      api GET /events/:id (detail)                                                     670     0(0.00%) |      8       4     504      7 |   10.30        0.00
+GET      api GET /events/:id/comments                                                     496     0(0.00%) |      6       5      15      7 |    7.40        0.00
+GET      api GET /me/notifications                                                        327     0(0.00%) |      7       5      64      7 |    5.40        0.00
+PATCH    api PATCH /events/:id/leave                                                       84     0(0.00%) |      9       6      16      9 |    1.70        0.00
+POST     api POST /events/:id/join                                                        244     0(0.00%) |      9       6      26      8 |    2.80        0.00
+POST     api POST /events/:id/join-request                                                222     0(0.00%) |      9       6      48      8 |    2.00        0.00
+GET      web GET /                                                                        805     0(0.00%) |      6       2     273      3 |   11.40        0.00
+GET      web GET /api/docs/                                                               292     0(0.00%) |      5       2     206      3 |    4.20        0.00
+GET      web GET /assets/app.css                                                          765     0(0.00%) |      6       3     208      5 |   11.40        0.00
+GET      web GET /assets/app.js                                                           179     0(0.00%) |     12       5     504      9 |    2.40        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6016    13(0.22%) |      7       2     504      7 |   86.80        0.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           93   16(17.20%) |      8       5      54      8 |    1.50        0.40
+GET      api GET /categories                                                              394     0(0.00%) |      4       3      12      4 |    5.70        0.00
+GET      api GET /events (discover)                                                      1533     0(0.00%) |     10       5     313      7 |   20.80        0.00
+GET      api GET /events/:id (detail)                                                     701     0(0.00%) |      8       4     504      7 |   10.30        0.00
+GET      api GET /events/:id/comments                                                     518     0(0.00%) |      6       5      15      7 |    7.30        0.00
+GET      api GET /me/notifications                                                        347     0(0.00%) |      7       5      64      7 |    5.90        0.00
+PATCH    api PATCH /events/:id/leave                                                       89     0(0.00%) |      9       6      16      9 |    2.30        0.00
+POST     api POST /events/:id/join                                                        252     0(0.00%) |      9       6      26      8 |    2.60        0.00
+POST     api POST /events/:id/join-request                                                229     0(0.00%) |      9       6      48      9 |    2.10        0.00
+GET      web GET /                                                                        838     0(0.00%) |      5       2     273      3 |   10.80        0.00
+GET      web GET /api/docs/                                                               306     0(0.00%) |      5       2     206      3 |    3.60        0.00
+GET      web GET /assets/app.css                                                          797     0(0.00%) |      6       3     208      5 |   10.90        0.00
+GET      web GET /assets/app.js                                                           187     0(0.00%) |     12       5     504      9 |    2.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6284    16(0.25%) |      7       2     504      7 |   86.10        0.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                           95   16(16.84%) |      8       5      54      8 |    1.10        0.50
+GET      api GET /categories                                                              394     0(0.00%) |      4       3      12      4 |    5.60        0.00
+GET      api GET /events (discover)                                                      1550     0(0.00%) |     10       5     313      7 |   21.00        0.00
+GET      api GET /events/:id (detail)                                                     709     0(0.00%) |      8       4     504      7 |   10.10        0.00
+GET      api GET /events/:id/comments                                                     521     0(0.00%) |      6       5      15      7 |    7.10        0.00
+GET      api GET /me/notifications                                                        348     0(0.00%) |      7       5      64      7 |    6.30        0.00
+PATCH    api PATCH /events/:id/leave                                                       89     0(0.00%) |      9       6      16      9 |    2.40        0.00
+POST     api POST /events/:id/join                                                        254     0(0.00%) |      9       6      26      8 |    2.70        0.00
+POST     api POST /events/:id/join-request                                                230     0(0.00%) |      9       6      48      9 |    2.50        0.00
+GET      web GET /                                                                        851     0(0.00%) |      5       2     273      3 |   10.30        0.00
+GET      web GET /api/docs/                                                               314     0(0.00%) |      4       2     206      3 |    4.30        0.00
+GET      web GET /assets/app.css                                                          806     0(0.00%) |      6       3     208      5 |    9.70        0.00
+GET      web GET /assets/app.js                                                           189     0(0.00%) |     12       5     504      9 |    2.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6350    16(0.25%) |      7       2     504      7 |   85.40        0.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                          100   18(18.00%) |      8       5      54      8 |    1.10        0.50
+GET      api GET /categories                                                              406     0(0.00%) |      4       3      12      4 |    5.70        0.00
+GET      api GET /events (discover)                                                      1590     0(0.00%) |     10       5     313      7 |   21.20        0.00
+GET      api GET /events/:id (detail)                                                     732     0(0.00%) |      8       4     504      7 |   10.10        0.00
+GET      api GET /events/:id/comments                                                     537     0(0.00%) |      6       5      15      7 |    7.10        0.00
+GET      api GET /me/notifications                                                        361     0(0.00%) |      7       5      64      7 |    6.30        0.00
+PATCH    api PATCH /events/:id/leave                                                       97     0(0.00%) |      9       6      16      9 |    2.40        0.00
+POST     api POST /events/:id/join                                                        261     0(0.00%) |      9       6      26      8 |    2.80        0.00
+POST     api POST /events/:id/join-request                                                237     0(0.00%) |      8       6      48      8 |    2.50        0.00
+GET      web GET /                                                                        876     0(0.00%) |      5       2     273      3 |   10.60        0.00
+GET      web GET /api/docs/                                                               320     0(0.00%) |      4       2     206      3 |    4.30        0.00
+GET      web GET /assets/app.css                                                          825     0(0.00%) |      5       3     208      5 |    9.80        0.00
+GET      web GET /assets/app.js                                                           196     0(0.00%) |     12       5     504      9 |    2.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6538    18(0.28%) |      7       2     504      6 |   86.20        0.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                          108   21(19.44%) |      8       5      54      8 |    1.60        0.60
+GET      api GET /categories                                                              422     0(0.00%) |      4       3      12      4 |    5.60        0.00
+GET      api GET /events (discover)                                                      1660     0(0.00%) |     10       5     313      7 |   21.00        0.00
+GET      api GET /events/:id (detail)                                                     761     0(0.00%) |      8       4     504      7 |    9.70        0.00
+GET      api GET /events/:id/comments                                                     565     0(0.00%) |      6       5      15      7 |    6.80        0.00
+GET      api GET /me/notifications                                                        373     0(0.00%) |      7       5      64      7 |    5.90        0.00
+PATCH    api PATCH /events/:id/leave                                                      105     0(0.00%) |      9       6      16      9 |    2.50        0.00
+POST     api POST /events/:id/join                                                        265     0(0.00%) |      9       6      26      8 |    2.50        0.00
+POST     api POST /events/:id/join-request                                                245     0(0.00%) |      8       6      48      9 |    2.50        0.00
+GET      web GET /                                                                        908     0(0.00%) |      5       2     273      3 |   11.40        0.00
+GET      web GET /api/docs/                                                               328     0(0.00%) |      4       2     206      3 |    4.30        0.00
+GET      web GET /assets/app.css                                                          861     0(0.00%) |      5       3     208      5 |   10.00        0.00
+GET      web GET /assets/app.js                                                           203     0(0.00%) |     12       5     504      9 |    2.60        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6804    21(0.31%) |      7       2     504      6 |   86.40        0.60
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                          109   22(20.18%) |      8       5      54      8 |    1.90        0.80
+GET      api GET /categories                                                              429     0(0.00%) |      4       3      12      4 |    5.40        0.00
+GET      api GET /events (discover)                                                      1673     0(0.00%) |     10       5     313      7 |   21.30        0.00
+GET      api GET /events/:id (detail)                                                     768     0(0.00%) |      8       4     504      7 |    9.90        0.00
+GET      api GET /events/:id/comments                                                     569     0(0.00%) |      6       5      15      7 |    7.60        0.00
+GET      api GET /me/notifications                                                        375     0(0.00%) |      7       5      64      7 |    5.00        0.00
+PATCH    api PATCH /events/:id/leave                                                      107     0(0.00%) |      9       6      16      9 |    2.30        0.00
+POST     api POST /events/:id/join                                                        268     0(0.00%) |      9       5      26      8 |    2.20        0.00
+POST     api POST /events/:id/join-request                                                246     0(0.00%) |      8       6      48      8 |    2.60        0.00
+GET      web GET /                                                                        916     0(0.00%) |      5       2     273      3 |   11.60        0.00
+GET      web GET /api/docs/                                                               330     0(0.00%) |      4       2     206      3 |    3.70        0.00
+GET      web GET /assets/app.css                                                          869     0(0.00%) |      5       3     208      5 |   10.50        0.00
+GET      web GET /assets/app.js                                                           205     0(0.00%) |     12       5     504      9 |    2.60        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6864    22(0.32%) |      7       2     504      6 |   86.60        0.80
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                          113   22(19.47%) |      8       5      54      8 |    1.90        0.80
+GET      api GET /categories                                                              443     0(0.00%) |      4       3      12      4 |    5.60        0.00
+GET      api GET /events (discover)                                                      1718     0(0.00%) |     10       5     313      7 |   21.60        0.00
+GET      api GET /events/:id (detail)                                                     800     0(0.00%) |      8       4     504      7 |    9.90        0.00
+GET      api GET /events/:id/comments                                                     592     0(0.00%) |      6       5      15      7 |    7.80        0.00
+GET      api GET /me/notifications                                                        386     0(0.00%) |      7       5      64      7 |    5.00        0.00
+PATCH    api PATCH /events/:id/leave                                                      110     0(0.00%) |      9       6      16      9 |    2.30        0.00
+POST     api POST /events/:id/join                                                        275     0(0.00%) |      9       5      26      9 |    2.30        0.00
+POST     api POST /events/:id/join-request                                                249     0(0.00%) |      8       6      48      8 |    2.60        0.00
+GET      web GET /                                                                        936     0(0.00%) |      5       2     273      3 |   11.70        0.00
+GET      web GET /api/docs/                                                               336     0(0.00%) |      4       2     206      3 |    3.70        0.00
+GET      web GET /assets/app.css                                                          894     0(0.00%) |      5       3     208      5 |   10.60        0.00
+GET      web GET /assets/app.js                                                           212     0(0.00%) |     12       5     504      9 |    2.60        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      7064    22(0.31%) |      7       2     504      6 |   87.60        0.80
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                          121   22(18.18%) |      8       5      54      8 |    2.40        0.80
+GET      api GET /categories                                                              449     0(0.00%) |      4       3      12      4 |    5.40        0.00
+GET      api GET /events (discover)                                                      1797     0(0.00%) |      9       5     313      7 |   21.00        0.00
+GET      api GET /events/:id (detail)                                                     823     0(0.00%) |      8       4     504      6 |   10.60        0.00
+GET      api GET /events/:id/comments                                                     608     0(0.00%) |      6       5      15      7 |    8.40        0.00
+GET      api GET /me/notifications                                                        403     0(0.00%) |      7       5      64      7 |    4.40        0.00
+PATCH    api PATCH /events/:id/leave                                                      114     0(0.00%) |      9       6      16      9 |    2.10        0.00
+POST     api POST /events/:id/join                                                        285     0(0.00%) |      9       5      26      8 |    2.40        0.00
+POST     api POST /events/:id/join-request                                                256     0(0.00%) |      8       6      48      9 |    2.30        0.00
+GET      web GET /                                                                        970     0(0.00%) |      5       2     273      3 |   10.50        0.00
+GET      web GET /api/docs/                                                               347     0(0.00%) |      4       2     206      3 |    4.10        0.00
+GET      web GET /assets/app.css                                                          936     0(0.00%) |      5       3     208      5 |   10.70        0.00
+GET      web GET /assets/app.js                                                           217     0(0.00%) |     11       5     504      9 |    2.50        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      7326    22(0.30%) |      7       2     504      6 |   86.80        0.80
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                          123   22(17.89%) |      8       5      54      8 |    2.20        0.50
+GET      api GET /categories                                                              454     0(0.00%) |      4       3      12      4 |    4.80        0.00
+GET      api GET /events (discover)                                                      1809     0(0.00%) |      9       5     313      7 |   22.10        0.00
+GET      api GET /events/:id (detail)                                                     825     0(0.00%) |      8       4     504      7 |    9.80        0.00
+GET      api GET /events/:id/comments                                                     611     0(0.00%) |      6       5      15      7 |    7.70        0.00
+GET      api GET /me/notifications                                                        407     0(0.00%) |      7       5      64      7 |    4.70        0.00
+PATCH    api PATCH /events/:id/leave                                                      117     0(0.00%) |      9       6      16      9 |    2.40        0.00
+POST     api POST /events/:id/join                                                        286     0(0.00%) |      9       5      26      8 |    2.40        0.00
+POST     api POST /events/:id/join-request                                                259     0(0.00%) |      8       6      48      9 |    2.30        0.00
+GET      web GET /                                                                        977     0(0.00%) |      5       2     273      3 |    9.90        0.00
+GET      web GET /api/docs/                                                               350     0(0.00%) |      4       2     206      3 |    2.90        0.00
+GET      web GET /assets/app.css                                                          950     0(0.00%) |      5       3     208      5 |   11.90        0.00
+GET      web GET /assets/app.js                                                           217     0(0.00%) |     11       5     504      9 |    2.30        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      7385    22(0.30%) |      7       2     504      6 |   85.40        0.50
+
+[2026-12-07 17:33:35,300] sem-locust-exp-smoke-40u/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-07 17:33:35,300] sem-locust-exp-smoke-40u/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-07 17:33:35,301] sem-locust-exp-smoke-40u/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-07 17:33:35,301] sem-locust-exp-smoke-40u/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-07 17:33:35,300] sem-locust-exp-smoke-40u/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-07 17:33:35,335] sem-locust-exp-smoke-40u/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-07 17:33:35,336] sem-locust-exp-smoke-40u/INFO/locust.runners: Worker 'sem-locust-exp-smoke-40u_3ce797bdf09048cbae53c91d53628fe6' (index 1) quit. 0 workers ready.
+[2026-12-07 17:33:35,336] sem-locust-exp-smoke-40u/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-07 17:33:35,337] sem-locust-exp-smoke-40u/INFO/locust.runners: Worker 'sem-locust-exp-smoke-40u_310b5472c005472f8a4ffc90999da142' (index 3) quit. 0 workers ready.
+[2026-12-07 17:33:35,340] sem-locust-exp-smoke-40u/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-07 17:33:35,341] sem-locust-exp-smoke-40u/INFO/locust.runners: Worker 'sem-locust-exp-smoke-40u_a0550391342941488548ac709fcc6734' (index 2) quit. 0 workers ready.
+[2026-12-07 17:33:35,342] sem-locust-exp-smoke-40u/INFO/locust.runners: Worker 'sem-locust-exp-smoke-40u_7da89523204a4f29a12cbe71f93b3705' (index 0) quit. 0 workers ready.
+[2026-12-07 17:33:35,343] sem-locust-exp-smoke-40u/INFO/locust.runners: The last worker quit, stopping test.
+[2026-12-07 17:33:35,343] sem-locust-exp-smoke-40u/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-07 17:33:36,303] sem-locust-exp-smoke-40u/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+DELETE   api DELETE /events/:id/join-requests/me                                          127   23(18.11%) |      8       5      54      8 |    1.41        0.26
+GET      api GET /categories                                                              469     0(0.00%) |      4       3      36      4 |    5.21        0.00
+GET      api GET /events (discover)                                                      1860     0(0.00%) |      9       5     313      7 |   20.66        0.00
+GET      api GET /events/:id (detail)                                                     863     0(0.00%) |      8       4     504      6 |    9.58        0.00
+GET      api GET /events/:id/comments                                                     629     0(0.00%) |      6       5      15      7 |    6.99        0.00
+GET      api GET /me/notifications                                                        423     0(0.00%) |      7       5      64      7 |    4.70        0.00
+PATCH    api PATCH /events/:id/leave                                                      123     0(0.00%) |      9       6      16      9 |    1.37        0.00
+POST     api POST /events/:id/join                                                        296     0(0.00%) |      9       5      26      9 |    3.29        0.00
+POST     api POST /events/:id/join-request                                                267     0(0.00%) |      8       6      48      9 |    2.97        0.00
+GET      web GET /                                                                       1009     0(0.00%) |      5       2     273      3 |   11.21        0.00
+GET      web GET /api/docs/                                                               356     0(0.00%) |      4       2     206      3 |    3.95        0.00
+GET      web GET /assets/app.css                                                          979     0(0.00%) |      5       3     208      5 |   10.87        0.00
+GET      web GET /assets/app.js                                                           227     0(0.00%) |     11       5     504      9 |    2.52        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      7628    23(0.30%) |      7       2     504      6 |   84.72        0.26
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+DELETE   api DELETE /events/:id/join-requests/me                                                 8      8      8      9      9      9     11     11     54     54     54    127
+GET      api GET /categories                                                                     4      4      5      5      5      6      7      7     36     36     36    469
+GET      api GET /events (discover)                                                              7      7      8      8      8      9     13    130    310    310    310   1860
+GET      api GET /events/:id (detail)                                                            6      7      7      8      9     10     13     27    500    500    500    863
+GET      api GET /events/:id/comments                                                            7      7      7      7      8      9     10     11     15     15     15    629
+GET      api GET /me/notifications                                                               7      7      8      8      9      9     14     17     65     65     65    423
+PATCH    api PATCH /events/:id/leave                                                             9      9     10     10     11     12     14     15     17     17     17    123
+POST     api POST /events/:id/join                                                               9     10     10     11     12     13     15     20     27     27     27    296
+POST     api POST /events/:id/join-request                                                       9      9     10     10     11     12     14     17     49     49     49    267
+GET      web GET /                                                                               3      4      4      4      4      5      7     79    270    270    270   1009
+GET      web GET /api/docs/                                                                      3      4      4      4      4      5      9     11    210    210    210    356
+GET      web GET /assets/app.css                                                                 5      5      6      6      7      8     10     14    210    210    210    979
+GET      web GET /assets/app.js                                                                  9      9     10     10     13     16     21     22    500    500    500    227
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              6      7      8      8      9     10     13     19    290    500    500   7628
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+23                 DELETE api DELETE /events/:id/join-requests/me: 'cancel join-request HTTP 409'                      
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+[2026-12-07T17:33:39Z] Locust exited with code 1 (stopped_by_user=0)
+Copying file:///opt/sem-loadtest/locust_stats.csv to gs://sem-test-results-project-72f15835-9e20-4691-877/runs/exp-smoke-40u/locust_stats.csv
+  
+
+Copying file:///opt/sem-loadtest/locust_stats_history.csv to gs://sem-test-results-project-72f15835-9e20-4691-877/runs/exp-smoke-40u/locust_stats_history.csv
+  
+
+Copying file:///opt/sem-loadtest/locust_failures.csv to gs://sem-test-results-project-72f15835-9e20-4691-877/runs/exp-smoke-40u/locust_failures.csv
+  
+
+Copying file:///opt/sem-loadtest/runner.log to gs://sem-test-results-project-72f15835-9e20-4691-877/runs/exp-smoke-40u/runner.log
+  

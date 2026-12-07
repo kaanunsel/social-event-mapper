@@ -1,0 +1,89 @@
+{
+  "cluster": "sem-gke",
+  "zone": "europe-north2-a",
+  "node_pool": "sem-pool",
+  "node_machine_type": "e2-medium",
+  "initial_node_count": 3,
+  "node_autoscaling": {
+    "enabled": true,
+    "locationPolicy": "BALANCED",
+    "maxNodeCount": 4,
+    "minNodeCount": 2
+  },
+  "hpas": {
+    "sem-api-hpa": {
+      "minReplicas": 1,
+      "maxReplicas": 4,
+      "targetCPUUtilization": 70
+    },
+    "sem-web-hpa": {
+      "minReplicas": 1,
+      "maxReplicas": 3,
+      "targetCPUUtilization": 70
+    }
+  },
+  "deployments": {
+    "sem-api": {
+      "replicas": 1,
+      "readyReplicas": 1,
+      "image": "europe-north2-docker.pkg.dev/project-72f15835-9e20-4691-877/sem-images/api:v1.1.0",
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1536Mi"
+        },
+        "requests": {
+          "cpu": "250m",
+          "memory": "512Mi"
+        }
+      }
+    },
+    "sem-web": {
+      "replicas": 1,
+      "readyReplicas": 1,
+      "image": "europe-north2-docker.pkg.dev/project-72f15835-9e20-4691-877/sem-images/web:v1.1.0",
+      "resources": {
+        "limits": {
+          "cpu": "500m",
+          "memory": "512Mi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      }
+    }
+  },
+  "db_topology": {
+    "primary": {
+      "name": "sem-db",
+      "ip": "10.10.0.10",
+      "machine_type": "e2-small"
+    },
+    "replicas": [
+      {
+        "name": "sem-db-replica-1",
+        "ip": "10.10.0.11",
+        "machine_type": "e2-small"
+      },
+      {
+        "name": "sem-db-replica-2",
+        "ip": "10.10.0.12",
+        "machine_type": "e2-small"
+      }
+    ]
+  },
+  "locust_runner": {
+    "machine_type": "e2-standard-4",
+    "vcpus": 4,
+    "processes": 4,
+    "login_excluded": true,
+    "auth_mode": "pre-minted HS256 JWT tokens (zero /api/auth/login calls)"
+  },
+  "run_id": "exp-smoke-40u",
+  "profile": "smoke-verify",
+  "users": 40,
+  "spawn_rate": 10,
+  "duration": "90s",
+  "target_host": "https://socialeventmapper.com"
+}

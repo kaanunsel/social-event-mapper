@@ -1,0 +1,301 @@
+{
+  "run_id": "exp-b-hpa-500u",
+  "profile": "hpa-autoscaling",
+  "manifest": {
+    "run_id": "exp-b-hpa-500u",
+    "profile": "hpa-autoscaling",
+    "target_host": "https://socialeventmapper.com",
+    "users": 500,
+    "spawn_rate": 10,
+    "duration": "6m",
+    "status": "FAILED",
+    "desired_state": "RUNNING",
+    "vm_name": "sem-locust-exp-b-hpa-500u",
+    "created_at": "2026-12-07T17:50:00Z",
+    "expires_at": "2026-12-07T18:15:00Z",
+    "started_at": "2026-12-07T17:51:44.903627Z",
+    "exit_code": 1,
+    "finished_at": "2026-12-07T17:57:54.445819Z"
+  },
+  "locust_aggregated": {
+    "method": "",
+    "name": "Aggregated",
+    "requests": 450050,
+    "failures": 1,
+    "failure_rate_pct": 0.0,
+    "rps": 1249.81,
+    "median_ms": 7.0,
+    "avg_ms": 24.56,
+    "p95_ms": 100.0,
+    "p99_ms": 240.0,
+    "max_ms": 25808.57,
+    "peak_rps": 1455.1,
+    "max_concurrent_users": 500,
+    "web_requests": 210305,
+    "web_failures": 0,
+    "web_share_pct": 46.73,
+    "api_requests": 239745,
+    "api_failures": 1,
+    "api_share_pct": 53.27,
+    "login_requests": 0
+  },
+  "locust_endpoints": [
+    {
+      "method": "DELETE",
+      "name": "api DELETE /events/:id/join-requests/me",
+      "requests": 7486,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 20.79,
+      "median_ms": 8.0,
+      "avg_ms": 26.13,
+      "p95_ms": 120.0,
+      "p99_ms": 210.0,
+      "max_ms": 16064.19
+    },
+    {
+      "method": "GET",
+      "name": "api GET /categories",
+      "requests": 32280,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 89.64,
+      "median_ms": 4.0,
+      "avg_ms": 20.7,
+      "p95_ms": 110.0,
+      "p99_ms": 220.0,
+      "max_ms": 15573.48
+    },
+    {
+      "method": "GET",
+      "name": "api GET /events (discover)",
+      "requests": 97763,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 271.49,
+      "median_ms": 7.0,
+      "avg_ms": 35.89,
+      "p95_ms": 150.0,
+      "p99_ms": 360.0,
+      "max_ms": 25808.57
+    },
+    {
+      "method": "GET",
+      "name": "api GET /events/:id (detail)",
+      "requests": 33731,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 93.67,
+      "median_ms": 7.0,
+      "avg_ms": 53.08,
+      "p95_ms": 190.0,
+      "p99_ms": 680.0,
+      "max_ms": 24827.88
+    },
+    {
+      "method": "GET",
+      "name": "api GET /events/:id/comments",
+      "requests": 25269,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 70.17,
+      "median_ms": 7.0,
+      "avg_ms": 42.1,
+      "p95_ms": 170.0,
+      "p99_ms": 450.0,
+      "max_ms": 9643.45
+    },
+    {
+      "method": "GET",
+      "name": "api GET /me/notifications",
+      "requests": 16761,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 46.55,
+      "median_ms": 8.0,
+      "avg_ms": 51.66,
+      "p95_ms": 190.0,
+      "p99_ms": 620.0,
+      "max_ms": 11636.18
+    },
+    {
+      "method": "PATCH",
+      "name": "api PATCH /events/:id/leave",
+      "requests": 7411,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 20.58,
+      "median_ms": 9.0,
+      "avg_ms": 24.82,
+      "p95_ms": 120.0,
+      "p99_ms": 220.0,
+      "max_ms": 2379.67
+    },
+    {
+      "method": "POST",
+      "name": "api POST /events/:id/join",
+      "requests": 9488,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 26.35,
+      "median_ms": 10.0,
+      "avg_ms": 25.06,
+      "p95_ms": 95.0,
+      "p99_ms": 210.0,
+      "max_ms": 6127.07
+    },
+    {
+      "method": "POST",
+      "name": "api POST /events/:id/join-request",
+      "requests": 9556,
+      "failures": 1,
+      "failure_rate_pct": 0.01,
+      "rps": 26.54,
+      "median_ms": 9.0,
+      "avg_ms": 24.25,
+      "p95_ms": 100.0,
+      "p99_ms": 210.0,
+      "max_ms": 2458.47
+    },
+    {
+      "method": "GET",
+      "name": "web GET /",
+      "requests": 75627,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 210.02,
+      "median_ms": 4.0,
+      "avg_ms": 5.97,
+      "p95_ms": 14.0,
+      "p99_ms": 45.0,
+      "max_ms": 758.19
+    },
+    {
+      "method": "GET",
+      "name": "web GET /api/docs/",
+      "requests": 35125,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 97.54,
+      "median_ms": 4.0,
+      "avg_ms": 5.86,
+      "p95_ms": 13.0,
+      "p99_ms": 41.0,
+      "max_ms": 721.35
+    },
+    {
+      "method": "GET",
+      "name": "web GET /assets/app.css",
+      "requests": 64139,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 178.12,
+      "median_ms": 6.0,
+      "avg_ms": 12.92,
+      "p95_ms": 37.0,
+      "p99_ms": 150.0,
+      "max_ms": 883.12
+    },
+    {
+      "method": "GET",
+      "name": "web GET /assets/app.js",
+      "requests": 35414,
+      "failures": 0,
+      "failure_rate_pct": 0.0,
+      "rps": 98.35,
+      "median_ms": 10.0,
+      "avg_ms": 23.13,
+      "p95_ms": 58.0,
+      "p99_ms": 280.0,
+      "max_ms": 1282.5
+    }
+  ],
+  "k8s_scaling": {
+    "min_nodes": 4,
+    "max_nodes": 5,
+    "api_min_ready_pods": 1,
+    "api_max_ready_pods": 4,
+    "api_max_desired_pods": 4,
+    "api_peak_cpu_m": 937,
+    "api_peak_mem_mi": 250,
+    "web_min_ready_pods": 1,
+    "web_max_ready_pods": 3,
+    "web_max_desired_pods": 3,
+    "web_peak_cpu_m": 173,
+    "web_peak_mem_mi": 17
+  },
+  "db_read_replica_offload": {
+    "primary_xact_commit": 74086,
+    "replica_1_xact_commit": 289949,
+    "replica_2_xact_commit": 290413,
+    "replica_xact_commit_share_pct": 88.68,
+    "primary_table_scans": 309520,
+    "replica_1_table_scans": 5425635,
+    "replica_2_table_scans": 5433273,
+    "replica_table_scans_share_pct": 97.23,
+    "primary_tup_returned": 5542619,
+    "replica_1_tup_returned": 17595243,
+    "replica_2_tup_returned": 17610950,
+    "replica_tup_returned_share_pct": 86.4,
+    "replica_blks_hit_share_pct": 89.37,
+    "primary_row_writes": 42835,
+    "replica_row_writes": 0,
+    "max_replay_lag_bytes": 454504
+  },
+  "gcp_vm_cpu_summary": {
+    "gke-sem-gke-sem-pool-b84456f7-g7cd": {
+      "samples": 10,
+      "avg_cpu_pct": 42.75,
+      "peak_cpu_pct": 75.15,
+      "min_cpu_pct": 13.38
+    },
+    "sem-db": {
+      "samples": 10,
+      "avg_cpu_pct": 44.59,
+      "peak_cpu_pct": 70.87,
+      "min_cpu_pct": 15.97
+    },
+    "gke-sem-gke-sem-pool-b84456f7-r2qd": {
+      "samples": 9,
+      "avg_cpu_pct": 62.06,
+      "peak_cpu_pct": 98.15,
+      "min_cpu_pct": 13.85
+    },
+    "gke-sem-gke-sem-pool-b84456f7-3g7p": {
+      "samples": 10,
+      "avg_cpu_pct": 45.25,
+      "peak_cpu_pct": 74.92,
+      "min_cpu_pct": 16.98
+    },
+    "sem-locust-exp-b-hpa-500u": {
+      "samples": 7,
+      "avg_cpu_pct": 42.96,
+      "peak_cpu_pct": 56.43,
+      "min_cpu_pct": 15.21
+    },
+    "sem-db-replica-2": {
+      "samples": 10,
+      "avg_cpu_pct": 73.46,
+      "peak_cpu_pct": 128.7,
+      "min_cpu_pct": 15.76
+    },
+    "gke-sem-gke-sem-pool-b84456f7-svxc": {
+      "samples": 5,
+      "avg_cpu_pct": 75.83,
+      "peak_cpu_pct": 94.98,
+      "min_cpu_pct": 55.0
+    },
+    "gke-sem-gke-sem-pool-b84456f7-bp6l": {
+      "samples": 10,
+      "avg_cpu_pct": 18.91,
+      "peak_cpu_pct": 19.96,
+      "min_cpu_pct": 17.95
+    },
+    "sem-db-replica-1": {
+      "samples": 10,
+      "avg_cpu_pct": 69.36,
+      "peak_cpu_pct": 119.41,
+      "min_cpu_pct": 13.39
+    }
+  }
+}

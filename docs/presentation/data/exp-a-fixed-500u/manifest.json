@@ -1,0 +1,16 @@
+{
+  "run_id": "exp-a-fixed-500u",
+  "profile": "fixed-no-hpa",
+  "target_host": "https://socialeventmapper.com",
+  "users": 500,
+  "spawn_rate": 10,
+  "duration": "6m",
+  "status": "FAILED",
+  "desired_state": "RUNNING",
+  "vm_name": "sem-locust-exp-a-fixed-500u",
+  "created_at": "2026-12-07T17:37:27Z",
+  "expires_at": "2026-12-07T18:02:27Z",
+  "started_at": "2026-12-07T17:39:04.515753Z",
+  "exit_code": 1,
+  "finished_at": "2026-12-07T17:45:16.733667Z"
+}

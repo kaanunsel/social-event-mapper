@@ -1,0 +1,1884 @@
+{
+  "received_bytes_count": {
+    "timeSeries": [
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "gke-sem-gke-sem-pool-b84456f7-g7cd"
+          },
+          "type": "compute.googleapis.com/instance/network/received_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "zone": "europe-north2-a",
+            "instance_id": "1849864536517735461",
+            "project_id": "project-72f15835-9e20-4691-877"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "58488352"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "76439179"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "81502420"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "91815407"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "94300736"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "24692307"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "2103688"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "1627988"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "2073274"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "1506810"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "sem-db"
+          },
+          "type": "compute.googleapis.com/instance/network/received_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "project_id": "project-72f15835-9e20-4691-877",
+            "instance_id": "2272385182643549498",
+            "zone": "europe-north2-a"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "6868791"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "8827624"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "10442891"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "11015084"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "11033711"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "6756058"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "946468"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "80143"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "41817"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "27414"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "instance_name": "gke-sem-gke-sem-pool-b84456f7-r2qd",
+            "loadbalanced": "false"
+          },
+          "type": "compute.googleapis.com/instance/network/received_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "instance_id": "3324857950660153236",
+            "zone": "europe-north2-a",
+            "project_id": "project-72f15835-9e20-4691-877"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "59995912"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "75209340"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "81477291"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "86913048"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "136826301"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "105231068"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "18574601"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "1421772"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "678884542"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "134688494"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "gke-sem-gke-sem-pool-b84456f7-3g7p"
+          },
+          "type": "compute.googleapis.com/instance/network/received_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "instance_id": "5116603648104429412",
+            "zone": "europe-north2-a",
+            "project_id": "project-72f15835-9e20-4691-877"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "56784639"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "90502351"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "100431181"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "100781153"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "112091733"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "87743295"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "18096102"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "709838"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "13499228"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "18398979"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "instance_name": "sem-locust-exp-b-hpa-500u",
+            "loadbalanced": "false"
+          },
+          "type": "compute.googleapis.com/instance/network/received_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "project_id": "project-72f15835-9e20-4691-877",
+            "instance_id": "5219972262399790882",
+            "zone": "europe-north2-a"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "2005851287"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "8696368601"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "9421953779"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "9329814328"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "8636237418"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "5278213231"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "491305720"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "81209464"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "instance_name": "sem-db-replica-2",
+            "loadbalanced": "false"
+          },
+          "type": "compute.googleapis.com/instance/network/received_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "project_id": "project-72f15835-9e20-4691-877",
+            "zone": "europe-north2-a",
+            "instance_id": "5384639616311327067"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "11332932"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "20938392"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "21384352"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "19672897"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "19849635"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "13328319"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "3640545"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "43557"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "32806"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "24184"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "gke-sem-gke-sem-pool-b84456f7-svxc"
+          },
+          "type": "compute.googleapis.com/instance/network/received_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "instance_id": "6727713964655594650",
+            "project_id": "project-72f15835-9e20-4691-877",
+            "zone": "europe-north2-a"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "49935116"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "68199963"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "80281939"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "179711516"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "715973303"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "instance_name": "gke-sem-gke-sem-pool-b84456f7-bp6l",
+            "loadbalanced": "false"
+          },
+          "type": "compute.googleapis.com/instance/network/received_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "project_id": "project-72f15835-9e20-4691-877",
+            "zone": "europe-north2-a",
+            "instance_id": "7374123988860761957"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "855951"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "799757"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "871022"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "2334563"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "3190124"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "1313175"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "849641"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "1201679"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "2505150"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "2432025"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "sem-db-replica-1"
+          },
+          "type": "compute.googleapis.com/instance/network/received_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "zone": "europe-north2-a",
+            "project_id": "project-72f15835-9e20-4691-877",
+            "instance_id": "8315145383474592090"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "10700627"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "20412252"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "21239777"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "19717297"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "19882240"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "13256491"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "3580574"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "45091"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "30389"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "18761"
+            }
+          }
+        ]
+      }
+    ],
+    "unit": "By"
+  },
+  "sent_bytes_count": {
+    "timeSeries": [
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "gke-sem-gke-sem-pool-b84456f7-g7cd"
+          },
+          "type": "compute.googleapis.com/instance/network/sent_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "instance_id": "1849864536517735461",
+            "zone": "europe-north2-a",
+            "project_id": "project-72f15835-9e20-4691-877"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "2245185851"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "2932300879"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "3074752775"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "3122796091"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "1939589367"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "382241009"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "2913104"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "2356816"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "3057122"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "3023642"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "sem-db"
+          },
+          "type": "compute.googleapis.com/instance/network/sent_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "instance_id": "2272385182643549498",
+            "project_id": "project-72f15835-9e20-4691-877",
+            "zone": "europe-north2-a"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "13387285"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "24826268"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "19754463"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "19528763"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "20328781"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "17689398"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "4135410"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "837604"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "654318"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "624227"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "instance_name": "gke-sem-gke-sem-pool-b84456f7-r2qd",
+            "loadbalanced": "false"
+          },
+          "type": "compute.googleapis.com/instance/network/sent_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "instance_id": "3324857950660153236",
+            "zone": "europe-north2-a",
+            "project_id": "project-72f15835-9e20-4691-877"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "2357333300"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "2950446718"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "3111960363"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "3147117447"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "3624848616"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "791375883"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "28657350"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "1765326"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "4687142"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "871465"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "gke-sem-gke-sem-pool-b84456f7-3g7p"
+          },
+          "type": "compute.googleapis.com/instance/network/sent_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "zone": "europe-north2-a",
+            "project_id": "project-72f15835-9e20-4691-877",
+            "instance_id": "5116603648104429412"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "1884464479"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "2976819781"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "3177016218"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "3156489890"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "3936877238"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "3453599970"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "678394606"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "3240569"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "3189071"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "3088254"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "instance_name": "sem-locust-exp-b-hpa-500u",
+            "loadbalanced": "false"
+          },
+          "type": "compute.googleapis.com/instance/network/sent_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "project_id": "project-72f15835-9e20-4691-877",
+            "instance_id": "5219972262399790882",
+            "zone": "europe-north2-a"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "12900531"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "55550127"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "59129392"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "59166029"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "57934844"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "42843303"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "5102845"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "254286"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "sem-db-replica-2"
+          },
+          "type": "compute.googleapis.com/instance/network/sent_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "project_id": "project-72f15835-9e20-4691-877",
+            "instance_id": "5384639616311327067",
+            "zone": "europe-north2-a"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "32291970"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "51899853"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "55912204"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "56307243"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "54991026"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "30493131"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "5944473"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "617868"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "610656"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "609406"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "instance_name": "gke-sem-gke-sem-pool-b84456f7-svxc",
+            "loadbalanced": "false"
+          },
+          "type": "compute.googleapis.com/instance/network/sent_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "project_id": "project-72f15835-9e20-4691-877",
+            "instance_id": "6727713964655594650",
+            "zone": "europe-north2-a"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "114288117"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "154873647"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "176529275"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "161389752"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "29899327"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "gke-sem-gke-sem-pool-b84456f7-bp6l"
+          },
+          "type": "compute.googleapis.com/instance/network/sent_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "project_id": "project-72f15835-9e20-4691-877",
+            "zone": "europe-north2-a",
+            "instance_id": "7374123988860761957"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "3894698"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "3906236"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "3922236"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "4083600"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "4184426"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "3956662"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "3891986"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "3910089"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "4068758"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "4007831"
+            }
+          }
+        ]
+      },
+      {
+        "metric": {
+          "labels": {
+            "loadbalanced": "false",
+            "instance_name": "sem-db-replica-1"
+          },
+          "type": "compute.googleapis.com/instance/network/sent_bytes_count"
+        },
+        "resource": {
+          "type": "gce_instance",
+          "labels": {
+            "project_id": "project-72f15835-9e20-4691-877",
+            "instance_id": "8315145383474592090",
+            "zone": "europe-north2-a"
+          }
+        },
+        "metricKind": "DELTA",
+        "valueType": "INT64",
+        "points": [
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:57:00.001Z",
+              "endTime": "2026-12-07T17:58:00Z"
+            },
+            "value": {
+              "int64Value": "32579644"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:56:00.001Z",
+              "endTime": "2026-12-07T17:57:00Z"
+            },
+            "value": {
+              "int64Value": "51774089"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:55:00.001Z",
+              "endTime": "2026-12-07T17:56:00Z"
+            },
+            "value": {
+              "int64Value": "56049951"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:54:00.001Z",
+              "endTime": "2026-12-07T17:55:00Z"
+            },
+            "value": {
+              "int64Value": "56575102"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:53:00.001Z",
+              "endTime": "2026-12-07T17:54:00Z"
+            },
+            "value": {
+              "int64Value": "54908707"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:52:00.001Z",
+              "endTime": "2026-12-07T17:53:00Z"
+            },
+            "value": {
+              "int64Value": "30121627"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:51:00.001Z",
+              "endTime": "2026-12-07T17:52:00Z"
+            },
+            "value": {
+              "int64Value": "5896546"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:50:00.001Z",
+              "endTime": "2026-12-07T17:51:00Z"
+            },
+            "value": {
+              "int64Value": "650534"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:49:00.001Z",
+              "endTime": "2026-12-07T17:50:00Z"
+            },
+            "value": {
+              "int64Value": "632407"
+            }
+          },
+          {
+            "interval": {
+              "startTime": "2026-12-07T17:48:00.001Z",
+              "endTime": "2026-12-07T17:49:00Z"
+            },
+            "value": {
+              "int64Value": "608062"
+            }
+          }
+        ]
+      }
+    ],
+    "unit": "By"
+  }
+}

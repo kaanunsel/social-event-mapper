@@ -1,0 +1,442 @@
+{
+  "timeSeries": [
+    {
+      "metric": {
+        "labels": {
+          "instance_name": "gke-sem-gke-sem-pool-b84456f7-g7cd"
+        },
+        "type": "compute.googleapis.com/instance/cpu/utilization"
+      },
+      "resource": {
+        "type": "gce_instance",
+        "labels": {
+          "instance_id": "1849864536517735461",
+          "zone": "europe-north2-a",
+          "project_id": "project-72f15835-9e20-4691-877"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:33:00Z",
+            "endTime": "2026-12-07T17:33:00Z"
+          },
+          "value": {
+            "doubleValue": 0.2646083398160651
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:32:00Z",
+            "endTime": "2026-12-07T17:32:00Z"
+          },
+          "value": {
+            "doubleValue": 0.16981924473775506
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:31:00Z",
+            "endTime": "2026-12-07T17:31:00Z"
+          },
+          "value": {
+            "doubleValue": 0.13935840460996285
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:30:00Z",
+            "endTime": "2026-12-07T17:30:00Z"
+          },
+          "value": {
+            "doubleValue": 0.1430867269834645
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:29:00Z",
+            "endTime": "2026-12-07T17:29:00Z"
+          },
+          "value": {
+            "doubleValue": 0.14068838885560428
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "instance_name": "sem-db"
+        },
+        "type": "compute.googleapis.com/instance/cpu/utilization"
+      },
+      "resource": {
+        "type": "gce_instance",
+        "labels": {
+          "instance_id": "2272385182643549498",
+          "zone": "europe-north2-a",
+          "project_id": "project-72f15835-9e20-4691-877"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:33:00Z",
+            "endTime": "2026-12-07T17:33:00Z"
+          },
+          "value": {
+            "doubleValue": 0.23660223847850828
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:32:00Z",
+            "endTime": "2026-12-07T17:32:00Z"
+          },
+          "value": {
+            "doubleValue": 0.20767184515354983
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:31:00Z",
+            "endTime": "2026-12-07T17:31:00Z"
+          },
+          "value": {
+            "doubleValue": 0.17839611027077354
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:30:00Z",
+            "endTime": "2026-12-07T17:30:00Z"
+          },
+          "value": {
+            "doubleValue": 0.15680662622330221
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:29:00Z",
+            "endTime": "2026-12-07T17:29:00Z"
+          },
+          "value": {
+            "doubleValue": 0.1555368921970171
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "instance_name": "sem-locust-exp-smoke-40u"
+        },
+        "type": "compute.googleapis.com/instance/cpu/utilization"
+      },
+      "resource": {
+        "type": "gce_instance",
+        "labels": {
+          "project_id": "project-72f15835-9e20-4691-877",
+          "zone": "europe-north2-a",
+          "instance_id": "4189028056632611802"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:33:00Z",
+            "endTime": "2026-12-07T17:33:00Z"
+          },
+          "value": {
+            "doubleValue": 0.09077767015699108
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:32:00Z",
+            "endTime": "2026-12-07T17:32:00Z"
+          },
+          "value": {
+            "doubleValue": 0.17211329316444382
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:31:00Z",
+            "endTime": "2026-12-07T17:31:00Z"
+          },
+          "value": {
+            "doubleValue": 0.04114834619607863
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "instance_name": "gke-sem-gke-sem-pool-b84456f7-3g7p"
+        },
+        "type": "compute.googleapis.com/instance/cpu/utilization"
+      },
+      "resource": {
+        "type": "gce_instance",
+        "labels": {
+          "instance_id": "5116603648104429412",
+          "zone": "europe-north2-a",
+          "project_id": "project-72f15835-9e20-4691-877"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:33:00Z",
+            "endTime": "2026-12-07T17:33:00Z"
+          },
+          "value": {
+            "doubleValue": 0.15664878839002844
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:32:00Z",
+            "endTime": "2026-12-07T17:32:00Z"
+          },
+          "value": {
+            "doubleValue": 0.1515330590461152
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:31:00Z",
+            "endTime": "2026-12-07T17:31:00Z"
+          },
+          "value": {
+            "doubleValue": 0.14937228486630072
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:30:00Z",
+            "endTime": "2026-12-07T17:30:00Z"
+          },
+          "value": {
+            "doubleValue": 0.155778103836235
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:29:00Z",
+            "endTime": "2026-12-07T17:29:00Z"
+          },
+          "value": {
+            "doubleValue": 0.1577529435645033
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "instance_name": "sem-db-replica-2"
+        },
+        "type": "compute.googleapis.com/instance/cpu/utilization"
+      },
+      "resource": {
+        "type": "gce_instance",
+        "labels": {
+          "project_id": "project-72f15835-9e20-4691-877",
+          "zone": "europe-north2-a",
+          "instance_id": "5384639616311327067"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:33:00Z",
+            "endTime": "2026-12-07T17:33:00Z"
+          },
+          "value": {
+            "doubleValue": 0.26279927313402895
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:32:00Z",
+            "endTime": "2026-12-07T17:32:00Z"
+          },
+          "value": {
+            "doubleValue": 0.19634241629726906
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:31:00Z",
+            "endTime": "2026-12-07T17:31:00Z"
+          },
+          "value": {
+            "doubleValue": 0.17445494414071921
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:30:00Z",
+            "endTime": "2026-12-07T17:30:00Z"
+          },
+          "value": {
+            "doubleValue": 0.1472469069069613
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:29:00Z",
+            "endTime": "2026-12-07T17:29:00Z"
+          },
+          "value": {
+            "doubleValue": 0.1525269132453938
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "instance_name": "gke-sem-gke-sem-pool-b84456f7-bp6l"
+        },
+        "type": "compute.googleapis.com/instance/cpu/utilization"
+      },
+      "resource": {
+        "type": "gce_instance",
+        "labels": {
+          "instance_id": "7374123988860761957",
+          "zone": "europe-north2-a",
+          "project_id": "project-72f15835-9e20-4691-877"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:33:00Z",
+            "endTime": "2026-12-07T17:33:00Z"
+          },
+          "value": {
+            "doubleValue": 0.18372423442694602
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:32:00Z",
+            "endTime": "2026-12-07T17:32:00Z"
+          },
+          "value": {
+            "doubleValue": 0.18592583981021182
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:31:00Z",
+            "endTime": "2026-12-07T17:31:00Z"
+          },
+          "value": {
+            "doubleValue": 0.18738267097627007
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:30:00Z",
+            "endTime": "2026-12-07T17:30:00Z"
+          },
+          "value": {
+            "doubleValue": 0.18891967445506072
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:29:00Z",
+            "endTime": "2026-12-07T17:29:00Z"
+          },
+          "value": {
+            "doubleValue": 0.1846700247790788
+          }
+        }
+      ]
+    },
+    {
+      "metric": {
+        "labels": {
+          "instance_name": "sem-db-replica-1"
+        },
+        "type": "compute.googleapis.com/instance/cpu/utilization"
+      },
+      "resource": {
+        "type": "gce_instance",
+        "labels": {
+          "project_id": "project-72f15835-9e20-4691-877",
+          "zone": "europe-north2-a",
+          "instance_id": "8315145383474592090"
+        }
+      },
+      "metricKind": "GAUGE",
+      "valueType": "DOUBLE",
+      "points": [
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:33:00Z",
+            "endTime": "2026-12-07T17:33:00Z"
+          },
+          "value": {
+            "doubleValue": 0.2730354164844774
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:32:00Z",
+            "endTime": "2026-12-07T17:32:00Z"
+          },
+          "value": {
+            "doubleValue": 0.1694538496951054
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:31:00Z",
+            "endTime": "2026-12-07T17:31:00Z"
+          },
+          "value": {
+            "doubleValue": 0.16172362309376165
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:30:00Z",
+            "endTime": "2026-12-07T17:30:00Z"
+          },
+          "value": {
+            "doubleValue": 0.12862976741556623
+          }
+        },
+        {
+          "interval": {
+            "startTime": "2026-12-07T17:29:00Z",
+            "endTime": "2026-12-07T17:29:00Z"
+          },
+          "value": {
+            "doubleValue": 0.13152826890887656
+          }
+        }
+      ]
+    }
+  ],
+  "unit": "10^2.%"
+}

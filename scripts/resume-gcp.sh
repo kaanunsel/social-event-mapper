@@ -2,38 +2,89 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+TF_DIR="${REPO_ROOT}/infra/terraform"
+K8S_DIR="${REPO_ROOT}/deploy/kubernetes"
+
 PROJECT_ID="project-72f15835-9e20-4691-877"
 ZONE="europe-north2-a"
 SCHEDULER_REGION="europe-west1"
 CLUSTER="sem-gke"
-NODE_POOL="sem-pool"
+GATEWAY_IP_NAME="sem-gateway-ip"
 DB_VM="sem-db"
 
 echo "==> Starting PostGIS VM ${DB_VM}..."
-gcloud compute instances start "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
+VM_STATUS="$(gcloud compute instances describe "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)')"
+if [[ "${VM_STATUS}" != "RUNNING" ]]; then
+  gcloud compute instances start "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
+else
+  echo "==> PostGIS VM ${DB_VM} is already RUNNING."
+fi
 
-echo "==> Resizing GKE node pool ${NODE_POOL} to 2 nodes and re-enabling autoscaling..."
-gcloud container clusters resize "${CLUSTER}" --node-pool="${NODE_POOL}" --num-nodes=2 --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
-gcloud container clusters update "${CLUSTER}" --enable-autoscaling --min-nodes=2 --max-nodes=4 --node-pool="${NODE_POOL}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
+echo "==> Recreating Cloud NAT, Global Static IP, and GKE cluster via Terraform..."
+terraform -chdir="${TF_DIR}" init -input=false
+terraform -chdir="${TF_DIR}" apply -auto-approve \
+  -target=google_compute_router_nat.nat \
+  -target=google_compute_global_address.gateway_ip \
+  -target=google_container_cluster.primary \
+  -target=google_container_node_pool.primary_nodes \
+  -target=google_service_account_iam_member.workload_identity
 
 echo "==> Connecting to GKE cluster ${CLUSTER}..."
 gcloud container clusters get-credentials "${CLUSTER}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
 
-echo "==> Restoring GKE Gateway sem-gateway..."
-kubectl apply -f "${SCRIPT_DIR}/../deploy/kubernetes/gateway.yaml"
+echo "==> Applying base Kubernetes resources (namespace, service accounts, configmap)..."
+kubectl apply -f "${K8S_DIR}/namespace.yaml"
+kubectl apply -f "${K8S_DIR}/serviceaccounts.yaml"
+kubectl apply -f "${K8S_DIR}/configmap.yaml"
 
-echo "==> Scaling GKE deployments back to 1 replica..."
-kubectl -n sem scale deployment sem-api sem-web sem-grafana sem-otel-collector sem-test-controller --replicas=1
+echo "==> Syncing Kubernetes secrets from Google Secret Manager..."
+DB_PASSWORD="$(gcloud secrets versions access latest --secret=sem-db-password --project="${PROJECT_ID}")"
+JWT_SECRET="$(gcloud secrets versions access latest --secret=sem-jwt-secret --project="${PROJECT_ID}")"
+RESEND_CLIENT_API_KEY="$(gcloud secrets versions access latest --secret=sem-resend-api-key --project="${PROJECT_ID}")"
+CONTROLLER_PASSWORD="$(gcloud secrets versions access latest --secret=sem-controller-auth --project="${PROJECT_ID}")"
+
+kubectl -n sem create secret generic sem-app-secrets \
+  --from-literal=DB_PASSWORD="${DB_PASSWORD}" \
+  --from-literal=JWT_SECRET="${JWT_SECRET}" \
+  --from-literal=RESEND_CLIENT_API_KEY="${RESEND_CLIENT_API_KEY}" \
+  --dry-run=client -o yaml | kubectl apply -f -
+
+kubectl -n sem create secret generic sem-controller-secrets \
+  --from-literal=CONTROLLER_PASSWORD="${CONTROLLER_PASSWORD}" \
+  --dry-run=client -o yaml | kubectl apply -f -
+
+echo "==> Applying Kubernetes workloads and Gateway..."
+kubectl apply -f "${K8S_DIR}/otel-collector.yaml"
+kubectl apply -f "${K8S_DIR}/api-deployment.yaml"
+kubectl apply -f "${K8S_DIR}/web-deployment.yaml"
+kubectl apply -f "${K8S_DIR}/grafana-dashboards.yaml"
+kubectl apply -f "${K8S_DIR}/grafana.yaml"
+kubectl apply -f "${K8S_DIR}/test-controller.yaml"
+kubectl apply -f "${K8S_DIR}/gateway.yaml"
 
 echo "==> Waiting for rollouts..."
+kubectl -n sem rollout status deployment/sem-otel-collector --timeout=300s
 kubectl -n sem rollout status deployment/sem-api --timeout=300s
 kubectl -n sem rollout status deployment/sem-web --timeout=300s
+kubectl -n sem rollout status deployment/sem-test-controller --timeout=300s
 kubectl -n sem rollout status deployment/sem-grafana --timeout=300s
-kubectl -n sem rollout status deployment/sem-otel-collector --timeout=300s
 
 echo "==> Resuming Cloud Scheduler jobs..."
 gcloud scheduler jobs resume sem-event-lifecycle --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
 gcloud scheduler jobs resume sem-notification-cleanup --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
 
+NEW_GATEWAY_IP="$(gcloud compute addresses describe "${GATEWAY_IP_NAME}" --global --project="${PROJECT_ID}" --format='value(address)')"
+
+echo ""
 echo "==> System resumed! Current pods:"
 kubectl -n sem get pods
+echo ""
+echo "=================================================================="
+echo "  NEW GATEWAY IP: ${NEW_GATEWAY_IP}"
+echo "  Update DNS A records to point to ${NEW_GATEWAY_IP}:"
+echo "    - socialeventmapper.com"
+echo "    - app.socialeventmapper.com"
+echo "    - monitoring.socialeventmapper.com"
+echo "    - tests.socialeventmapper.com"
+echo "=================================================================="

@@ -2,30 +2,52 @@
 set -euo pipefail
 
 PROJECT_ID="project-72f15835-9e20-4691-877"
+REGION="europe-north2"
 ZONE="europe-north2-a"
 SCHEDULER_REGION="europe-west1"
 CLUSTER="sem-gke"
-NODE_POOL="sem-pool"
+ROUTER="sem-router"
+NAT="sem-nat"
+GATEWAY_IP="sem-gateway-ip"
 DB_VM="sem-db"
-
-echo "==> Connecting to GKE cluster ${CLUSTER}..."
-gcloud container clusters get-credentials "${CLUSTER}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
 
 echo "==> Pausing Cloud Scheduler jobs..."
 gcloud scheduler jobs pause sem-event-lifecycle --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
 gcloud scheduler jobs pause sem-notification-cleanup --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
 
-echo "==> Scaling GKE deployments to 0 (PVCs and DB data remain intact)..."
-kubectl -n sem scale deployment sem-api sem-web sem-grafana sem-otel-collector sem-test-controller --replicas=0 || true
+if gcloud container clusters describe "${CLUSTER}" --zone="${ZONE}" --project="${PROJECT_ID}" >/dev/null 2>&1; then
+  echo "==> Connecting to GKE cluster ${CLUSTER}..."
+  gcloud container clusters get-credentials "${CLUSTER}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
 
-echo "==> Deleting GKE Gateway sem-gateway to stop Global Load Balancer hourly charges (static IP & SSL cert preserved)..."
-kubectl -n sem delete gateway sem-gateway --ignore-not-found --wait=true
+  echo "==> Deleting GKE Gateway sem-gateway to cleanly release Global Load Balancer..."
+  kubectl -n sem delete gateway sem-gateway --ignore-not-found --wait=true || true
 
-echo "==> Disabling autoscaling and resizing GKE node pool ${NODE_POOL} to 0 nodes..."
-gcloud container clusters update "${CLUSTER}" --no-enable-autoscaling --node-pool="${NODE_POOL}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
-gcloud container clusters resize "${CLUSTER}" --node-pool="${NODE_POOL}" --num-nodes=0 --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
+  echo "==> Deleting GKE cluster ${CLUSTER} (stops GKE cluster management fee)..."
+  gcloud container clusters delete "${CLUSTER}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
+else
+  echo "==> GKE cluster ${CLUSTER} already deleted, skipping."
+fi
+
+if gcloud compute routers nats describe "${NAT}" --router="${ROUTER}" --region="${REGION}" --project="${PROJECT_ID}" >/dev/null 2>&1; then
+  echo "==> Deleting Cloud NAT ${NAT} on router ${ROUTER}..."
+  gcloud compute routers nats delete "${NAT}" --router="${ROUTER}" --region="${REGION}" --project="${PROJECT_ID}" --quiet
+else
+  echo "==> Cloud NAT ${NAT} already deleted, skipping."
+fi
+
+if gcloud compute addresses describe "${GATEWAY_IP}" --global --project="${PROJECT_ID}" >/dev/null 2>&1; then
+  echo "==> Deleting unused global static IP ${GATEWAY_IP}..."
+  gcloud compute addresses delete "${GATEWAY_IP}" --global --project="${PROJECT_ID}" --quiet
+else
+  echo "==> Global static IP ${GATEWAY_IP} already deleted, skipping."
+fi
 
 echo "==> Stopping PostGIS VM ${DB_VM} (boot/data disk preserved)..."
-gcloud compute instances stop "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
+VM_STATUS="$(gcloud compute instances describe "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)' 2>/dev/null || true)"
+if [[ "${VM_STATUS}" == "RUNNING" ]]; then
+  gcloud compute instances stop "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
+else
+  echo "==> PostGIS VM ${DB_VM} is already ${VM_STATUS:-not found}, skipping."
+fi
 
-echo "==> All compute workloads and Load Balancer paused safely. Persistent disks (DB + Grafana PVC), static IP, SSL cert, and GCS buckets are preserved."
+echo "==> Done! GKE cluster, Cloud NAT, and static IP deleted; PostGIS VM stopped. Persistent disks (sem-db), SSL cert, Secret Manager secrets, and GCS buckets are preserved."

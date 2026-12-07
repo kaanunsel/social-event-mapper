@@ -11,15 +11,21 @@ ZONE="europe-north2-a"
 SCHEDULER_REGION="europe-west1"
 CLUSTER="sem-gke"
 GATEWAY_IP_NAME="sem-gateway-ip"
-DB_VM="sem-db"
+DB_PRIMARY_VM="sem-db"
+DB_REPLICA_VMS=("sem-db-replica-1" "sem-db-replica-2")
 
-echo "==> Starting PostGIS VM ${DB_VM}..."
-VM_STATUS="$(gcloud compute instances describe "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)')"
-if [[ "${VM_STATUS}" != "RUNNING" ]]; then
-  gcloud compute instances start "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
-else
-  echo "==> PostGIS VM ${DB_VM} is already RUNNING."
-fi
+# Start primary first so streaming standbys can reconnect immediately on boot
+for vm in "${DB_PRIMARY_VM}" "${DB_REPLICA_VMS[@]}"; do
+  echo "==> Starting PostGIS VM ${vm}..."
+  VM_STATUS="$(gcloud compute instances describe "${vm}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)' 2>/dev/null || true)"
+  if [[ -z "${VM_STATUS}" ]]; then
+    echo "==> PostGIS VM ${vm} not found, skipping."
+  elif [[ "${VM_STATUS}" != "RUNNING" ]]; then
+    gcloud compute instances start "${vm}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
+  else
+    echo "==> PostGIS VM ${vm} is already RUNNING."
+  fi
+done
 
 echo "==> Recreating Cloud NAT and GKE cluster via Terraform (preserving Global Static IP ${GATEWAY_IP_NAME})..."
 terraform -chdir="${TF_DIR}" init -input=false

@@ -15,21 +15,24 @@ import (
 
 // FavoriteLocationRepository is the Postgres-backed implementation of favorite_location.Repository.
 type FavoriteLocationRepository struct {
-	pool *pgxpool.Pool
-	db   execer
+	pool   *pgxpool.Pool
+	db     execer
+	readDB execer
 }
 
-// NewFavoriteLocationRepository returns a repository that executes queries against the given connection pool.
-func NewFavoriteLocationRepository(pool *pgxpool.Pool) *FavoriteLocationRepository {
+// NewFavoriteLocationRepository returns a repository that executes writes
+// against pool and routes list reads across readPools when configured.
+func NewFavoriteLocationRepository(pool *pgxpool.Pool, readPools ...*pgxpool.Pool) *FavoriteLocationRepository {
 	return &FavoriteLocationRepository{
-		pool: pool,
-		db:   contextualRunner{fallback: pool},
+		pool:   pool,
+		db:     contextualRunner{fallback: pool},
+		readDB: newReadRunner(pool, readPools...),
 	}
 }
 
 // ListByUserID returns all favorite locations owned by the given user ordered alphabetically by name.
 func (r *FavoriteLocationRepository) ListByUserID(ctx context.Context, userID uuid.UUID) ([]domain.FavoriteLocation, error) {
-	rows, err := r.db.Query(ctx, `
+	rows, err := r.readDB.Query(ctx, `
 		SELECT
 			id,
 			user_id,

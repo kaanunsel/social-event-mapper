@@ -11,10 +11,27 @@ apt-get install -y postgresql postgis curl gnupg lsb-release
 PG_VERSION=$(ls /etc/postgresql | sort -V | tail -n 1)
 PG_CONF_DIR="/etc/postgresql/$${PG_VERSION}/main"
 
-# Configure PostgreSQL to listen on private VPC interface
-sed -i "s/^#*listen_addresses.*/listen_addresses = '*'/" "$${PG_CONF_DIR}/postgresql.conf"
+# Write idempotent PostgreSQL tuning and streaming replication config for e2-small (2 GiB RAM)
+mkdir -p "$${PG_CONF_DIR}/conf.d"
+cat <<'EOF' > "$${PG_CONF_DIR}/conf.d/99-sem-primary.conf"
+listen_addresses = '*'
+max_connections = 150
+shared_buffers = 512MB
+effective_cache_size = 1GB
+work_mem = 4MB
+maintenance_work_mem = 128MB
+jit = off
 
-# Allow connections from VPC primary and GKE pod subnets
+# Physical streaming replication
+wal_level = replica
+max_wal_senders = 10
+max_replication_slots = 10
+wal_keep_size = 256MB
+max_slot_wal_keep_size = 2GB
+hot_standby = on
+EOF
+
+# Allow application and replication connections from VPC primary and GKE pod subnets
 if ! grep -q "10.10.0.0/20" "$${PG_CONF_DIR}/pg_hba.conf"; then
   cat <<'EOF' >> "$${PG_CONF_DIR}/pg_hba.conf"
 host    all             all             10.10.0.0/20            scram-sha-256
@@ -22,15 +39,42 @@ host    all             all             10.20.0.0/16            scram-sha-256
 EOF
 fi
 
+if ! grep -q "host[[:space:]]\+replication[[:space:]]\+replicator" "$${PG_CONF_DIR}/pg_hba.conf"; then
+  cat <<'EOF' >> "$${PG_CONF_DIR}/pg_hba.conf"
+host    replication     replicator      10.10.0.0/20            scram-sha-256
+EOF
+fi
+
 systemctl enable postgresql
 systemctl restart postgresql
 
-# Fetch DB password from Secret Manager and configure database
+# Fetch DB and replication passwords from Secret Manager
 DB_PASSWORD=$(gcloud secrets versions access latest --secret="${db_password_secret_id}" --project="${project_id}")
+REPL_PASSWORD=$(gcloud secrets versions access latest --secret="${db_replication_password_secret_id}" --project="${project_id}")
 
 su - postgres -c "psql -v ON_ERROR_STOP=1" <<EOSQL
 ALTER USER postgres WITH PASSWORD '$${DB_PASSWORD}';
+DO \$\$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'replicator') THEN
+    CREATE ROLE replicator WITH REPLICATION LOGIN PASSWORD '$${REPL_PASSWORD}';
+  ELSE
+    ALTER ROLE replicator WITH REPLICATION LOGIN PASSWORD '$${REPL_PASSWORD}';
+  END IF;
+END
+\$\$;
 EOSQL
+
+# Ensure physical replication slots exist for each configured read replica
+for i in $(seq 1 ${replica_count}); do
+  SLOT_NAME="replica_$${i}"
+  su - postgres -c "psql -v ON_ERROR_STOP=1" <<EOSQL
+SELECT pg_create_physical_replication_slot('$${SLOT_NAME}')
+WHERE NOT EXISTS (
+  SELECT 1 FROM pg_replication_slots WHERE slot_name = '$${SLOT_NAME}'
+);
+EOSQL
+done
 
 if ! su - postgres -c "psql -tAc \"SELECT 1 FROM pg_database WHERE datname='sem'\"" | grep -q 1; then
   su - postgres -c "createdb sem"

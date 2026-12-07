@@ -48,3 +48,27 @@ variable "domain" {
   type        = string
   default     = "socialeventmapper.com"
 }
+
+variable "db_primary_machine_type" {
+  description = "Compute Engine machine type for the primary PostGIS VM"
+  type        = string
+  default     = "e2-small"
+}
+
+variable "db_replica_machine_type" {
+  description = "Compute Engine machine type for PostGIS read replica VMs"
+  type        = string
+  default     = "e2-small"
+}
+
+variable "db_replica_count" {
+  description = "Number of PostgreSQL streaming read replica VMs"
+  type        = number
+  default     = 2
+}
+
+variable "db_disk_size_gb" {
+  description = "Boot/data disk size in GiB for each PostGIS VM"
+  type        = number
+  default     = 15
+}

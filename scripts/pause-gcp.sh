@@ -9,7 +9,8 @@ CLUSTER="sem-gke"
 ROUTER="sem-router"
 NAT="sem-nat"
 GATEWAY_IP="sem-gateway-ip"
-DB_VM="sem-db"
+DB_PRIMARY_VM="sem-db"
+DB_REPLICA_VMS=("sem-db-replica-1" "sem-db-replica-2")
 
 echo "==> Pausing Cloud Scheduler jobs..."
 gcloud scheduler jobs pause sem-event-lifecycle --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
@@ -35,12 +36,15 @@ else
   echo "==> Cloud NAT ${NAT} already deleted, skipping."
 fi
 
-echo "==> Stopping PostGIS VM ${DB_VM} (boot/data disk preserved)..."
-VM_STATUS="$(gcloud compute instances describe "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)' 2>/dev/null || true)"
-if [[ "${VM_STATUS}" == "RUNNING" ]]; then
-  gcloud compute instances stop "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
-else
-  echo "==> PostGIS VM ${DB_VM} is already ${VM_STATUS:-not found}, skipping."
-fi
+# Stop read replicas first, then primary, so standbys flush cleanly before primary shuts down
+for vm in "${DB_REPLICA_VMS[@]}" "${DB_PRIMARY_VM}"; do
+  echo "==> Stopping PostGIS VM ${vm} (boot/data disk preserved)..."
+  VM_STATUS="$(gcloud compute instances describe "${vm}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)' 2>/dev/null || true)"
+  if [[ "${VM_STATUS}" == "RUNNING" ]]; then
+    gcloud compute instances stop "${vm}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
+  else
+    echo "==> PostGIS VM ${vm} is already ${VM_STATUS:-not found}, skipping."
+  fi
+done
 
-echo "==> Done! GKE cluster and Cloud NAT deleted; PostGIS VM stopped. Global static IP (${GATEWAY_IP}), persistent disks (sem-db), SSL cert, Secret Manager secrets, and GCS buckets are preserved."
+echo "==> Done! GKE cluster and Cloud NAT deleted; PostGIS primary and read replica VMs stopped. Global static IP (${GATEWAY_IP}), persistent disks, SSL cert, Secret Manager secrets, and GCS buckets are preserved."

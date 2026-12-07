@@ -218,10 +218,13 @@ func clearConfigEnv(t *testing.T) {
 		"APP_CONFIG_FILE",
 		"APP_PORT",
 		"DB_HOST",
+		"DB_READ_HOSTS",
 		"DB_PORT",
 		"DB_NAME",
 		"DB_USER",
 		"DB_PASSWORD",
+		"DB_MAX_CONNS",
+		"DB_READ_MAX_CONNS",
 		"JWT_SECRET",
 		"ACCESS_TOKEN_TTL",
 		"REFRESH_TOKEN_TTL",
@@ -297,6 +300,50 @@ func writeFile(t *testing.T, path, contents string) {
 	t.Helper()
 	if err := os.WriteFile(path, []byte(contents), 0o600); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestLoad_ReadReplicasAndPoolLimits(t *testing.T) {
+	// given
+	dir := t.TempDir()
+	t.Chdir(dir)
+	writeConfigFile(t, dir, "local", mockMailerConfigYAML("10.10.0.10"))
+	clearConfigEnv(t)
+	t.Setenv("JWT_SECRET", "test-secret-minimum")
+	t.Setenv("DB_READ_HOSTS", " 10.10.0.11 , 10.10.0.12, 10.10.0.11 ")
+	t.Setenv("DB_MAX_CONNS", "25")
+	t.Setenv("DB_READ_MAX_CONNS", "20")
+
+	// when
+	cfg, err := Load()
+
+	// then
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(cfg.DBReadHosts) != 2 || cfg.DBReadHosts[0] != "10.10.0.11" || cfg.DBReadHosts[1] != "10.10.0.12" {
+		t.Fatalf("expected deduplicated read hosts, got %v", cfg.DBReadHosts)
+	}
+	if cfg.DBMaxConns != 25 || cfg.DBReadMaxConns != 20 {
+		t.Fatalf("expected pool limits 25/20, got %d/%d", cfg.DBMaxConns, cfg.DBReadMaxConns)
+	}
+}
+
+func TestLoad_RejectsNegativePoolLimits(t *testing.T) {
+	// given
+	dir := t.TempDir()
+	t.Chdir(dir)
+	writeConfigFile(t, dir, "local", mockMailerConfigYAML("localhost"))
+	clearConfigEnv(t)
+	t.Setenv("JWT_SECRET", "test-secret-minimum")
+	t.Setenv("DB_READ_MAX_CONNS", "-1")
+
+	// when
+	_, err := Load()
+
+	// then
+	if err == nil || !strings.Contains(err.Error(), "DB_READ_MAX_CONNS") {
+		t.Fatalf("expected DB_READ_MAX_CONNS validation error, got %v", err)
 	}
 }
 

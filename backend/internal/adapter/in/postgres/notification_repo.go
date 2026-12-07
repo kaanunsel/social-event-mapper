@@ -17,21 +17,25 @@ import (
 
 // NotificationRepository is the Postgres-backed implementation of notification.Repository.
 type NotificationRepository struct {
-	pool *pgxpool.Pool
-	db   execer
+	pool   *pgxpool.Pool
+	db     execer
+	readDB execer
 }
 
-func NewNotificationRepository(pool *pgxpool.Pool) *NotificationRepository {
+func NewNotificationRepository(pool *pgxpool.Pool, readPools ...*pgxpool.Pool) *NotificationRepository {
 	return &NotificationRepository{
-		pool: pool,
-		db:   contextualRunner{fallback: pool},
+		pool:   pool,
+		db:     contextualRunner{fallback: pool},
+		readDB: newReadRunner(pool, readPools...),
 	}
 }
 
 func NewNotificationRepositoryWithTx(pool *pgxpool.Pool, tx pgx.Tx) *NotificationRepository {
+	runner := contextualRunner{fallback: tx}
 	return &NotificationRepository{
-		pool: pool,
-		db:   contextualRunner{fallback: tx},
+		pool:   pool,
+		db:     runner,
+		readDB: runner,
 	}
 }
 
@@ -39,7 +43,7 @@ func NewNotificationRepositoryWithTx(pool *pgxpool.Pool, tx pgx.Tx) *Notificatio
 // the notification service to translate keyed text per recipient.
 func (r *NotificationRepository) GetLocale(ctx context.Context, userID uuid.UUID) (string, error) {
 	var locale string
-	if err := r.db.QueryRow(ctx, `SELECT locale FROM app_user WHERE id = $1`, userID).Scan(&locale); err != nil {
+	if err := r.readDB.QueryRow(ctx, `SELECT locale FROM app_user WHERE id = $1`, userID).Scan(&locale); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return "", domain.ErrNotFound
 		}
@@ -254,7 +258,7 @@ func (r *NotificationRepository) ListNotifications(ctx context.Context, params n
 		cursorID = &params.DecodedCursor.NotificationID
 	}
 
-	rows, err := r.db.Query(ctx, `
+	rows, err := r.readDB.Query(ctx, `
 		SELECT id, event_id, receiver_user_id, title, type, body, is_read, read_at, deleted_at,
 			deep_link, image_url, data, idempotency_key, created_at, updated_at
 		FROM notification
@@ -287,7 +291,7 @@ func (r *NotificationRepository) ListNotifications(ctx context.Context, params n
 
 func (r *NotificationRepository) CountUnreadNotifications(ctx context.Context, userID uuid.UUID, visibleAfter time.Time) (int, error) {
 	var count int
-	if err := r.db.QueryRow(ctx, `
+	if err := r.readDB.QueryRow(ctx, `
 		SELECT COUNT(*)
 		FROM notification
 		WHERE receiver_user_id = $1

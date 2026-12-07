@@ -10,17 +10,22 @@ import (
 
 // CategoryRepository is the Postgres-backed implementation of category.Repository.
 type CategoryRepository struct {
-	pool *pgxpool.Pool
+	pool   *pgxpool.Pool
+	readDB execer
 }
 
-// NewCategoryRepository returns a repository that executes queries against the given connection pool.
-func NewCategoryRepository(pool *pgxpool.Pool) *CategoryRepository {
-	return &CategoryRepository{pool: pool}
+// NewCategoryRepository returns a repository that executes queries against the
+// read replicas when configured, falling back to pool.
+func NewCategoryRepository(pool *pgxpool.Pool, readPools ...*pgxpool.Pool) *CategoryRepository {
+	return &CategoryRepository{
+		pool:   pool,
+		readDB: newReadRunner(pool, readPools...),
+	}
 }
 
 // ListCategories returns all event_category rows ordered by id ascending.
 func (r *CategoryRepository) ListCategories(ctx context.Context) ([]domain.EventCategory, error) {
-	rows, err := r.pool.Query(ctx, `
+	rows, err := r.readDB.Query(ctx, `
 		SELECT id, name
 		FROM event_category
 		ORDER BY id ASC

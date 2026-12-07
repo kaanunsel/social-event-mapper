@@ -15,16 +15,18 @@ import (
 
 // CommentRepository is the Postgres-backed implementation of comment.Repository.
 type CommentRepository struct {
-	pool *pgxpool.Pool
-	db   execer
+	pool   *pgxpool.Pool
+	db     execer
+	readDB execer
 }
 
-// NewCommentRepository returns a repository that executes queries against the
-// given connection pool.
-func NewCommentRepository(pool *pgxpool.Pool) *CommentRepository {
+// NewCommentRepository returns a repository that executes writes against pool
+// and routes read-only listing queries across readPools when configured.
+func NewCommentRepository(pool *pgxpool.Pool, readPools ...*pgxpool.Pool) *CommentRepository {
 	return &CommentRepository{
-		pool: pool,
-		db:   contextualRunner{fallback: pool},
+		pool:   pool,
+		db:     contextualRunner{fallback: pool},
+		readDB: newReadRunner(pool, readPools...),
 	}
 }
 
@@ -162,7 +164,7 @@ func (r *CommentRepository) ListTopLevelComments(ctx context.Context, eventID uu
 	cursorClause := buildCommentCursorClause(params, &args, "ec.created_at", "ec.id", commentCursorBefore)
 	args = append(args, params.RepositoryFetchLimit)
 
-	rows, err := r.db.Query(ctx, fmt.Sprintf(`
+	rows, err := r.readDB.Query(ctx, fmt.Sprintf(`
 		SELECT
 			ec.id,
 			ec.event_id,
@@ -202,7 +204,7 @@ func (r *CommentRepository) ListReplies(ctx context.Context, eventID, parentID u
 	cursorClause := buildCommentCursorClause(params, &args, "ec.created_at", "ec.id", commentCursorAfter)
 	args = append(args, params.RepositoryFetchLimit)
 
-	rows, err := r.db.Query(ctx, fmt.Sprintf(`
+	rows, err := r.readDB.Query(ctx, fmt.Sprintf(`
 		SELECT
 			ec.id,
 			ec.event_id,

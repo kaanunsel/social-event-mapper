@@ -44,6 +44,10 @@ output "db_private_ip" {
   value = google_compute_address.db_internal_ip.address
 }
 
+output "db_replica_private_ips" {
+  value = [for addr in google_compute_address.db_replica_internal_ip : addr.address]
+}
+
 output "gke_cluster_name" {
   value = google_container_cluster.primary.name
 }

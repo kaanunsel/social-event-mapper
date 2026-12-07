@@ -13,21 +13,24 @@ import (
 
 // BadgeRepository is the Postgres-backed implementation of badge.Repository.
 type BadgeRepository struct {
-	pool *pgxpool.Pool
-	db   execer
+	pool   *pgxpool.Pool
+	db     execer
+	readDB execer
 }
 
-// NewBadgeRepository returns a repository that executes queries against the given connection pool.
-func NewBadgeRepository(pool *pgxpool.Pool) *BadgeRepository {
+// NewBadgeRepository returns a repository that executes writes against pool and
+// routes catalog/user badge listing queries across readPools when configured.
+func NewBadgeRepository(pool *pgxpool.Pool, readPools ...*pgxpool.Pool) *BadgeRepository {
 	return &BadgeRepository{
-		pool: pool,
-		db:   contextualRunner{fallback: pool},
+		pool:   pool,
+		db:     contextualRunner{fallback: pool},
+		readDB: newReadRunner(pool, readPools...),
 	}
 }
 
 // ListAllBadges returns the full badge catalog ordered by sort_order.
 func (r *BadgeRepository) ListAllBadges(ctx context.Context) ([]domain.Badge, error) {
-	rows, err := r.db.Query(ctx, `
+	rows, err := r.readDB.Query(ctx, `
 		SELECT id, slug, name, description, icon_url, category, sort_order
 		FROM badge
 		ORDER BY sort_order ASC, id ASC
@@ -56,7 +59,7 @@ func (r *BadgeRepository) ListAllBadges(ctx context.Context) ([]domain.Badge, er
 
 // ListUserBadges returns the badges earned by the given user joined against the catalog.
 func (r *BadgeRepository) ListUserBadges(ctx context.Context, userID uuid.UUID) ([]domain.UserBadge, error) {
-	rows, err := r.db.Query(ctx, `
+	rows, err := r.readDB.Query(ctx, `
 		SELECT
 			ub.user_id,
 			ub.badge_id,

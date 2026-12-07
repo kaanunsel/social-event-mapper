@@ -17,15 +17,18 @@ import (
 
 // ProfileRepository is the Postgres-backed implementation of profile.Repository.
 type ProfileRepository struct {
-	pool *pgxpool.Pool
-	db   execer
+	pool   *pgxpool.Pool
+	db     execer
+	readDB execer
 }
 
-// NewProfileRepository returns a repository that executes queries against the given connection pool.
-func NewProfileRepository(pool *pgxpool.Pool) *ProfileRepository {
+// NewProfileRepository returns a repository that executes writes against pool
+// and routes public/read-only queries across readPools when configured.
+func NewProfileRepository(pool *pgxpool.Pool, readPools ...*pgxpool.Pool) *ProfileRepository {
 	return &ProfileRepository{
-		pool: pool,
-		db:   contextualRunner{fallback: pool},
+		pool:   pool,
+		db:     contextualRunner{fallback: pool},
+		readDB: newReadRunner(pool, readPools...),
 	}
 }
 
@@ -141,7 +144,7 @@ func (r *ProfileRepository) GetProfile(ctx context.Context, userID uuid.UUID) (*
 
 // GetPublicProfile returns the public-safe projection for another user's profile.
 func (r *ProfileRepository) GetPublicProfile(ctx context.Context, userID uuid.UUID) (*domain.PublicUserProfile, error) {
-	row := r.db.QueryRow(ctx, `
+	row := r.readDB.QueryRow(ctx, `
 		SELECT
 			u.id,
 			u.username,
@@ -494,7 +497,7 @@ func (r *ProfileRepository) DeleteShowcaseImage(ctx context.Context, showcaseIma
 
 // SearchUsers returns lightweight user summaries ordered for username picker relevance.
 func (r *ProfileRepository) SearchUsers(ctx context.Context, query string, limit int) ([]profileapp.UserSearchRecord, error) {
-	rows, err := r.pool.Query(ctx, `
+	rows, err := r.readDB.Query(ctx, `
 		SELECT u.id, u.username, p.display_name, p.avatar_url
 		FROM app_user u
 		LEFT JOIN profile p ON p.user_id = u.id
@@ -716,7 +719,7 @@ func (r *ProfileRepository) SetAvatarIfVersion(
 // Returns domain.ErrNotFound when the user does not exist.
 func (r *ProfileRepository) GetLocale(ctx context.Context, userID uuid.UUID) (string, error) {
 	var locale string
-	err := r.pool.QueryRow(ctx, `SELECT locale FROM app_user WHERE id = $1`, userID).Scan(&locale)
+	err := r.readDB.QueryRow(ctx, `SELECT locale FROM app_user WHERE id = $1`, userID).Scan(&locale)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return "", domain.ErrNotFound

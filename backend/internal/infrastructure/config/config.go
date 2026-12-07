@@ -22,10 +22,13 @@ type Config struct {
 	CORSAllowedOrigins               []string
 	MaxRequestBodyBytes              int
 	DBHost                           string
+	DBReadHosts                      []string
 	DBPort                           int
 	DBName                           string
 	DBUser                           string
 	DBPassword                       string
+	DBMaxConns                       int
+	DBReadMaxConns                   int
 	JWTSecret                        string
 	AccessTokenTTL                   time.Duration
 	RefreshTokenTTL                  time.Duration
@@ -88,10 +91,13 @@ func Load() (*Config, error) {
 	bind("cors_allowed_origins", "CORS_ALLOWED_ORIGINS")
 	bind("max_request_body_bytes", "MAX_REQUEST_BODY_BYTES")
 	bind("db_host", "DB_HOST")
+	bind("db_read_hosts", "DB_READ_HOSTS")
 	bind("db_port", "DB_PORT")
 	bind("db_name", "DB_NAME")
 	bind("db_user", "DB_USER")
 	bind("db_password", "DB_PASSWORD")
+	bind("db_max_conns", "DB_MAX_CONNS")
+	bind("db_read_max_conns", "DB_READ_MAX_CONNS")
 	bind("jwt_secret", "JWT_SECRET")
 	bind("access_token_ttl", "ACCESS_TOKEN_TTL")
 	bind("refresh_token_ttl", "REFRESH_TOKEN_TTL")
@@ -130,10 +136,13 @@ func Load() (*Config, error) {
 		CORSAllowedOrigins:               normalizeStringList(v.GetStringSlice("cors_allowed_origins")),
 		MaxRequestBodyBytes:              v.GetInt("max_request_body_bytes"),
 		DBHost:                           strings.TrimSpace(v.GetString("db_host")),
+		DBReadHosts:                      normalizeStringList(v.GetStringSlice("db_read_hosts")),
 		DBPort:                           v.GetInt("db_port"),
 		DBName:                           strings.TrimSpace(v.GetString("db_name")),
 		DBUser:                           strings.TrimSpace(v.GetString("db_user")),
 		DBPassword:                       v.GetString("db_password"),
+		DBMaxConns:                       v.GetInt("db_max_conns"),
+		DBReadMaxConns:                   v.GetInt("db_read_max_conns"),
 		JWTSecret:                        strings.TrimSpace(v.GetString("jwt_secret")),
 		AccessTokenTTL:                   v.GetDuration("access_token_ttl"),
 		RefreshTokenTTL:                  v.GetDuration("refresh_token_ttl"),
@@ -332,6 +341,12 @@ func validate(v *viper.Viper, c *Config) error {
 	}
 	if c.DBPort < 1 || c.DBPort > 65535 {
 		return fmt.Errorf("DB_PORT must be between 1 and 65535, got %d", c.DBPort)
+	}
+	if c.DBMaxConns < 0 || c.DBMaxConns > 10000 {
+		return fmt.Errorf("DB_MAX_CONNS must be between 0 and 10000, got %d", c.DBMaxConns)
+	}
+	if c.DBReadMaxConns < 0 || c.DBReadMaxConns > 10000 {
+		return fmt.Errorf("DB_READ_MAX_CONNS must be between 0 and 10000, got %d", c.DBReadMaxConns)
 	}
 	if c.AccessTokenTTL <= 0 {
 		return fmt.Errorf("ACCESS_TOKEN_TTL must be greater than zero")

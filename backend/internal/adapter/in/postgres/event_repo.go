@@ -21,15 +21,18 @@ import (
 
 // EventRepository is the Postgres-backed implementation of event.Repository.
 type EventRepository struct {
-	pool *pgxpool.Pool
-	db   execer
+	pool   *pgxpool.Pool
+	db     execer
+	readDB execer
 }
 
-// NewEventRepository returns a repository that executes queries against the given connection pool.
-func NewEventRepository(pool *pgxpool.Pool) *EventRepository {
+// NewEventRepository returns a repository that executes writes against pool and
+// routes read-only discovery/detail queries across readPools when configured.
+func NewEventRepository(pool *pgxpool.Pool, readPools ...*pgxpool.Pool) *EventRepository {
 	return &EventRepository{
-		pool: pool,
-		db:   contextualRunner{fallback: pool},
+		pool:   pool,
+		db:     contextualRunner{fallback: pool},
+		readDB: newReadRunner(pool, readPools...),
 	}
 }
 
@@ -985,7 +988,7 @@ func (r *EventRepository) ListDiscoverableEvents(
 		LIMIT %s
 	`, distanceExpr, relevanceExpr, userPlaceholder, viewerJoinClause, strings.Join(filters, "\n			AND "), paginationClause, orderByClause, limitPlaceholder)
 
-	rows, err := r.pool.Query(ctx, query, args...)
+	rows, err := r.readDB.Query(ctx, query, args...)
 	if err != nil {
 		return nil, fmt.Errorf("list discoverable events: %w", err)
 	}
@@ -1261,7 +1264,7 @@ func (r *EventRepository) GetEventHostContextSummary(
 ) (*eventapp.EventHostContextSummaryRecord, error) {
 	var record eventapp.EventHostContextSummaryRecord
 
-	if err := r.pool.QueryRow(ctx, `
+	if err := r.readDB.QueryRow(ctx, `
 		SELECT
 			(
 				SELECT COUNT(*)
@@ -1366,7 +1369,7 @@ func (r *EventRepository) loadEventDetailCore(
 		lastConfirmedVersion     pgtype.Int4
 	)
 
-	err := r.db.QueryRow(ctx, `
+	err := r.readDB.QueryRow(ctx, `
 		SELECT
 			e.id,
 			e.version_no,
@@ -1585,7 +1588,7 @@ func (r *EventRepository) loadEventDetailLocation(
 	switch locationType {
 	case domain.LocationPoint:
 		var point domain.GeoPoint
-		err := r.pool.QueryRow(ctx, `
+		err := r.readDB.QueryRow(ctx, `
 			SELECT
 				ST_Y(el.geom::geometry) AS lat,
 				ST_X(el.geom::geometry) AS lon
@@ -1600,7 +1603,7 @@ func (r *EventRepository) loadEventDetailLocation(
 		}
 		location.Point = &point
 	case domain.LocationRoute:
-		rows, err := r.pool.Query(ctx, `
+		rows, err := r.readDB.Query(ctx, `
 			SELECT
 				ST_Y(dp.geom) AS lat,
 				ST_X(dp.geom) AS lon
@@ -1632,7 +1635,7 @@ func (r *EventRepository) loadEventDetailLocation(
 }
 
 func (r *EventRepository) loadEventTags(ctx context.Context, eventID uuid.UUID) ([]string, error) {
-	rows, err := r.pool.Query(ctx, `
+	rows, err := r.readDB.Query(ctx, `
 		SELECT name
 		FROM event_tag
 		WHERE event_id = $1
@@ -1662,7 +1665,7 @@ func (r *EventRepository) loadEventConstraints(
 	ctx context.Context,
 	eventID uuid.UUID,
 ) ([]eventapp.EventDetailConstraintRecord, error) {
-	rows, err := r.pool.Query(ctx, `
+	rows, err := r.readDB.Query(ctx, `
 		SELECT constraint_type, constraint_info
 		FROM event_constraint
 		WHERE event_id = $1
@@ -1705,7 +1708,7 @@ func (r *EventRepository) loadViewerEventRating(
 		message pgtype.Text
 	)
 
-	err := r.pool.QueryRow(ctx, `
+	err := r.readDB.QueryRow(ctx, `
 		SELECT id, rating, message, created_at, updated_at
 		FROM event_comment
 		WHERE event_id = $1
@@ -1742,7 +1745,7 @@ func (r *EventRepository) loadApprovedParticipants(
 	cursorClause := buildEventCollectionCursorClause(params, &args, "p.created_at", "p.id")
 	args = append(args, params.RepositoryFetchLimit)
 
-	rows, err := r.pool.Query(ctx, fmt.Sprintf(`
+	rows, err := r.readDB.Query(ctx, fmt.Sprintf(`
 		SELECT
 			p.id,
 			p.status,
@@ -1872,7 +1875,7 @@ func (r *EventRepository) loadPendingJoinRequests(
 	cursorClause := buildEventCollectionCursorClause(params, &args, "jr.created_at", "jr.id")
 	args = append(args, params.RepositoryFetchLimit)
 
-	rows, err := r.pool.Query(ctx, fmt.Sprintf(`
+	rows, err := r.readDB.Query(ctx, fmt.Sprintf(`
 		SELECT
 			jr.id,
 			jr.status,
@@ -1979,7 +1982,7 @@ func (r *EventRepository) loadInvitations(
 	cursorClause := buildEventCollectionCursorClause(params, &args, "inv.created_at", "inv.id")
 	args = append(args, params.RepositoryFetchLimit)
 
-	rows, err := r.pool.Query(ctx, fmt.Sprintf(`
+	rows, err := r.readDB.Query(ctx, fmt.Sprintf(`
 		SELECT
 			inv.id,
 			inv.status,
@@ -2481,7 +2484,7 @@ func (r *EventRepository) RemoveFavorite(ctx context.Context, userID, eventID uu
 // ListFavoriteEvents returns all events the user has favorited, ordered by most
 // recently favorited first.
 func (r *EventRepository) ListFavoriteEvents(ctx context.Context, userID uuid.UUID) ([]eventapp.FavoriteEventRecord, error) {
-	rows, err := r.pool.Query(ctx, `
+	rows, err := r.readDB.Query(ctx, `
 		SELECT e.id, e.title, ec.name, e.image_url, e.status,
 		       e.privacy_level, el.address, e.start_time, e.end_time, fav.created_at
 		FROM favorite_event fav

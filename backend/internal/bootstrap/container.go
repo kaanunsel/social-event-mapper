@@ -49,6 +49,8 @@ import (
 type Container struct {
 	Config                  *config.Config
 	DB                      *pgxpool.Pool
+	ReadDBs                 []*pgxpool.Pool
+	poolSet                 *database.PoolSet
 	UnitOfWork              uow.UnitOfWork
 	MailProvider            emailapp.Provider
 	TokenIssuer             auth.TokenIssuer
@@ -97,32 +99,40 @@ func New(ctx context.Context) (*Container, error) {
 		return nil, fmt.Errorf("load config: %w", err)
 	}
 
-	db, err := database.OpenDB(ctx, cfg)
+	poolSet, err := database.OpenPoolSet(ctx, cfg)
 	if err != nil {
 		return nil, fmt.Errorf("open database: %w", err)
+	}
+	if len(poolSet.Replicas) > 0 {
+		slog.InfoContext(ctx, "database read replicas configured",
+			"operation", "bootstrap.db_init",
+			"replica_count", len(poolSet.Replicas),
+		)
 	}
 
 	mailProvider, err := buildMailProvider(cfg)
 	if err != nil {
-		db.Close()
+		poolSet.Close()
 		return nil, fmt.Errorf("build mail provider: %w", err)
 	}
 	imageStorage, err := buildImageStorage(ctx, cfg)
 	if err != nil {
-		db.Close()
+		poolSet.Close()
 		return nil, fmt.Errorf("build image storage: %w", err)
 	}
 
 	translator, err := i18n.LoadFromFS(i18nlocales.FS, i18nlocales.Dir)
 	if err != nil {
-		db.Close()
+		poolSet.Close()
 		return nil, fmt.Errorf("load i18n catalog: %w", err)
 	}
 
 	container := &Container{
 		Config:        cfg,
-		DB:            db,
-		UnitOfWork:    postgres.NewUnitOfWork(db),
+		DB:            poolSet.Primary,
+		ReadDBs:       poolSet.Replicas,
+		poolSet:       poolSet,
+		UnitOfWork:    postgres.NewUnitOfWork(poolSet.Primary),
 		MailProvider:  mailProvider,
 		TokenIssuer:   buildTokenIssuer(cfg),
 		TokenVerifier: buildTokenVerifier(cfg),
@@ -130,23 +140,23 @@ func New(ctx context.Context) (*Container, error) {
 	}
 	container.authRepo = postgres.NewAuthRepository(container.DB)
 	container.adminRepo = postgres.NewAdminRepository(container.DB)
-	container.eventRepo = postgres.NewEventRepository(container.DB)
+	container.eventRepo = postgres.NewEventRepository(container.DB, container.ReadDBs...)
 	container.participationRepo = postgres.NewParticipationRepository(container.DB)
 	container.invitationRepo = postgres.NewInvitationRepository(container.DB)
 	container.joinRequestRepo = postgres.NewJoinRequestRepository(container.DB)
 	container.ticketRepo = postgres.NewTicketRepository(container.DB)
 	container.ratingRepo = postgres.NewRatingRepository(container.DB)
-	container.commentRepo = postgres.NewCommentRepository(container.DB)
+	container.commentRepo = postgres.NewCommentRepository(container.DB, container.ReadDBs...)
 	container.eventReportRepo = postgres.NewEventReportRepository(container.DB)
-	container.notificationRepo = postgres.NewNotificationRepository(container.DB)
+	container.notificationRepo = postgres.NewNotificationRepository(container.DB, container.ReadDBs...)
 	container.NotificationBroker = notification.NewBroker()
-	container.categoryRepo = postgres.NewCategoryRepository(container.DB)
-	container.profileRepo = postgres.NewProfileRepository(container.DB)
-	container.favoriteLocationRepo = postgres.NewFavoriteLocationRepository(container.DB)
-	container.badgeRepo = postgres.NewBadgeRepository(container.DB)
+	container.categoryRepo = postgres.NewCategoryRepository(container.DB, container.ReadDBs...)
+	container.profileRepo = postgres.NewProfileRepository(container.DB, container.ReadDBs...)
+	container.favoriteLocationRepo = postgres.NewFavoriteLocationRepository(container.DB, container.ReadDBs...)
+	container.badgeRepo = postgres.NewBadgeRepository(container.DB, container.ReadDBs...)
 	notificationService, err := newNotificationService(ctx, container)
 	if err != nil {
-		db.Close()
+		poolSet.Close()
 		return nil, err
 	}
 	container.NotificationService = notificationService
@@ -244,10 +254,16 @@ func (c *Container) RunBadgeBackfill(ctx context.Context) error {
 
 // Close releases all long-lived resources (e.g. database connections).
 func (c *Container) Close() {
-	if c == nil || c.DB == nil {
+	if c == nil {
 		return
 	}
-	c.DB.Close()
+	if c.poolSet != nil {
+		c.poolSet.Close()
+		return
+	}
+	if c.DB != nil {
+		c.DB.Close()
+	}
 }
 
 // LocalePreferenceLookup returns the function used by the HTTP layer to

@@ -38,7 +38,6 @@
     break-after: auto;
   }
 
-  /* Interactive screen viewing */
   @media screen {
     body {
       display: flex;
@@ -92,31 +91,31 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     width: fit-content;
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
   .cover-title {
     font-size: 52px;
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -0.025em;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     max-width: 960px;
   }
   .cover-subtitle {
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 400;
     color: #CBD5E1;
     line-height: 1.4;
     max-width: 860px;
-    margin-bottom: 42px;
+    margin-bottom: 38px;
   }
   .cover-author-block {
     display: flex;
     align-items: center;
     gap: 28px;
     border-top: 1px solid rgba(148, 163, 184, 0.28);
-    padding-top: 28px;
-    margin-bottom: 36px;
+    padding-top: 26px;
+    margin-bottom: 34px;
   }
   .cover-author {
     font-size: 26px;
@@ -137,15 +136,15 @@
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.16);
     color: #E2E8F0;
-    padding: 7px 14px;
+    padding: 6px 12px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 12.3px;
     font-weight: 600;
   }
 
-  /* Standard Slide Header & Footer */
+  /* Header & Footer */
   .slide-header {
-    padding: 26px 46px 14px;
+    padding: 24px 46px 13px;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -158,10 +157,10 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #2563EB;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .slide-title {
-    font-size: 27px;
+    font-size: 26px;
     font-weight: 800;
     color: #0F172A;
     letter-spacing: -0.02em;
@@ -177,13 +176,13 @@
   }
   .slide-body {
     flex: 1;
-    padding: 20px 46px 14px;
+    padding: 18px 46px 14px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 13px;
   }
   .slide-footer {
-    height: 36px;
+    height: 34px;
     padding: 0 46px;
     display: flex;
     justify-content: space-between;
@@ -194,18 +193,18 @@
     background: #FFFFFF;
   }
 
-  /* Layout helpers */
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+  /* Layouts */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
   .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
-  .grid-60-40 { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
-  .grid-40-60 { display: grid; grid-template-columns: 1fr 1.45fr; gap: 18px; }
+  .grid-60-40 { display: grid; grid-template-columns: 1.42fr 1fr; gap: 16px; }
+  .grid-55-45 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
 
   .card {
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 12px;
-    padding: 16px 18px;
+    padding: 14px 16px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
   }
   .card-accent-blue { border-top: 4px solid #2563EB; }
@@ -215,21 +214,21 @@
   .card-accent-navy { border-top: 4px solid #0F172A; }
 
   .card-title {
-    font-size: 15.5px;
+    font-size: 15px;
     font-weight: 700;
     color: #0F172A;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
     display: flex;
     align-items: center;
     gap: 8px;
   }
   .card p, .card li {
-    font-size: 13.5px;
-    line-height: 1.46;
+    font-size: 13.2px;
+    line-height: 1.44;
     color: #334155;
   }
   .card ul {
-    padding-left: 17px;
+    padding-left: 16px;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -239,32 +238,31 @@
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 11px;
-    padding: 12px 16px;
+    padding: 11px 15px;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
   }
   .kpi-label {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: #64748B;
   }
   .kpi-val {
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 800;
     color: #0F172A;
     line-height: 1.15;
   }
   .kpi-sub {
-    font-size: 12px;
+    font-size: 11.8px;
     color: #475569;
   }
   .text-blue { color: #2563EB !important; }
   .text-emerald { color: #059669 !important; }
   .text-amber { color: #D97706 !important; }
-  .text-red { color: #DC2626 !important; }
   .text-purple { color: #7C3AED !important; }
 
   table.clean {
@@ -274,32 +272,32 @@
     border-radius: 10px;
     overflow: hidden;
     border: 1px solid #E2E8F0;
-    font-size: 12.8px;
+    font-size: 12.6px;
   }
   table.clean th {
     background: #0F172A;
     color: #FFFFFF;
     text-align: left;
-    padding: 9px 13px;
+    padding: 8.5px 12px;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 11.8px;
     letter-spacing: 0.03em;
   }
   table.clean td {
-    padding: 8.5px 13px;
+    padding: 8px 12px;
     border-bottom: 1px solid #E2E8F0;
     color: #334155;
     vertical-align: top;
-    line-height: 1.38;
+    line-height: 1.36;
   }
   table.clean tr:last-child td { border-bottom: none; }
   table.clean tr:nth-child(even) td { background: #F8FAFC; }
 
   .tag {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 6px;
-    font-size: 11px;
+    font-size: 10.8px;
     font-weight: 700;
     letter-spacing: 0.02em;
   }
@@ -307,16 +305,15 @@
   .tag-emerald { background: #D1FAE5; color: #065F46; }
   .tag-amber { background: #FEF3C7; color: #92400E; }
   .tag-purple { background: #EDE9FE; color: #5B21B6; }
-  .tag-slate { background: #E2E8F0; color: #334155; }
 
   .callout {
     background: #EFF6FF;
     border-left: 4px solid #2563EB;
     border-radius: 0 10px 10px 0;
-    padding: 11px 16px;
+    padding: 10px 15px;
     font-size: 13px;
     color: #1E3A8A;
-    line-height: 1.44;
+    line-height: 1.4;
   }
   .callout-emerald {
     background: #ECFDF5;
@@ -332,7 +329,7 @@
     background: #FFFFFF;
     border: 1px solid #E2E8F0;
     border-radius: 12px;
-    padding: 8px;
+    padding: 6px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -345,7 +342,7 @@
   }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11.8px;
+    font-size: 11.6px;
     background: #F1F5F9;
     color: #0F172A;
     padding: 1px 5px;
@@ -362,7 +359,7 @@
   <div class="cover-tag">Google Cloud Platform · Cloud-Native Architecture &amp; Evaluation</div>
   <h1 class="cover-title">CMPE 436 Cloud Computing<br/>Term Project</h1>
   <p class="cover-subtitle">
-    <strong>Social Event Mapper</strong> — Designing, Deploying, Observing &amp; Stress-Testing a Scalable Multi-Tier Cloud Architecture on GCP
+    <strong>Social Event Mapper</strong> — Designing, Deploying, Observing &amp; Scaling a Multi-Tier Cloud Architecture on GCP
   </p>
   <div class="cover-author-block">
     <div>
@@ -372,54 +369,100 @@
   </div>
   <div class="pill-row">
     <span class="cover-pill">GKE Standard + HPA</span>
-    <span class="cover-pill">Compute Engine (PostGIS + Locust)</span>
-    <span class="cover-pill">Cloud Run Serverless + Scheduler</span>
+    <span class="cover-pill">PostGIS 1W + 2R (3× e2-small)</span>
+    <span class="cover-pill">Cloud Run v2 + Scheduler</span>
     <span class="cover-pill">Global L7 Gateway LB</span>
     <span class="cover-pill">OpenTelemetry + Grafana</span>
     <span class="cover-pill">100% Terraform IaC</span>
   </div>
 </section>
 
-<!-- ==================== SLIDE 2: WHAT IS SOCIAL EVENT MAPPER? ==================== -->
+<!-- ==================== SLIDE 2: APPLICATION & CLEAN ARCHITECTURE ==================== -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="slide-kicker">01 · Application Overview</div>
-      <div class="slide-title">What is Social Event Mapper?</div>
+      <div class="slide-kicker">01 · Application &amp; Internals</div>
+      <div class="slide-title">Social Event Mapper: Capabilities &amp; Clean Architecture</div>
     </div>
     <div class="slide-badge">socialeventmapper.com</div>
   </div>
   <div class="slide-body">
-    <div class="callout">
-      <strong>Core Idea:</strong> A location-based social platform for discovering, hosting, joining, and checking in to real-world events on an interactive map — served by one unified <strong>Go/Fiber REST API</strong> across <strong>React Web</strong> and <strong>React Native (Expo) Mobile</strong> clients.
-    </div>
-
     <div class="grid-3">
       <div class="card card-accent-blue">
         <div class="card-title">Map-First Spatial Discovery</div>
         <ul>
-          <li>Users explore nearby events by radius, category, tags, text search, and audience eligibility.</li>
-          <li>Supports both <strong>POINT</strong> venues and multi-point <strong>ROUTE</strong> events (runs, bike rides).</li>
-          <li>Powered by <strong>PostGIS</strong> geodesic queries (<code>ST_DWithin</code>, <code>ST_Distance</code>) and cursor pagination.</li>
+          <li>Radius, category, tag &amp; eligibility filtering on <strong>POINT</strong> and <strong>ROUTE</strong> events.</li>
+          <li>PostGIS geodesic queries (<code>ST_DWithin</code>, <code>ST_Distance</code>) + cursor pagination.</li>
         </ul>
       </div>
       <div class="card card-accent-emerald">
-        <div class="card-title">3-Tier Participation &amp; Check-In</div>
+        <div class="card-title">3-Tier Participation &amp; Tickets</div>
         <ul>
-          <li><strong>PUBLIC:</strong> Instant direct join with real-time capacity &amp; age/gender eligibility validation.</li>
-          <li><strong>PROTECTED:</strong> Attendee sends a join request; host approves or rejects (3-day cooldown).</li>
-          <li><strong>PRIVATE:</strong> Invite-only by username; hidden from discovery.</li>
-          <li>Approved protected/private joins issue short-lived <strong>QR tickets</strong> scanned by hosts.</li>
+          <li><strong>PUBLIC</strong> instant join, <strong>PROTECTED</strong> host approval, <strong>PRIVATE</strong> invite-only.</li>
+          <li>ACID <code>UnitOfWork</code> capacity checks + short-lived host-scanned <strong>QR tickets</strong>.</li>
         </ul>
       </div>
       <div class="card card-accent-purple">
-        <div class="card-title">Real-Time Lifecycle &amp; Media</div>
+        <div class="card-title">Stateless Cloud-Ready Design</div>
         <ul>
-          <li>Automated event state transitions (<code>ACTIVE → IN_PROGRESS → COMPLETED</code>) every minute.</li>
-          <li>In-app notification inbox, SSE stream, push delivery, ratings, comments &amp; achievement badges.</li>
-          <li><strong>Direct-to-Cloud image uploads</strong> using signed PUT URLs (original + small variants).</li>
+          <li>Direct-to-GCS <strong>V4 signed uploads</strong> keep media bytes off API pods.</li>
+          <li>Lifecycle &amp; cleanup cron jobs offloaded to <strong>Cloud Run</strong> (<code>DISABLE_BACKGROUND_JOBS</code>).</li>
         </ul>
       </div>
+    </div>
+
+    <!-- Compact Request Flow SVG -->
+    <div class="card" style="padding: 12px 16px;">
+      <svg viewBox="0 0 1150 165" width="100%" height="158" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          </marker>
+          <marker id="arr2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+          </marker>
+        </defs>
+        <rect x="8" y="18" width="180" height="128" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
+        <text x="98" y="54" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1E3A8A">Clients</text>
+        <text x="98" y="80" text-anchor="middle" font-size="11.5" fill="#334155">React 19 Web SPA</text>
+        <text x="98" y="102" text-anchor="middle" font-size="11.5" fill="#334155">Expo Mobile App</text>
+        <text x="98" y="128" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563EB">HTTPS · JWT · OpenAPI</text>
+
+        <line x1="188" y1="82" x2="246" y2="82" stroke="#2563EB" stroke-width="2.2" marker-end="url(#arr2b)"/>
+
+        <rect x="252" y="10" width="580" height="144" rx="12" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.7" stroke-dasharray="6,3"/>
+        <text x="542" y="32" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0F172A">Go / Fiber Backend — Hexagonal Clean Architecture (Stateless)</text>
+
+        <rect x="270" y="46" width="160" height="94" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
+        <text x="350" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">HTTP Handlers</text>
+        <text x="350" y="92" text-anchor="middle" font-size="11" fill="#475569">JWT · CORS · i18n</text>
+        <text x="350" y="112" text-anchor="middle" font-size="11" fill="#475569">OTel Fiber Tracing</text>
+
+        <line x1="430" y1="93" x2="462" y2="93" stroke="#475569" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+        <rect x="466" y="46" width="162" height="94" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
+        <text x="547" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">Domain &amp; UseCases</text>
+        <text x="547" y="92" text-anchor="middle" font-size="11" fill="#475569">14 Services · ACID UoW</text>
+        <text x="547" y="112" text-anchor="middle" font-size="11" fill="#475569">bcrypt · OTP · Tickets</text>
+
+        <line x1="628" y1="93" x2="660" y2="93" stroke="#475569" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+        <rect x="664" y="46" width="152" height="94" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+        <text x="740" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B21B6">Driven Adapters</text>
+        <text x="740" y="92" text-anchor="middle" font-size="11" fill="#475569">pgxpool R/W Router</text>
+        <text x="740" y="112" text-anchor="middle" font-size="11" fill="#475569">GCS Signer · OTLP</text>
+
+        <line x1="832" y1="54" x2="886" y2="54" stroke="#059669" stroke-width="2" marker-end="url(#arr2)"/>
+        <line x1="832" y1="112" x2="886" y2="112" stroke="#D97706" stroke-width="2" marker-end="url(#arr2)"/>
+
+        <rect x="892" y="18" width="248" height="58" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+        <text x="1016" y="42" text-anchor="middle" font-size="12.8" font-weight="700" fill="#065F46">PostGIS Cluster (1W + 2R)</text>
+        <text x="1016" y="61" text-anchor="middle" font-size="11" fill="#047857">33 tables · GiST · Streaming Replicas</text>
+
+        <rect x="892" y="88" width="248" height="58" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+        <text x="1016" y="112" text-anchor="middle" font-size="12.8" font-weight="700" fill="#92400E">GCS Media &amp; External APIs</text>
+        <text x="1016" y="131" text-anchor="middle" font-size="11" fill="#B45309">Signed uploads · Resend · Cloud Run</text>
+      </svg>
     </div>
 
     <div class="grid-4">
@@ -429,14 +472,14 @@
         <div class="kpi-sub">React 19 SPA &amp; Expo Native</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">Domain Services</div>
+        <div class="kpi-label">Backend</div>
         <div class="kpi-val text-emerald">14 Services</div>
-        <div class="kpi-sub">Auth, Events, Tickets, Badges...</div>
+        <div class="kpi-sub">Go/Fiber · R/W Pool Split</div>
       </div>
       <div class="kpi-box">
-        <div class="kpi-label">Relational + Geo Schema</div>
+        <div class="kpi-label">Database</div>
         <div class="kpi-val text-purple">33 Tables</div>
-        <div class="kpi-sub">PostgreSQL 16 + PostGIS GiST</div>
+        <div class="kpi-sub">PostgreSQL 15 + PostGIS GiST</div>
       </div>
       <div class="kpi-box">
         <div class="kpi-label">API Contract</div>
@@ -447,636 +490,549 @@
   </div>
   <div class="slide-footer">
     <span>CMPE 436 Cloud Computing Term Project · Social Event Mapper</span>
-    <span>Mehmet Kaan Ünsel · Slide 2 / 11</span>
+    <span>Mehmet Kaan Ünsel · Slide 2 / 10</span>
   </div>
 </section>
 
-<!-- ==================== SLIDE 3: HOW THE APPLICATION WORKS ==================== -->
+<!-- ==================== SLIDE 3: HIGH-LEVEL CLOUD ARCHITECTURE (CLEAN) ==================== -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="slide-kicker">02 · Application Internals</div>
-      <div class="slide-title">How the Application Works: Request Flow &amp; Tech Stack</div>
+      <div class="slide-kicker">02 · Cloud Architecture</div>
+      <div class="slide-title">Clean Multi-Tier Cloud Architecture on GCP</div>
     </div>
-    <div class="slide-badge">Clean Architecture</div>
+    <div class="slide-badge">europe-north2 (Stockholm) · Live v1.1.0</div>
   </div>
   <div class="slide-body">
-    <div class="card" style="padding: 14px 16px;">
-      <svg viewBox="0 0 1150 225" width="100%" height="218" xmlns="http://www.w3.org/2000/svg">
+    <div class="card" style="padding: 10px 14px; flex: 1; display: flex; align-items: center;">
+      <svg viewBox="0 0 1160 448" width="100%" height="432" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <marker id="mSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
           </marker>
-          <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <marker id="mBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
           </marker>
-        </defs>
-        <!-- Clients -->
-        <rect x="12" y="20" width="175" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
-        <text x="99" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">React 19 Web SPA</text>
-        <text x="99" y="68" text-anchor="middle" font-size="11" fill="#475569">Vite + TypeScript + Maps</text>
-        <rect x="12" y="114" width="175" height="72" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.8"/>
-        <text x="99" y="142" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">Expo Mobile App</text>
-        <text x="99" y="162" text-anchor="middle" font-size="11" fill="#475569">React Native + Native Maps</text>
-
-        <!-- Arrows to API -->
-        <line x1="187" y1="56" x2="255" y2="95" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
-        <line x1="187" y1="150" x2="255" y2="115" stroke="#2563EB" stroke-width="2" marker-end="url(#arrBlue)"/>
-        <text x="218" y="62" font-size="10.5" font-weight="700" fill="#2563EB">HTTPS</text>
-        <text x="218" y="156" font-size="10.5" font-weight="700" fill="#2563EB">JWT</text>
-
-        <!-- Go Fiber Backend Container -->
-        <rect x="260" y="12" width="540" height="196" rx="12" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.8" stroke-dasharray="6,3"/>
-        <text x="530" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">Go / Fiber Backend — Clean Architecture (Stateless API)</text>
-
-        <rect x="278" y="48" width="142" height="142" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.4"/>
-        <text x="349" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Middleware &amp;</text>
-        <text x="349" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">HTTP Handlers</text>
-        <text x="349" y="112" text-anchor="middle" font-size="10.8" fill="#475569">• Security &amp; CORS</text>
-        <text x="349" y="129" text-anchor="middle" font-size="10.8" fill="#475569">• OTel Fiber tracing</text>
-        <text x="349" y="146" text-anchor="middle" font-size="10.8" fill="#475569">• JWT Auth &amp; i18n</text>
-        <text x="349" y="163" text-anchor="middle" font-size="10.8" fill="#475569">• 227 Fiber routes</text>
-
-        <line x1="420" y1="118" x2="452" y2="118" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
-
-        <rect x="456" y="48" width="152" height="142" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.6"/>
-        <text x="532" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">Application &amp;</text>
-        <text x="532" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">Domain Layer</text>
-        <text x="532" y="112" text-anchor="middle" font-size="10.8" fill="#475569">• Unit of Work (ACID)</text>
-        <text x="532" y="129" text-anchor="middle" font-size="10.8" fill="#475569">• Auth (bcrypt + OTP)</text>
-        <text x="532" y="146" text-anchor="middle" font-size="10.8" fill="#475569">• Eligibility &amp; Capacity</text>
-        <text x="532" y="163" text-anchor="middle" font-size="10.8" fill="#475569">• Tickets, Badges, SSE</text>
-
-        <line x1="608" y1="118" x2="640" y2="118" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
-
-        <rect x="644" y="48" width="140" height="142" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
-        <text x="714" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B21B6">Driven Adapters</text>
-        <text x="714" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B21B6">(Ports)</text>
-        <text x="714" y="112" text-anchor="middle" font-size="10.8" fill="#475569">• pgxpool (Postgres)</text>
-        <text x="714" y="129" text-anchor="middle" font-size="10.8" fill="#475569">• GCS V4 Signer</text>
-        <text x="714" y="146" text-anchor="middle" font-size="10.8" fill="#475569">• Resend Email API</text>
-        <text x="714" y="163" text-anchor="middle" font-size="10.8" fill="#475569">• OTLP Telemetry</text>
-
-        <!-- Data & External -->
-        <line x1="800" y1="68" x2="862" y2="56" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
-        <line x1="800" y1="118" x2="862" y2="118" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
-        <line x1="800" y1="168" x2="862" y2="176" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
-
-        <rect x="866" y="18" width="268" height="58" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.7"/>
-        <text x="1000" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">PostgreSQL 16 + PostGIS</text>
-        <text x="1000" y="62" text-anchor="middle" font-size="11" fill="#047857">Spatial GiST, triggers, full-text tsvector</text>
-
-        <rect x="866" y="89" width="268" height="54" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.7"/>
-        <text x="1000" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">Cloud Storage (GCS)</text>
-        <text x="1000" y="130" text-anchor="middle" font-size="11" fill="#B45309">Direct signed uploads · public CDN media</text>
-
-        <rect x="866" y="156" width="268" height="52" rx="9" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.7"/>
-        <text x="1000" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#5B21B6">Scheduled Worker &amp; External APIs</text>
-        <text x="1000" y="196" text-anchor="middle" font-size="11" fill="#6D28D9">Lifecycle transitions · Cleanup · Resend</text>
-      </svg>
-    </div>
-
-    <div class="grid-3">
-      <div class="card">
-        <div class="card-title"><span class="tag tag-blue">AUTH</span> Session &amp; Security Flow</div>
-        <p>Email OTP registration, <strong>bcrypt (cost 10)</strong> password verification, stateless access JWTs, and opaque hashed refresh tokens with <strong>family-revocation on reuse</strong>.</p>
-      </div>
-      <div class="card">
-        <div class="card-title"><span class="tag tag-emerald">CONSISTENCY</span> Transactional Writes</div>
-        <p>Multi-table actions (join, join-request approval, ticket issuance, event edits) run inside PostgreSQL <code>UnitOfWork</code> transactions with automatic trigger-synced participant counts.</p>
-      </div>
-      <div class="card">
-        <div class="card-title"><span class="tag tag-amber">OFFLOADING</span> Stateless Cloud Readiness</div>
-        <p>Background cron timers are disabled in API pods (<code>DISABLE_BACKGROUND_JOBS=true</code>) and image bytes bypass the API entirely via GCS V4 signed URLs — making API pods <strong>purely stateless</strong>.</p>
-      </div>
-    </div>
-  </div>
-  <div class="slide-footer">
-    <span>CMPE 436 Cloud Computing Term Project · Social Event Mapper</span>
-    <span>Mehmet Kaan Ünsel · Slide 3 / 11</span>
-  </div>
-</section>
-
-<!-- ==================== SLIDE 4: HIGH-LEVEL CLOUD ARCHITECTURE ==================== -->
-<section class="slide">
-  <div class="slide-header">
-    <div>
-      <div class="slide-kicker">03 · Cloud Architecture</div>
-      <div class="slide-title">High-Level Cloud Architecture on Google Cloud Platform</div>
-    </div>
-    <div class="slide-badge">europe-north2 (Stockholm)</div>
-  </div>
-  <div class="slide-body">
-    <div class="card" style="padding: 12px 14px; flex: 1; display: flex; align-items: center;">
-      <svg viewBox="0 0 1160 440" width="100%" height="422" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-          </marker>
-          <marker id="a4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
-          </marker>
-          <marker id="a4g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="mGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
           </marker>
-          <marker id="a4p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="mAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+          </marker>
+          <marker id="mPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
           </marker>
         </defs>
 
-        <!-- Top row: Users + Locust VM -> Global LB -->
-        <rect x="20" y="14" width="185" height="60" rx="10" fill="#0F172A"/>
-        <text x="112" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Web &amp; Mobile Users</text>
-        <text x="112" y="59" text-anchor="middle" font-size="11" fill="#94A3B8">Browser · Expo · Operators</text>
+        <!-- COLUMN 1: EXTERNAL CLIENTS & EDGE (clean top/middle/bottom stack) -->
+        <rect x="10" y="42" width="166" height="72" rx="10" fill="#0F172A"/>
+        <text x="93" y="72" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">Users &amp; Operators</text>
+        <text x="93" y="92" text-anchor="middle" font-size="11" fill="#94A3B8">Web · Mobile · Admin</text>
 
-        <rect x="275" y="10" width="380" height="68" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
-        <text x="465" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#1E3A8A">Global External L7 Load Balancer</text>
-        <text x="465" y="52" text-anchor="middle" font-size="11.2" fill="#1E40AF">GKE Gateway API · Managed SSL Cert · Host/Path Routing</text>
-        <text x="465" y="68" text-anchor="middle" font-size="10.5" fill="#3B82F6">socialeventmapper.com · monitoring.* · tests.*</text>
+        <!-- Global L7 LB in the center -->
+        <rect x="10" y="168" width="166" height="106" rx="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+        <text x="93" y="196" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1E3A8A">Global L7 LB</text>
+        <text x="93" y="215" text-anchor="middle" font-size="10.8" fill="#1E40AF">GKE Gateway API</text>
+        <text x="93" y="232" text-anchor="middle" font-size="10.8" fill="#1E40AF">Managed SSL · Static IP</text>
+        <text x="93" y="256" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">app · monitoring · tests</text>
 
-        <rect x="740" y="14" width="215" height="60" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
-        <text x="847" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">Ephemeral Locust VM</text>
-        <text x="847" y="57" text-anchor="middle" font-size="10.8" fill="#B45309">Compute Engine · On-Demand</text>
+        <!-- Locust VM at the bottom -->
+        <rect x="10" y="330" width="166" height="76" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8"/>
+        <text x="93" y="357" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">Locust Runner VM</text>
+        <text x="93" y="375" text-anchor="middle" font-size="10.8" fill="#B45309">e2-standard-4 (4 procs)</text>
+        <text x="93" y="392" text-anchor="middle" font-size="10" fill="#B45309">Ephemeral · On-Demand</text>
 
-        <rect x="985" y="14" width="160" height="60" rx="10" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
-        <text x="1065" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Cloud Storage</text>
-        <text x="1065" y="57" text-anchor="middle" font-size="10.5" fill="#475569">Media + Test Results</text>
+        <!-- Straight vertical arrows into LB (zero crossing) -->
+        <line x1="93" y1="114" x2="93" y2="164" stroke="#2563EB" stroke-width="2.2" marker-end="url(#mBlue)"/>
+        <text x="128" y="144" text-anchor="middle" font-size="10.2" font-weight="700" fill="#2563EB">HTTPS</text>
+        <line x1="93" y1="330" x2="93" y2="278" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#mAmber)"/>
+        <text x="136" y="308" text-anchor="middle" font-size="10.2" font-weight="700" fill="#B45309">HTTPS Load</text>
 
-        <!-- Arrows top -->
-        <line x1="205" y1="44" x2="270" y2="44" stroke="#2563EB" stroke-width="2.2" marker-end="url(#a4b)"/>
-        <text x="237" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB">HTTPS</text>
-        <line x1="740" y1="44" x2="660" y2="44" stroke="#D97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#a4)"/>
-        <text x="700" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309">Load</text>
-        <line x1="955" y1="44" x2="982" y2="44" stroke="#475569" stroke-width="1.6" marker-end="url(#a4)"/>
+        <!-- PRIVATE VPC CONTAINER -->
+        <rect x="220" y="12" width="684" height="424" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="7,4"/>
+        <rect x="234" y="2" width="445" height="20" rx="4" fill="#F8FAFC"/>
+        <text x="240" y="16" font-size="11.5" font-weight="800" fill="#334155">Private VPC (sem-vpc · 10.10.0.0/20) · Cloud NAT + Private Google Access</text>
 
-        <!-- VPC Box -->
-        <rect x="16" y="106" width="1128" height="324" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="7,4"/>
-        <rect x="28" y="96" width="490" height="20" rx="4" fill="#F8FAFC"/>
-        <text x="34" y="110" font-size="11.8" font-weight="800" fill="#334155">Private VPC (sem-vpc · 10.10.0.0/20) · Private Google Access + Cloud NAT</text>
+        <!-- COLUMN 2: COMPUTE (GKE + CLOUD RUN) -->
+        <rect x="236" y="34" width="310" height="264" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+        <text x="391" y="57" text-anchor="middle" font-size="12.3" font-weight="800" fill="#1D4ED8">1. GKE Standard (Private e2-medium · CA 2–4)</text>
 
-        <!-- GKE Cluster Box -->
-        <rect x="34" y="138" width="675" height="278" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
-        <rect x="46" y="128" width="540" height="20" rx="4" fill="#FFFFFF"/>
-        <text x="52" y="142" font-size="12.2" font-weight="800" fill="#1D4ED8">1. Kubernetes Containers — GKE Standard (europe-north2-a · Private e2-medium · CA 2–4)</text>
+        <rect x="252" y="72" width="132" height="66" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+        <text x="318" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">React Web</text>
+        <text x="318" y="116" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2563EB">HPA 1–3 · /</text>
 
-        <!-- App workloads -->
-        <rect x="52" y="168" width="150" height="92" rx="9" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6"/>
-        <text x="127" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#1E3A8A">Web Pods</text>
-        <text x="127" y="210" text-anchor="middle" font-size="11" fill="#334155">React + NGINX</text>
-        <text x="127" y="228" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2563EB">HPA: 1–3 @ 70%</text>
-        <text x="127" y="246" text-anchor="middle" font-size="10" fill="#64748B">/ &amp; /api/docs</text>
+        <rect x="398" y="72" width="132" height="66" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
+        <text x="464" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">Go Fiber API</text>
+        <text x="464" y="116" text-anchor="middle" font-size="10.8" font-weight="700" fill="#059669">HPA 1–4 · /api/*</text>
 
-        <rect x="220" y="168" width="165" height="92" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.8"/>
-        <text x="302" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">Go API Pods</text>
-        <text x="302" y="210" text-anchor="middle" font-size="11" fill="#334155">Fiber + OTel SDK</text>
-        <text x="302" y="228" text-anchor="middle" font-size="10.8" font-weight="700" fill="#059669">HPA: 1–4 @ 70%</text>
-        <text x="302" y="246" text-anchor="middle" font-size="10" fill="#64748B">/api/* (prefix stripped)</text>
+        <rect x="252" y="152" width="132" height="66" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
+        <text x="318" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B21B6">Grafana + OTel</text>
+        <text x="318" y="196" text-anchor="middle" font-size="10.5" fill="#6D28D9">10 GiB PVC · OTLP</text>
 
-        <rect x="404" y="168" width="136" height="92" rx="9" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5"/>
-        <text x="472" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#5B21B6">Grafana 11</text>
-        <text x="472" y="210" text-anchor="middle" font-size="11" fill="#334155">10 GiB PVC</text>
-        <text x="472" y="228" text-anchor="middle" font-size="10.5" fill="#6D28D9">monitoring.*</text>
-        <text x="472" y="246" text-anchor="middle" font-size="10" fill="#64748B">Cloud Mon &amp; Logs</text>
+        <rect x="398" y="152" width="132" height="66" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+        <text x="464" y="177" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Test Controller</text>
+        <text x="464" y="196" text-anchor="middle" font-size="10.5" fill="#B45309">Spawns Locust VM</text>
 
-        <rect x="556" y="168" width="138" height="92" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
-        <text x="625" y="192" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Test Controller</text>
-        <text x="625" y="210" text-anchor="middle" font-size="11" fill="#334155">Go Auth UI/API</text>
-        <text x="625" y="228" text-anchor="middle" font-size="10.5" fill="#B45309">tests.*</text>
-        <text x="625" y="246" text-anchor="middle" font-size="10" fill="#64748B">Compute API + Lease</text>
+        <rect x="252" y="232" width="278" height="50" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+        <text x="391" y="253" text-anchor="middle" font-size="11.1" font-weight="700" fill="#0F172A">Workload Identity Federation (Zero Static Keys)</text>
+        <text x="391" y="270" text-anchor="middle" font-size="10.3" fill="#475569">9 Least-Privilege SAs · Secret Manager · IAP SSH</text>
 
-        <!-- Bottom inside GKE -->
-        <rect x="52" y="298" width="278" height="98" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-        <text x="191" y="321" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">OTel Collector (gRPC/HTTP)</text>
-        <text x="191" y="340" text-anchor="middle" font-size="11" fill="#475569">Receives OTLP from API pods</text>
-        <text x="191" y="358" text-anchor="middle" font-size="11" fill="#475569">Exports Traces, Metrics &amp; Logs</text>
-        <text x="191" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7C3AED">→ GCP Cloud Trace / Monitoring / Logging</text>
+        <!-- Serverless Box under GKE -->
+        <rect x="236" y="316" width="310" height="104" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
+        <text x="391" y="339" text-anchor="middle" font-size="12.3" font-weight="800" fill="#5B21B6">3. Serverless — Cloud Run v2 + Scheduler</text>
+        <text x="391" y="361" text-anchor="middle" font-size="11.3" font-weight="700" fill="#0F172A">sem-worker (Scale-to-Zero: 0–2 · $0/mo)</text>
+        <text x="391" y="381" text-anchor="middle" font-size="10.6" fill="#5B21B6">Every 1m: /lifecycle · Daily: /cleanup (OIDC)</text>
+        <text x="391" y="401" text-anchor="middle" font-size="10.4" font-weight="700" fill="#059669">Direct VPC Egress → Primary DB</text>
 
-        <rect x="352" y="298" width="342" height="98" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
-        <text x="523" y="321" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Security, Identity &amp; Egress</text>
-        <text x="523" y="340" text-anchor="middle" font-size="11" fill="#475569">• Workload Identity Federation (zero static JSON keys)</text>
-        <text x="523" y="358" text-anchor="middle" font-size="11" fill="#475569">• GCP Secret Manager (DB pwd, JWT, Resend, Maps)</text>
-        <text x="523" y="376" text-anchor="middle" font-size="11" fill="#475569">• Cloud NAT for private node &amp; DB outbound traffic</text>
+        <!-- COLUMN 3: POSTGIS 1W + 2R CLUSTER -->
+        <rect x="626" y="34" width="262" height="386" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+        <text x="757" y="57" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065F46">2. PostGIS VMs (3× e2-small)</text>
+        <text x="757" y="75" text-anchor="middle" font-size="10.5" fill="#047857">Private IPs · jit=off · Ops Agent</text>
 
-        <!-- Right side inside VPC: VM + Serverless -->
-        <rect x="735" y="138" width="390" height="128" rx="12" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-        <text x="930" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">2. Virtual Machine — Private PostGIS DB</text>
-        <text x="930" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">sem-db (Compute Engine e2-medium · 10.10.0.10)</text>
-        <text x="930" y="202" text-anchor="middle" font-size="11.2" fill="#334155">Debian 12 · PostgreSQL 16 + PostGIS · 15 GiB pd-balanced</text>
-        <text x="930" y="220" text-anchor="middle" font-size="11" fill="#047857">• No public IP · Port 5432 open only to VPC &amp; GKE Pods</text>
-        <text x="930" y="238" text-anchor="middle" font-size="11" fill="#047857">• IAP-only SSH · Google Cloud Ops Agent (OS + PG metrics)</text>
+        <!-- Primary VM -->
+        <rect x="642" y="92" width="230" height="94" rx="9" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+        <text x="757" y="114" text-anchor="middle" font-size="12.8" font-weight="800" fill="#065F46">Primary: sem-db</text>
+        <text x="757" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="#0F172A">10.10.0.10 · Writes &amp; Tx</text>
+        <text x="757" y="151" text-anchor="middle" font-size="10.5" fill="#475569">Auth · Joins · Tickets · Migrations</text>
+        <text x="757" y="169" text-anchor="middle" font-size="10.2" font-weight="700" fill="#059669">wal_level=replica · 2 slots</text>
 
-        <rect x="735" y="286" width="390" height="130" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="2"/>
-        <text x="930" y="308" text-anchor="middle" font-size="13" font-weight="800" fill="#5B21B6">3. Serverless — Cloud Run v2 + Scheduler</text>
-        <text x="930" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">sem-worker (Scale-to-Zero: min 0, max 2 · 1 vCPU)</text>
-        <text x="930" y="349" text-anchor="middle" font-size="11.2" fill="#334155">Cloud Scheduler (europe-west1, OIDC Auth) → HTTPS:</text>
-        <text x="930" y="368" text-anchor="middle" font-size="11" fill="#5B21B6">• Every 1 min: POST /lifecycle (event status transitions)</text>
-        <text x="930" y="386" text-anchor="middle" font-size="11" fill="#5B21B6">• Daily 03:00 UTC: POST /cleanup (expired notifications)</text>
-        <text x="930" y="404" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">Direct VPC Egress (PRIVATE_RANGES_ONLY) → sem-db</text>
+        <!-- Streaming Replication Arrows -->
+        <path d="M 710 186 L 710 228" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#mGreen)"/>
+        <path d="M 804 186 L 804 228" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#mGreen)"/>
+        <rect x="687" y="198" width="140" height="19" rx="4" fill="#D1FAE5"/>
+        <text x="757" y="211" text-anchor="middle" font-size="10" font-weight="700" fill="#065F46">Streaming WAL (0 lag)</text>
 
-        <!-- Clean orthogonal routing bus from LB to GKE -->
-        <path d="M 465 78 L 465 89 L 127 89 L 127 164" fill="none" stroke="#2563EB" stroke-width="1.6" marker-end="url(#a4b)"/>
-        <path d="M 465 89 L 302 89 L 302 164" fill="none" stroke="#059669" stroke-width="1.7" marker-end="url(#a4g)"/>
-        <path d="M 465 89 L 472 89 L 472 164" fill="none" stroke="#7C3AED" stroke-width="1.5" marker-end="url(#a4p)"/>
-        <path d="M 465 89 L 625 89 L 625 164" fill="none" stroke="#D97706" stroke-width="1.5" marker-end="url(#a4)"/>
+        <!-- Replica 1 -->
+        <rect x="642" y="232" width="230" height="74" rx="9" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6"/>
+        <text x="757" y="255" text-anchor="middle" font-size="12.2" font-weight="700" fill="#065F46">Read Replica 1</text>
+        <text x="757" y="273" text-anchor="middle" font-size="10.8" fill="#0F172A">10.10.0.11 · Hot Standby</text>
+        <text x="757" y="291" text-anchor="middle" font-size="10.2" fill="#475569">PostGIS Discover · Detail · Feeds</text>
 
-        <!-- Clean orthogonal API -> DB path through horizontal gutter (no overlap!) -->
-        <path d="M 332 260 L 332 280 L 722 280 L 722 215 L 732 215" fill="none" stroke="#059669" stroke-width="2.1" marker-end="url(#a4g)"/>
-        <rect x="492" y="270" width="96" height="19" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-        <text x="540" y="283" text-anchor="middle" font-size="10.2" font-weight="700" fill="#065F46">SQL (Private VPC)</text>
+        <!-- Replica 2 -->
+        <rect x="642" y="320" width="230" height="74" rx="9" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6"/>
+        <text x="757" y="343" text-anchor="middle" font-size="12.2" font-weight="700" fill="#065F46">Read Replica 2</text>
+        <text x="757" y="361" text-anchor="middle" font-size="10.8" fill="#0F172A">10.10.0.12 · Hot Standby</text>
+        <text x="757" y="379" text-anchor="middle" font-size="10.2" fill="#475569">Round-Robin + Auto-Failover</text>
 
-        <!-- API -> OTel, Worker -> DB, Controller -> Locust -->
-        <line x1="255" y1="260" x2="215" y2="294" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#a4p)"/>
-        <line x1="930" y1="286" x2="930" y2="270" stroke="#7C3AED" stroke-width="2" marker-end="url(#a4p)"/>
-        <path d="M 655 168 L 655 96 L 847 96 L 847 78" fill="none" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#a4)"/>
+        <!-- COLUMN 4: GCP MANAGED SERVICES -->
+        <rect x="934" y="34" width="216" height="120" rx="11" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>
+        <text x="1042" y="64" text-anchor="middle" font-size="13.5" font-weight="800" fill="#92400E">Cloud Storage (GCS)</text>
+        <text x="1042" y="88" text-anchor="middle" font-size="11.2" fill="#334155">• Media Bucket (Signed PUT)</text>
+        <text x="1042" y="108" text-anchor="middle" font-size="11.2" fill="#334155">• Locust Results &amp; Scripts</text>
+        <text x="1042" y="128" text-anchor="middle" font-size="11.2" fill="#334155">• Terraform Remote State</text>
+
+        <rect x="934" y="176" width="216" height="122" rx="11" fill="#0F172A"/>
+        <text x="1042" y="205" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">Cloud Observability</text>
+        <text x="1042" y="230" text-anchor="middle" font-size="11.2" fill="#7DD3FC">• Cloud Monitoring</text>
+        <text x="1042" y="250" text-anchor="middle" font-size="11.2" fill="#6EE7B7">• Cloud Logging</text>
+        <text x="1042" y="270" text-anchor="middle" font-size="11.2" fill="#D8B4FE">• Cloud Trace (OTel)</text>
+
+        <rect x="934" y="320" width="216" height="100" rx="11" fill="#F1F5F9" stroke="#64748B" stroke-width="1.6"/>
+        <text x="1042" y="348" text-anchor="middle" font-size="13" font-weight="800" fill="#0F172A">Platform Services</text>
+        <text x="1042" y="370" text-anchor="middle" font-size="11" fill="#334155">• Secret Manager</text>
+        <text x="1042" y="388" text-anchor="middle" font-size="11" fill="#334155">• Artifact Registry</text>
+        <text x="1042" y="406" text-anchor="middle" font-size="11" fill="#334155">• Billing Budgets (Alerts)</text>
+
+        <!-- CLEAN NON-CROSSING CONNECTORS -->
+        <!-- LB -> GKE (single clean horizontal arrow) -->
+        <line x1="176" y1="220" x2="232" y2="220" stroke="#2563EB" stroke-width="2.4" marker-end="url(#mBlue)"/>
+        <rect x="180" y="198" width="44" height="16" rx="4" fill="#EFF6FF"/>
+        <text x="202" y="210" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1D4ED8">NEGs</text>
+
+        <!-- Go API -> Primary (Writes) -->
+        <path d="M 530 105 L 638 105" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#mGreen)"/>
+        <rect x="556" y="86" width="52" height="16" rx="4" fill="#ECFDF5"/>
+        <text x="582" y="98" text-anchor="middle" font-size="9.8" font-weight="700" fill="#065F46">Writes</text>
+
+        <!-- Go API -> Read Replicas (Reads, cleanly at x=572) -->
+        <path d="M 530 122 L 572 122 L 572 268 L 638 268" fill="none" stroke="#2563EB" stroke-width="2.1" marker-end="url(#mBlue)"/>
+        <path d="M 572 268 L 572 356 L 638 356" fill="none" stroke="#2563EB" stroke-width="2.1" marker-end="url(#mBlue)"/>
+        <rect x="550" y="214" width="44" height="16" rx="4" fill="#EFF6FF"/>
+        <text x="572" y="226" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1D4ED8">Reads</text>
+
+        <!-- Cloud Run -> Primary (cleanly separated at x=608) -->
+        <path d="M 546 370 L 608 370 L 608 156 L 638 156" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#mPurple)"/>
+
+        <!-- VPC -> Managed GCP Services -->
+        <line x1="904" y1="94" x2="930" y2="94" stroke="#D97706" stroke-width="2" marker-end="url(#mAmber)"/>
+        <line x1="904" y1="237" x2="930" y2="237" stroke="#475569" stroke-width="2" marker-end="url(#mSlate)"/>
+        <line x1="904" y1="370" x2="930" y2="370" stroke="#475569" stroke-width="1.8" marker-end="url(#mSlate)"/>
       </svg>
     </div>
 
     <div class="grid-3">
-      <div class="callout" style="padding: 9px 14px; font-size: 12.5px;">
-        <strong>Course Pillar 1 — Containers on K8s:</strong> GKE Standard private pool with HPA &amp; Cluster Autoscaler.
+      <div class="callout" style="padding: 8px 13px; font-size: 12.4px;">
+        <strong>Pillar 1 — Containers:</strong> Private GKE Standard with HPA &amp; Cluster Autoscaler.
       </div>
-      <div class="callout callout-emerald" style="padding: 9px 14px; font-size: 12.5px;">
-        <strong>Course Pillar 2 — Virtual Machines:</strong> Stateful PostGIS DB VM (<code>sem-db</code>) + On-Demand Locust VM.
+      <div class="callout callout-emerald" style="padding: 8px 13px; font-size: 12.4px;">
+        <strong>Pillar 2 — VMs:</strong> 3× <code>e2-small</code> PostGIS cluster (1W+2R) + <code>e2-standard-4</code> Locust VM.
       </div>
-      <div class="callout callout-amber" style="padding: 9px 14px; font-size: 12.5px;">
-        <strong>Course Pillar 3 — Serverless:</strong> Scale-to-zero Cloud Run v2 worker (2nd-gen FaaS runtime) + Scheduler.
+      <div class="callout callout-amber" style="padding: 8px 13px; font-size: 12.4px;">
+        <strong>Pillar 3 — Serverless:</strong> Scale-to-zero Cloud Run v2 worker + Cloud Scheduler (<strong>$0/mo</strong>).
       </div>
     </div>
   </div>
   <div class="slide-footer">
     <span>CMPE 436 Cloud Computing Term Project · Social Event Mapper</span>
-    <span>Mehmet Kaan Ünsel · Slide 4 / 11</span>
+    <span>Mehmet Kaan Ünsel · Slide 3 / 10</span>
   </div>
 </section>
 
-<!-- ==================== SLIDE 5: APP FUNCTIONS -> CLOUD COMPONENTS ==================== -->
+<!-- ==================== SLIDE 4: WORKLOAD MAPPING & READ/WRITE SPLIT ==================== -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="slide-kicker">04 · Architectural Mapping</div>
-      <div class="slide-title">Mapping Application Functions to Cloud Components</div>
+      <div class="slide-kicker">03 · Workload Placement &amp; Database Scaling</div>
+      <div class="slide-title">Mapping Functions to GCP + Read/Write Database Splitting</div>
     </div>
-    <div class="slide-badge">Right Service for Each Workload</div>
+    <div class="slide-badge">Read-Heavy Spatial Workload</div>
   </div>
   <div class="slide-body">
     <table class="clean">
       <thead>
         <tr>
-          <th style="width: 21%;">Application Function</th>
-          <th style="width: 23%;">GCP Cloud Component</th>
-          <th style="width: 34%;">How It Works in Our System</th>
-          <th style="width: 22%;">Why This Choice?</th>
+          <th style="width: 24%;">Workload</th>
+          <th style="width: 23%;">GCP Service</th>
+          <th style="width: 53%;">Design &amp; Why</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Public HTTPS Entry &amp; Multi-Host Routing</strong></td>
-          <td><span class="tag tag-blue">GKE Gateway</span><br/>Global External L7 LB</td>
-          <td>Terminates TLS with Managed SSL; routes <code>/</code> &amp; <code>/api/docs</code> → Web, strips <code>/api</code> → API, routes <code>monitoring.*</code> &amp; <code>tests.*</code> via NEGs.</td>
-          <td>Single global IP, L7 path rewriting, container-native load balancing directly to pod IPs.</td>
+          <td><strong>HTTPS &amp; Multi-Host Routing</strong></td>
+          <td><span class="tag tag-blue">GKE Gateway</span> L7 LB</td>
+          <td>Single global IP, Managed SSL, container-native NEGs; strips <code>/api</code> for backend, routes <code>monitoring.*</code> &amp; <code>tests.*</code>.</td>
         </tr>
         <tr>
-          <td><strong>REST API &amp; Web SPA Serving</strong></td>
-          <td><span class="tag tag-blue">GKE Standard</span><br/>Deployments + HPA + CA</td>
-          <td>Stateless Go/Fiber API (<code>HPA 1–4</code>) &amp; React/NGINX Web (<code>HPA 1–3</code>) on private <code>e2-medium</code> nodes (<code>CA 2–4</code>).</td>
-          <td>Fine-grained horizontal elasticity at both pod and VM node layers; explicit cost/disk control.</td>
+          <td><strong>Web SPA &amp; REST API</strong></td>
+          <td><span class="tag tag-blue">GKE Standard</span> HPA + CA</td>
+          <td>Stateless Go API (<code>HPA 1–4</code>) &amp; React Web (<code>HPA 1–3</code>) on private <code>e2-medium</code> nodes (<code>CA 2–4</code>).</td>
         </tr>
         <tr>
-          <td><strong>Spatial Event Discovery &amp; Transactions</strong></td>
-          <td><span class="tag tag-emerald">Compute Engine VM</span><br/>PostgreSQL 16 + PostGIS</td>
-          <td>Private VM (<code>10.10.0.10</code>, 15 GiB <code>pd-balanced</code>) storing 33 tables, PostGIS GiST indexes, and ACID transactions.</td>
-          <td>Full OS/DB tuning control (e.g., <code>jit=off</code>, Ops Agent) at ~60% lower cost than Cloud SQL.</td>
+          <td><strong>PostGIS Data Tier (1W + 2R)</strong></td>
+          <td><span class="tag tag-emerald">3× e2-small VMs</span></td>
+          <td>1 Primary (<code>10.10.0.10</code>) + 2 Streaming Hot Standbys (<code>.11/.12</code>); full DB tuning control (<code>jit=off</code>, <code>shared_buffers=512MB</code>).</td>
         </tr>
         <tr>
-          <td><strong>Event Lifecycle &amp; Inbox Retention Jobs</strong></td>
-          <td><span class="tag tag-purple">Cloud Run v2</span><br/>+ Cloud Scheduler</td>
-          <td>Scheduler invokes <code>POST /lifecycle</code> every minute &amp; <code>POST /cleanup</code> daily via OIDC over Direct VPC Egress.</td>
-          <td>Zero duplicate timers across scaled API pods; <strong>scale-to-zero</strong> fits free tier (<strong>$0/mo</strong>).</td>
+          <td><strong>Scheduled Lifecycle Jobs</strong></td>
+          <td><span class="tag tag-purple">Cloud Run v2</span> + Scheduler</td>
+          <td>OIDC-authenticated <code>/lifecycle</code> (1m) &amp; <code>/cleanup</code> (daily) via Direct VPC Egress; advisory-locked, <strong>$0/mo</strong> free tier.</td>
         </tr>
         <tr>
-          <td><strong>Event &amp; Profile Image Uploads</strong></td>
-          <td><span class="tag tag-amber">Cloud Storage</span><br/>V4 Signed URLs + CORS</td>
-          <td>API signs short-lived PUT URLs via Workload Identity (<code>signBlob</code>); clients upload directly to GCS &amp; API confirms via HEAD.</td>
-          <td>Offloads heavy binary upload/download bandwidth completely away from GKE API pods.</td>
-        </tr>
-        <tr>
-          <td><strong>Realistic Load &amp; Stress Testing</strong></td>
-          <td><span class="tag tag-amber">Compute Engine VM</span><br/>Instance Template + GCS</td>
-          <td>Authenticated Test Controller spawns ephemeral Locust VMs, targets public HTTPS LB, uploads CSV/logs to GCS, auto-deletes VM.</td>
-          <td>Realistic external network path through LB; zero idle cost when no test is active.</td>
+          <td><strong>Media &amp; Load Testing</strong></td>
+          <td><span class="tag tag-amber">GCS</span> + <span class="tag tag-amber">e2-standard-4</span></td>
+          <td>V4 signed uploads bypass API pods; ephemeral 4-vCPU Locust VMs upload CSVs to GCS and self-delete.</td>
         </tr>
       </tbody>
     </table>
 
-    <div class="callout callout-emerald" style="margin-top: 2px;">
-      <strong>Design Principle:</strong> Every stateful boundary is isolated (<code>sem-db</code> VM, GCS buckets, Grafana PVC) while compute tiers (<code>sem-api</code>, <code>sem-web</code>, <code>sem-worker</code>, Locust VMs) remain <strong>ephemeral, declarative, and horizontally elastic</strong>.
+    <div class="grid-2" style="flex: 1;">
+      <div class="card card-accent-emerald">
+        <div class="card-title">Why Downsize &amp; Split: <code>1× e2-medium</code> → <code>3× e2-small</code></div>
+        <ul>
+          <li><strong>+50% Sustained CPU &amp; RAM:</strong> <code>1.0 → 1.5 vCPU</code> sustained (<code>6.0</code> burst) and <code>4 → 6 GiB</code> RAM across 3 nodes.</li>
+          <li><strong>Half the Cost of 3× Medium:</strong> Only <strong>+$15.6/mo</strong> over single <code>e2-medium</code> (vs +$53.6/mo for 3× <code>e2-medium</code>).</li>
+          <li><strong>Live Verified (<code>v1.1.0</code>):</strong> Both standbys streaming at <strong>0-byte replay lag</strong> with balanced 50/50 GKE read traffic.</li>
+        </ul>
+      </div>
+      <div class="card card-accent-blue">
+        <div class="card-title">Application-Level Go <code>readRouter</code> Consistency Rules</div>
+        <ul>
+          <li><strong>To Read Replicas (Round-Robin):</strong> PostGIS event discovery, event detail, categories, notifications, comments, public profiles, badges.</li>
+          <li><strong>Pinned to Primary:</strong> All writes, <code>UnitOfWork</code> transactions, auth/OTP/tickets, migrations, and Cloud Run <code>sem-worker</code>.</li>
+          <li><strong>Auto-Failover &amp; Connection Cap:</strong> Fails over to healthy replica/primary on network errors; <code>MaxConns=25</code> per pod keeps 4 pods ≤ 100 &lt; 150.</li>
+        </ul>
+      </div>
     </div>
   </div>
   <div class="slide-footer">
     <span>CMPE 436 Cloud Computing Term Project · Social Event Mapper</span>
-    <span>Mehmet Kaan Ünsel · Slide 5 / 11</span>
+    <span>Mehmet Kaan Ünsel · Slide 4 / 10</span>
   </div>
 </section>
 
-<!-- ==================== SLIDE 6: RELIABILITY, SECURITY & CI/CD ==================== -->
+<!-- ==================== SLIDE 5: RELIABILITY, SECURITY & CI/CD ==================== -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="slide-kicker">05 · Reliability &amp; DevOps Engineering</div>
-      <div class="slide-title">Reliability, Security &amp; Zero-Downtime Release Engineering</div>
+      <div class="slide-kicker">04 · DevOps, Security &amp; Reliability</div>
+      <div class="slide-title">Zero-Downtime Delivery, Defense-in-Depth &amp; IaC</div>
     </div>
     <div class="slide-badge">Terraform IaC + GitHub Actions</div>
   </div>
   <div class="slide-body">
-    <!-- Release Pipeline SVG -->
     <div class="card" style="padding: 12px 16px;">
-      <div class="card-title" style="margin-bottom: 6px; font-size: 14px;">Migration-Gated Zero-Downtime Release Pipeline (<code>.github/workflows/deploy-release.yml</code>)</div>
-      <svg viewBox="0 0 1140 88" width="100%" height="82" xmlns="http://www.w3.org/2000/svg">
+      <div class="card-title" style="margin-bottom: 6px; font-size: 13.8px;">Migration-Gated Release Pipeline (<code>.github/workflows/deploy-release.yml</code>)</div>
+      <svg viewBox="0 0 1140 82" width="100%" height="76" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
           </marker>
         </defs>
-        <rect x="6" y="14" width="150" height="58" rx="8" fill="#0F172A"/>
-        <text x="81" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">git tag v*</text>
-        <text x="81" y="56" text-anchor="middle" font-size="10.5" fill="#94A3B8">Explicit Release Gate</text>
+        <rect x="6" y="12" width="150" height="56" rx="8" fill="#0F172A"/>
+        <text x="81" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">git tag v*</text>
+        <text x="81" y="54" text-anchor="middle" font-size="10.5" fill="#94A3B8">e.g. v1.1.0</text>
+        <line x1="156" y1="40" x2="196" y2="40" stroke="#2563EB" stroke-width="2" marker-end="url(#a5)"/>
 
-        <line x1="156" y1="43" x2="196" y2="43" stroke="#2563EB" stroke-width="2" marker-end="url(#a6)"/>
+        <rect x="200" y="12" width="192" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+        <text x="296" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">GitHub Actions + WIF</text>
+        <text x="296" y="54" text-anchor="middle" font-size="10.5" fill="#475569">Keyless OIDC → Build</text>
+        <line x1="392" y1="40" x2="432" y2="40" stroke="#2563EB" stroke-width="2" marker-end="url(#a5)"/>
 
-        <rect x="200" y="14" width="192" height="58" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
-        <text x="296" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">GitHub Actions + WIF</text>
-        <text x="296" y="56" text-anchor="middle" font-size="10.5" fill="#475569">Keyless OIDC Auth → Build</text>
+        <rect x="436" y="12" width="174" height="56" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+        <text x="523" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Artifact Registry</text>
+        <text x="523" y="54" text-anchor="middle" font-size="10.5" fill="#475569">api, web, controller</text>
+        <line x1="610" y1="40" x2="650" y2="40" stroke="#2563EB" stroke-width="2" marker-end="url(#a5)"/>
 
-        <line x1="392" y1="43" x2="432" y2="43" stroke="#2563EB" stroke-width="2" marker-end="url(#a6)"/>
+        <rect x="654" y="12" width="210" height="56" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+        <text x="759" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">K8s Job: sem-db-migrate</text>
+        <text x="759" y="54" text-anchor="middle" font-size="10.5" fill="#B45309">Fail → Abort rollout!</text>
+        <line x1="864" y1="40" x2="904" y2="40" stroke="#2563EB" stroke-width="2" marker-end="url(#a5)"/>
 
-        <rect x="436" y="14" width="174" height="58" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
-        <text x="523" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">Artifact Registry</text>
-        <text x="523" y="56" text-anchor="middle" font-size="10.5" fill="#475569">api, web, test-control :v*</text>
-
-        <line x1="610" y1="43" x2="650" y2="43" stroke="#2563EB" stroke-width="2" marker-end="url(#a6)"/>
-
-        <rect x="654" y="14" width="210" height="58" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
-        <text x="759" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">K8s Job: sem-db-migrate</text>
-        <text x="759" y="56" text-anchor="middle" font-size="10.5" fill="#B45309">Fail → Abort! No pods touched</text>
-
-        <line x1="864" y1="43" x2="904" y2="43" stroke="#2563EB" stroke-width="2" marker-end="url(#a6)"/>
-
-        <rect x="908" y="14" width="224" height="58" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
-        <text x="1020" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">Rolling Update</text>
-        <text x="1020" y="56" text-anchor="middle" font-size="10.5" fill="#047857">GKE Pods + Cloud Run Worker</text>
+        <rect x="908" y="12" width="224" height="56" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="2"/>
+        <text x="1020" y="35" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">Rolling Update</text>
+        <text x="1020" y="54" text-anchor="middle" font-size="10.5" fill="#047857">GKE Pods + Cloud Run</text>
       </svg>
     </div>
 
     <div class="grid-2" style="flex: 1;">
       <div class="card card-accent-emerald">
-        <div class="card-title">Fault Tolerance &amp; Self-Healing</div>
+        <div class="card-title">Fault Tolerance &amp; Operational Safety</div>
         <ul>
-          <li><strong>Health Probes &amp; NEG Draining:</strong> Every deployment defines HTTP readiness &amp; liveness probes plus GKE <code>HealthCheckPolicy</code> (10s interval, 3 unhealthy threshold) so unready pods never receive LB traffic.</li>
-          <li><strong>Advisory-Locked Serverless Jobs:</strong> <code>sem-worker</code> acquires PostgreSQL <code>pg_try_advisory_lock</code> (IDs <code>48001/48002</code>) to prevent overlapping retries (<code>SKIPPED_OVERLAP</code>).</li>
-          <li><strong>Self-Healing Load Controller:</strong> Uses GCS lease locks and strict TTL <code>expires_at</code> reconciliation — automatically reaping stuck or orphaned Locust VMs so costs never run away.</li>
-          <li><strong>Zero-Data-Loss Pause/Resume:</strong> Automated scripts tear down GKE/NAT/static IP and stop <code>sem-db</code> while preserving persistent disks, SSL cert, Secret Manager, and GCS buckets.</li>
+          <li><strong>Probes &amp; NEG Health Checks:</strong> Liveness/readiness probes + GKE <code>HealthCheckPolicy</code> isolate unhealthy pods.</li>
+          <li><strong>Replica Failover &amp; Disk Safety:</strong> <code>readRouter</code> falls back to primary if a standby drops; <code>max_slot_wal_keep_size=2GB</code> protects 15 GiB disks.</li>
+          <li><strong>Advisory-Locked Jobs &amp; TTL Reaping:</strong> <code>pg_try_advisory_lock</code> stops duplicate cron runs; GCS leases reap orphaned Locust VMs.</li>
+          <li><strong>Zero-Data-Loss Pause/Resume:</strong> Stops GKE/NAT + all 3 DB VMs in safe order (replicas → primary) while preserving disks &amp; static IP.</li>
         </ul>
       </div>
 
       <div class="card card-accent-blue">
-        <div class="card-title">Defense-in-Depth Security &amp; IaC Reproducibility</div>
+        <div class="card-title">Security &amp; 100% Terraform IaC (+5% Bonus)</div>
         <ul>
-          <li><strong>Private-by-Default Network:</strong> GKE worker nodes have <code>enable_private_nodes=true</code> and <code>sem-db</code> has no public IP. Firewall restricts TCP <code>5432</code> strictly to VPC/Pod CIDRs; SSH is <strong>IAP-only</strong> (<code>35.235.240.0/20</code>).</li>
-          <li><strong>Zero Static Credentials:</strong> <strong>9 dedicated least-privilege IAM Service Accounts</strong> bound via GKE Workload Identity &amp; GitHub Actions OIDC Workload Identity Federation.</li>
-          <li><strong>Centralized Secrets:</strong> DB password, JWT secret, Resend key, Maps key, and Test Controller auth stored in <strong>GCP Secret Manager</strong>.</li>
-          <li><strong>100% Terraform IaC (+5% Bonus):</strong> Remote versioned GCS state backend provisions VPC, NAT, GKE, DB VM, Cloud Run, Scheduler, GCS, IAM &amp; Billing Budgets (50/80/90/100%).</li>
+          <li><strong>Private-by-Default VPC:</strong> Private GKE nodes &amp; private PostGIS VMs (no public IPs); TCP <code>5432</code> restricted to VPC/Pod CIDRs; <strong>IAP-only SSH</strong>.</li>
+          <li><strong>Zero Static Keys:</strong> 9 least-privilege IAM Service Accounts via Workload Identity &amp; GitHub OIDC.</li>
+          <li><strong>Secret Manager:</strong> Stores DB, replication, JWT, Resend, Maps, and controller credentials centrally.</li>
+          <li><strong>Protected Stateful IaC:</strong> Remote versioned GCS state + <code>ignore_changes = [metadata_startup_script]</code> prevents accidental DB replacement.</li>
         </ul>
       </div>
     </div>
   </div>
   <div class="slide-footer">
     <span>CMPE 436 Cloud Computing Term Project · Social Event Mapper</span>
-    <span>Mehmet Kaan Ünsel · Slide 6 / 11</span>
+    <span>Mehmet Kaan Ünsel · Slide 5 / 10</span>
   </div>
 </section>
 
-<!-- ==================== SLIDE 7: OBSERVABILITY & TELEMETRY ==================== -->
+<!-- ==================== SLIDE 6: OBSERVABILITY ==================== -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="slide-kicker">06 · Observability &amp; Telemetry</div>
-      <div class="slide-title">End-to-End Observability: Traces, Metrics &amp; Structured Logs</div>
+      <div class="slide-kicker">05 · Observability</div>
+      <div class="slide-title">End-to-End Telemetry: OpenTelemetry, Ops Agent &amp; Grafana</div>
     </div>
     <div class="slide-badge">monitoring.socialeventmapper.com</div>
   </div>
   <div class="slide-body">
-    <!-- Telemetry Pipeline SVG -->
-    <div class="card" style="padding: 12px 16px;">
-      <svg viewBox="0 0 1140 205" width="100%" height="196" xmlns="http://www.w3.org/2000/svg">
+    <div class="card" style="padding: 14px 16px;">
+      <svg viewBox="0 0 1140 190" width="100%" height="182" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
           </marker>
         </defs>
-        <!-- Column 1: Telemetry Sources -->
-        <rect x="8" y="8" width="245" height="52" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
-        <text x="130" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">Go API Pods (otelfiber + slog)</text>
-        <text x="130" y="48" text-anchor="middle" font-size="10.8" fill="#475569">HTTP Traces · Metrics · Business Logs</text>
+        <rect x="8" y="8" width="250" height="50" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+        <text x="133" y="29" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">Go API (otelfiber + slog)</text>
+        <text x="133" y="46" text-anchor="middle" font-size="10.8" fill="#475569">HTTP Traces · Metrics · Logs</text>
 
-        <rect x="8" y="74" width="245" height="54" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
-        <text x="130" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">PostGIS VM (Ops Agent)</text>
-        <text x="130" y="114" text-anchor="middle" font-size="10.8" fill="#047857">CPU/Disk · PostgreSQL Metrics &amp; Logs</text>
+        <rect x="8" y="70" width="250" height="50" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"/>
+        <text x="133" y="91" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">3× PostGIS VMs (Ops Agent)</text>
+        <text x="133" y="108" text-anchor="middle" font-size="10.8" fill="#047857">CPU/Disk · PG Metrics &amp; General Logs</text>
 
-        <rect x="8" y="142" width="245" height="54" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
-        <text x="130" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Platform &amp; Load Runners</text>
-        <text x="130" y="182" text-anchor="middle" font-size="10.8" fill="#B45309">GKE · L7 LB · Cloud Run · Locust VM</text>
+        <rect x="8" y="132" width="250" height="50" rx="8" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+        <text x="133" y="153" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">GKE · L7 LB · Cloud Run · Locust</text>
+        <text x="133" y="170" text-anchor="middle" font-size="10.8" fill="#B45309">Native GCP Platform Telemetry</text>
 
-        <!-- Column 2: Collection Layer -->
-        <rect x="320" y="8" width="235" height="52" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
-        <text x="437" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B21B6">OTel Collector (GKE Pod)</text>
-        <text x="437" y="48" text-anchor="middle" font-size="10.8" fill="#6D28D9">OTLP :4317/:4318 · Batch + GCP Detect</text>
+        <rect x="325" y="8" width="225" height="50" rx="8" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8"/>
+        <text x="437" y="29" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5B21B6">OTel Collector (GKE)</text>
+        <text x="437" y="46" text-anchor="middle" font-size="10.8" fill="#6D28D9">OTLP · Batch + GCP Detect</text>
 
-        <rect x="320" y="74" width="235" height="122" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
-        <text x="437" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Native GCP Ingestion</text>
-        <text x="437" y="128" text-anchor="middle" font-size="10.8" fill="#475569">• GKE System &amp; Container Agents</text>
-        <text x="437" y="147" text-anchor="middle" font-size="10.8" fill="#475569">• Compute Ops Agent Pipelines</text>
-        <text x="437" y="166" text-anchor="middle" font-size="10.8" fill="#475569">• L7 LB &amp; Cloud Run Telemetry</text>
+        <rect x="325" y="70" width="225" height="112" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="437" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0F172A">Direct GCP Ingestion</text>
+        <text x="437" y="136" text-anchor="middle" font-size="10.8" fill="#475569">Ops Agent &amp; GKE Agents</text>
+        <text x="437" y="154" text-anchor="middle" font-size="10.8" fill="#475569">LB &amp; Cloud Run Pipelines</text>
 
-        <!-- Column 3: GCP Observability Backend -->
-        <rect x="625" y="14" width="215" height="178" rx="10" fill="#0F172A"/>
-        <text x="732" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">Google Cloud Ops</text>
-        <rect x="645" y="56" width="175" height="34" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
-        <text x="732" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7DD3FC">Cloud Monitoring</text>
-        <rect x="645" y="100" width="175" height="34" rx="6" fill="#1E293B" stroke="#34D399" stroke-width="1.2"/>
-        <text x="732" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6EE7B7">Cloud Logging</text>
-        <rect x="645" y="144" width="175" height="34" rx="6" fill="#1E293B" stroke="#C084FC" stroke-width="1.2"/>
-        <text x="732" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#D8B4FE">Cloud Trace</text>
+        <rect x="620" y="12" width="215" height="166" rx="10" fill="#0F172A"/>
+        <text x="727" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#FFFFFF">Google Cloud Ops</text>
+        <rect x="640" y="52" width="175" height="32" rx="6" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
+        <text x="727" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7DD3FC">Cloud Monitoring</text>
+        <rect x="640" y="94" width="175" height="32" rx="6" fill="#1E293B" stroke="#34D399" stroke-width="1.2"/>
+        <text x="727" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6EE7B7">Cloud Logging</text>
+        <rect x="640" y="136" width="175" height="32" rx="6" fill="#1E293B" stroke="#C084FC" stroke-width="1.2"/>
+        <text x="727" y="157" text-anchor="middle" font-size="11.5" font-weight="700" fill="#D8B4FE">Cloud Trace</text>
 
-        <!-- Column 4: Grafana -->
-        <rect x="910" y="14" width="222" height="178" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-        <text x="1021" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#9A3412">Grafana 11.3</text>
-        <text x="1021" y="61" text-anchor="middle" font-size="10.8" fill="#C2410C">GKE Pod + 10 GiB PVC</text>
-        <text x="1021" y="88" text-anchor="middle" font-size="11" fill="#334155">• Pod CPU &amp; Memory</text>
-        <text x="1021" y="107" text-anchor="middle" font-size="11" fill="#334155">• LB Request Rate &amp; 5xx</text>
-        <text x="1021" y="126" text-anchor="middle" font-size="11" fill="#334155">• PostGIS VM Utilization</text>
-        <text x="1021" y="145" text-anchor="middle" font-size="11" fill="#334155">• Structured Log Explorer</text>
-        <text x="1021" y="172" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2563EB">↗ Linked to Test Control UI</text>
+        <rect x="905" y="12" width="227" height="166" rx="10" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
+        <text x="1018" y="40" text-anchor="middle" font-size="14" font-weight="800" fill="#9A3412">Grafana 11.3</text>
+        <text x="1018" y="58" text-anchor="middle" font-size="10.8" fill="#C2410C">GKE Pod + 10 GiB PVC</text>
+        <text x="1018" y="86" text-anchor="middle" font-size="11.2" fill="#334155">• Pod CPU, Memory &amp; HPA</text>
+        <text x="1018" y="106" text-anchor="middle" font-size="11.2" fill="#334155">• LB RPS, Latency &amp; 5xx</text>
+        <text x="1018" y="126" text-anchor="middle" font-size="11.2" fill="#334155">• Primary &amp; Replica VM CPU</text>
+        <text x="1018" y="154" text-anchor="middle" font-size="10.8" font-weight="700" fill="#2563EB">↗ Linked to Test Control UI</text>
 
-        <!-- Arrows -->
-        <line x1="253" y1="34" x2="316" y2="34" stroke="#475569" stroke-width="1.8" marker-end="url(#a7)"/>
-        <line x1="253" y1="101" x2="316" y2="112" stroke="#475569" stroke-width="1.8" marker-end="url(#a7)"/>
-        <line x1="253" y1="169" x2="316" y2="155" stroke="#475569" stroke-width="1.8" marker-end="url(#a7)"/>
-        <line x1="555" y1="34" x2="620" y2="68" stroke="#475569" stroke-width="1.8" marker-end="url(#a7)"/>
-        <line x1="555" y1="135" x2="620" y2="118" stroke="#475569" stroke-width="1.8" marker-end="url(#a7)"/>
-        <line x1="840" y1="103" x2="905" y2="103" stroke="#EA580C" stroke-width="2.2" marker-end="url(#a7)"/>
-        <text x="872" y="94" text-anchor="middle" font-size="10" font-weight="700" fill="#EA580C">Query</text>
+        <line x1="258" y1="33" x2="321" y2="33" stroke="#475569" stroke-width="1.8" marker-end="url(#a6)"/>
+        <line x1="258" y1="95" x2="321" y2="108" stroke="#475569" stroke-width="1.8" marker-end="url(#a6)"/>
+        <line x1="258" y1="157" x2="321" y2="146" stroke="#475569" stroke-width="1.8" marker-end="url(#a6)"/>
+        <line x1="550" y1="33" x2="616" y2="66" stroke="#475569" stroke-width="1.8" marker-end="url(#a6)"/>
+        <line x1="550" y1="126" x2="616" y2="112" stroke="#475569" stroke-width="1.8" marker-end="url(#a6)"/>
+        <line x1="835" y1="95" x2="901" y2="95" stroke="#EA580C" stroke-width="2.2" marker-end="url(#a6)"/>
       </svg>
     </div>
 
-    <div class="grid-3" style="flex: 1;">
+    <div class="grid-3">
       <div class="card card-accent-purple">
         <div class="card-title">Vendor-Neutral OpenTelemetry</div>
-        <p>The Go API uses <code>otelfiber</code> middleware + <code>otelslog</code> bridge to emit traces, HTTP metrics, and structured business logs to <code>sem-otel-collector</code> (batch size 512, 5s flush) with automatic GCP resource detection.</p>
+        <p><code>otelfiber</code> + <code>otelslog</code> emit HTTP metrics, traces, and low-cardinality business logs to <code>sem-otel-collector</code> (batch 512, 5s flush).</p>
       </div>
       <div class="card card-accent-emerald">
-        <div class="card-title">Deep Database Visibility</div>
-        <p><code>db-startup.sh</code> automatically installs and configures the <strong>Google Cloud Ops Agent</strong> on <code>sem-db</code> with both <code>postgresql_log</code> and <code>postgresql</code> metric receivers — surfacing VM CPU saturation immediately during load tests.</p>
+        <div class="card-title">Full 3-Node Database Telemetry</div>
+        <p>Ops Agent runs on primary and both read replicas (<code>postgresql_general</code> logs + <code>postgresql</code> metrics) — surfacing DB CPU spikes immediately.</p>
       </div>
       <div class="card card-accent-amber">
-        <div class="card-title">Versioned Dashboards &amp; Persistence</div>
-        <p>Grafana datasources and the <em>Cloud Overview</em> dashboard live in Kubernetes ConfigMaps (IaC), state persists across restarts on <code>sem-grafana-pvc</code> (10 GiB), and Grafana authenticates to GCP via Workload Identity.</p>
+        <div class="card-title">Declarative Dashboards</div>
+        <p>Grafana datasources &amp; dashboards live in K8s ConfigMaps, persist across restarts on <code>sem-grafana-pvc</code>, and authenticate via Workload Identity.</p>
       </div>
+    </div>
+
+    <div class="callout" style="margin-top: auto;">
+      <strong>Observability-First Workflow:</strong> Every architectural improvement (disabling PostgreSQL JIT, upgrading the Locust runner, and splitting reads to 2 standbys) was triggered directly by live Cloud Monitoring &amp; Grafana telemetry.
     </div>
   </div>
   <div class="slide-footer">
     <span>CMPE 436 Cloud Computing Term Project · Social Event Mapper</span>
-    <span>Mehmet Kaan Ünsel · Slide 7 / 11</span>
+    <span>Mehmet Kaan Ünsel · Slide 6 / 10</span>
   </div>
 </section>
 
-<!-- ==================== SLIDE 8: STRESS TEST & EXPERIMENT DESIGN ==================== -->
+<!-- ==================== SLIDE 7: STRESS TEST DESIGN ==================== -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="slide-kicker">07 · Performance Evaluation Methodology</div>
-      <div class="slide-title">Realistic Locust Stress Test &amp; Experiment Design</div>
+      <div class="slide-kicker">06 · Evaluation Methodology</div>
+      <div class="slide-title">Realistic Locust Stress Test &amp; Generator Upgrade</div>
     </div>
-    <div class="slide-badge">Dedicated Load Test VM</div>
+    <div class="slide-badge">On-Demand Locust VM</div>
   </div>
   <div class="slide-body">
     <div class="grid-60-40">
       <div class="card card-accent-blue">
-        <div class="card-title">Simulated End-to-End User Workflows (<code>load-tests/locustfile.py</code>)</div>
-        <p style="margin-bottom: 10px;">Seeded <strong>250 synthetic users</strong> (<code>lt_user_001..250</code>) and <strong>30 realistic Istanbul events</strong> across 8 districts (15 <code>PUBLIC</code> + 15 <code>PROTECTED</code>) on <code>sem-db</code>. Ephemeral Locust VM sends real TLS/HTTPS traffic through the Global L7 Load Balancer:</p>
+        <div class="card-title">End-to-End Traffic Mix (<code>load-tests/locustfile.py</code>)</div>
+        <p style="margin-bottom: 9px;">Seeded <strong>420 synthetic users</strong> &amp; <strong>30 Istanbul events</strong> (15 PUBLIC, 15 PROTECTED); real HTTPS traffic hits the Global L7 LB:</p>
         <table class="clean" style="font-size: 12px;">
           <thead>
             <tr>
-              <th>Persona &amp; Weight</th>
-              <th>Workflow Action</th>
-              <th>Endpoint Exercised</th>
-              <th>Backend Path</th>
+              <th>Persona</th>
+              <th>Endpoints</th>
+              <th>Target Tier</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td rowspan="5"><strong>Authenticated<br/>EventUser</strong><br/><span class="tag tag-emerald">Weight 5</span></td>
-              <td>User login (on start)</td>
-              <td><code>POST /api/auth/login</code></td>
-              <td>bcrypt CPU + JWT + DB</td>
+              <td><strong>Auth User</strong> <span class="tag tag-emerald">×5</span></td>
+              <td><code>POST /auth/login</code> (on start)</td>
+              <td>bcrypt CPU + Primary DB</td>
             </tr>
             <tr>
-              <td>Map event discovery</td>
-              <td><code>GET /api/events?lat&amp;lon&amp;radius</code></td>
-              <td>PostGIS spatial query</td>
+              <td><strong>Auth User</strong></td>
+              <td><code>GET /events?lat&amp;lon</code> · <code>/events/:id</code></td>
+              <td>PostGIS Spatial Reads</td>
             </tr>
             <tr>
-              <td>Open event detail</td>
-              <td><code>GET /api/events/:id</code></td>
-              <td>Viewer context + joins</td>
+              <td><strong>Auth User</strong></td>
+              <td><code>POST /join</code> · <code>/join-request</code> · <code>/leave</code></td>
+              <td>ACID Tx + DB Triggers</td>
             </tr>
             <tr>
-              <td>Public join / leave</td>
-              <td><code>POST /join</code> · <code>PATCH /leave</code></td>
-              <td>ACID tx + DB triggers</td>
+              <td><strong>Auth User</strong></td>
+              <td><code>GET /me/notifications</code></td>
+              <td>Indexed Inbox Read</td>
             </tr>
             <tr>
-              <td>Protected request</td>
-              <td><code>POST /join-request</code> · <code>DELETE</code></td>
-              <td>Tx write + notifications</td>
-            </tr>
-            <tr>
-              <td><strong>BrowserGuest</strong><br/><span class="tag tag-blue">Weight 2</span></td>
-              <td>SPA, Docs &amp; Browse</td>
+              <td><strong>Guest</strong> <span class="tag tag-blue">×2</span></td>
               <td><code>GET /</code> · <code>/api/docs/</code> · <code>/categories</code></td>
-              <td>NGINX Web + API reads</td>
+              <td>NGINX Web + API Reads</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <div style="display: flex; flex-direction: column; gap: 13px;">
+      <div style="display: flex; flex-direction: column; gap: 12px;">
         <div class="card card-accent-navy">
-          <div class="card-title">Independent Variables</div>
+          <div class="card-title">Experiment Matrix</div>
           <ul>
-            <li><strong>DB Tuning:</strong> Default PostgreSQL JIT ON vs. OLTP-tuned <code>jit = off</code>.</li>
-            <li><strong>Scaling Policy:</strong> Fixed 1 API pod (<code>maxReplicas=1</code>) vs. HPA autoscaling (<code>1–4</code> pods @ 70% CPU, CA <code>2–4</code> nodes).</li>
-            <li><strong>User Concurrency:</strong> 120 users (JIT study) &amp; 240 users (12/s spawn, 4m runs; clean 0–140s pre-throttle window).</li>
+            <li><strong>Phase 1 (120u):</strong> PostgreSQL JIT ON vs. <code>jit = off</code>.</li>
+            <li><strong>Phase 2 (240u):</strong> Fixed 1 API pod vs. HPA <code>1–4</code> pods + CA <code>2–4</code> nodes.</li>
+            <li><strong>Metrics:</strong> RPS, write ops/s, p50/p95/p99, error %, pod CPU, VM CPU.</li>
           </ul>
         </div>
-        <div class="card card-accent-emerald">
-          <div class="card-title">Dependent Variables Collected</div>
+        <div class="card card-accent-amber">
+          <div class="card-title">Generator Fix: <code>e2-medium</code> → <code>e2-standard-4</code></div>
           <ul>
-            <li><strong>Throughput:</strong> Total RPS &amp; transactional write ops/sec.</li>
-            <li><strong>Latency:</strong> Median (p50), p95, and p99 response times.</li>
-            <li><strong>Reliability:</strong> HTTP error rate (%) across all endpoints.</li>
-            <li><strong>Resource &amp; Scaling:</strong> Pod CPU/Mem (<code>kubectl top</code>), HPA replica count, GKE node count, and PostGIS &amp; Locust VM CPU (Cloud Monitoring).</li>
+            <li>Initial <code>e2-medium</code> Locust VM exhausted shared-core burst credits at <strong>140s (~680 RPS, 102.5% CPU)</strong>.</li>
+            <li>Upgraded template to <strong>4 dedicated vCPUs</strong> (<code>e2-standard-4</code>, 4 Locust processes) with automated GCS sync on resume.</li>
           </ul>
         </div>
       </div>
     </div>
+
+    <div class="callout callout-emerald" style="margin-top: auto;">
+      <strong>Automated Ephemeral Execution:</strong> Operators trigger runs from <code>tests.socialeventmapper.com</code>; <code>sem-test-controller</code> creates a scoped Locust VM, streams live run state, archives CSVs/logs to GCS, and deletes the VM on completion.
+    </div>
   </div>
   <div class="slide-footer">
     <span>CMPE 436 Cloud Computing Term Project · Social Event Mapper</span>
-    <span>Mehmet Kaan Ünsel · Slide 8 / 11</span>
+    <span>Mehmet Kaan Ünsel · Slide 7 / 10</span>
   </div>
 </section>
 
-<!-- ==================== SLIDE 9: FINDING #1 — DB PROFILING (35x SPEEDUP) ==================== -->
+<!-- ==================== SLIDE 8: FINDING #1 — JIT PROFILING ==================== -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="slide-kicker">08 · Stress Test Results — Phase 1 Profiling</div>
-      <div class="slide-title">Finding #1: Observability-Driven PostGIS Tuning (35× Query Speedup)</div>
+      <div class="slide-kicker">07 · Finding #1 — Stateful Profiling</div>
+      <div class="slide-title">Observability-Driven PostGIS Tuning: 35× Query Speedup</div>
     </div>
-    <div class="slide-badge">120 Virtual Users · Live GCP Data</div>
+    <div class="slide-badge">120 Users · Live GCP Data</div>
   </div>
   <div class="slide-body">
     <div class="chart-frame">
-      <img src="charts/chart1_jit_impact.png" alt="PostgreSQL JIT Profiling Impact" style="max-height: 318px;" />
+      <img src="charts/chart1_jit_impact.png" alt="PostgreSQL JIT Profiling Impact" style="max-height: 332px;" />
     </div>
 
     <div class="grid-3">
       <div class="card card-accent-amber">
-        <div class="card-title">The Hidden Bottleneck</div>
-        <p>Under 120 users, <code>sem-db</code> CPU spiked to <strong>196.6% burst</strong> (100% sustained), causing <strong>46.3% HTTP 504 timeouts</strong> at just 6.0 RPS. <code>EXPLAIN ANALYZE</code> revealed PostGIS <code>ST_DumpPoints</code> inflated query cost past <code>jit_above_cost</code>, triggering <strong>303.0 ms of LLVM JIT compilation</strong> per request!</p>
+        <div class="card-title">Bottleneck Discovered</div>
+        <p><code>sem-db</code> spiked to <strong>196.6% CPU</strong> (46.3% 504s at 6.0 RPS). <code>EXPLAIN ANALYZE</code> showed PostGIS cost estimates triggering <strong>303 ms LLVM JIT compilation</strong> per query.</p>
       </div>
       <div class="card card-accent-emerald">
-        <div class="card-title">One-Line OLTP Fix → 35× Faster</div>
-        <p>Applying <code>ALTER SYSTEM SET jit = off</code> cut spatial query execution from <strong>330.9 ms → 9.45 ms</strong>. Under the exact same 120-user load, throughput jumped <strong>19.6× (6.0 → 117.8 RPS)</strong>, median latency fell <strong>25,000 ms → 8 ms</strong>, and DB CPU dropped <strong>10.3× (196.6% → 19.1%)</strong>.</p>
+        <div class="card-title">Fix: <code>jit = off</code> (Codified in IaC)</div>
+        <p>Spatial query dropped <strong>330.9 → 9.45 ms</strong>. Throughput jumped <strong>19.6× (6 → 117.8 RPS)</strong>, p50 fell <strong>25,000 → 8 ms</strong>, and DB CPU dropped <strong>10.3×</strong>.</p>
       </div>
       <div class="card card-accent-blue">
-        <div class="card-title">Why This Matters for Cloud Scaling</div>
-        <p>Adding Kubernetes API pods before fixing a stateful DB bottleneck violates <strong>Amdahl's Law</strong>. Eliminating DB JIT overhead unlocked <strong>0.00% errors</strong> across all 25,985 event discovery, join, and web requests — letting the stateless API tier scale cleanly.</p>
+        <div class="card-title">Cloud Principle (Amdahl's Law)</div>
+        <p>Profile and fix stateful DB bottlenecks <em>before</em> adding Kubernetes pods — unlocking <strong>0.00% errors</strong> across 25,985 requests.</p>
       </div>
     </div>
   </div>
   <div class="slide-footer">
     <span>CMPE 436 Cloud Computing Term Project · Social Event Mapper</span>
-    <span>Mehmet Kaan Ünsel · Slide 9 / 11</span>
+    <span>Mehmet Kaan Ünsel · Slide 8 / 10</span>
   </div>
 </section>
 
-<!-- ==================== SLIDE 10: FINDING #2 — HORIZONTAL SCALING EVIDENCE ==================== -->
+<!-- ==================== SLIDE 9: FINDING #2 — HORIZONTAL SCALING ==================== -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="slide-kicker">09 · Stress Test Results — Elastic Scaling Proof</div>
-      <div class="slide-title">Finding #2: Fixed (1 Pod) vs. HPA (1–4 Pods) — 240 Users</div>
+      <div class="slide-kicker">08 · Finding #2 — Multi-Layer Elasticity</div>
+      <div class="slide-title">Fixed (1 Pod) vs. HPA (1–4 Pods) Under 240 Users</div>
     </div>
     <div class="slide-badge">0–140s Clean Window · 0% Steady Errors</div>
   </div>
@@ -1087,65 +1043,114 @@
     <div class="chart-frame" style="padding: 4px;">
       <img src="charts/chart3_scaling_timeline.png" alt="Live Scaling Timeline 0-140s" style="max-height: 256px;" />
     </div>
-    <div class="callout" style="padding: 7px 14px; font-size: 12px; line-height: 1.38;">
-      <strong>Multi-Layer Elasticity Proven:</strong> HPA scaled <code>sem-api</code> to <strong>4 pods</strong> (per-pod CPU <strong>-62%</strong>: 272% → 104%) while GKE Cluster Autoscaler expanded nodes <strong>3 → 4</strong>, delivering <strong>690.5 peak RPS</strong> &amp; <strong>+46% more write ops</strong> with <strong>0.00% steady-state errors</strong>. <em>(Evaluated over 0–140s before shared-core <code>e2-medium</code> Locust VM hit 102.5% CPU credit saturation.)</em>
+    <div class="callout" style="padding: 7px 14px; font-size: 12.2px; line-height: 1.38;">
+      <strong>Elasticity Proven → Next Bottlenecks Solved:</strong> HPA scaled <code>sem-api</code> to <strong>4 pods</strong> (per-pod CPU <strong>-62%</strong>) &amp; CA expanded nodes <strong>3 → 4</strong>, hitting <strong>690.5 peak RPS</strong> &amp; <strong>+46% write ops</strong>. Seeing <code>sem-db</code> hit <strong>68–89% CPU</strong> and Locust saturate at <strong>140s</strong> directly drove our live <code>3× e2-small</code> read-replica and <code>e2-standard-4</code> upgrades.
     </div>
   </div>
   <div class="slide-footer">
     <span>CMPE 436 Cloud Computing Term Project · Social Event Mapper</span>
-    <span>Mehmet Kaan Ünsel · Slide 10 / 11</span>
+    <span>Mehmet Kaan Ünsel · Slide 9 / 10</span>
   </div>
 </section>
 
-<!-- ==================== SLIDE 11: COST, LESSONS & CONCLUSIONS ==================== -->
+<!-- ==================== SLIDE 10: COST, DECISIONS & CONCLUSIONS ==================== -->
 <section class="slide">
   <div class="slide-header">
     <div>
-      <div class="slide-kicker">10 · Cost Engineering &amp; Conclusions</div>
-      <div class="slide-title">GCP Cost Breakdown, Key Lessons &amp; Scaling Roadmap</div>
+      <div class="slide-kicker">09 · Cost Engineering &amp; Decisions</div>
+      <div class="slide-title">Updated Cost Profile, Architecture Decisions &amp; Takeaways</div>
     </div>
     <div class="slide-badge">Within $300 GCP Trial</div>
   </div>
   <div class="slide-body">
-    <div class="chart-frame" style="padding: 6px;">
-      <img src="charts/chart4_cost_breakdown.png" alt="GCP Cost Breakdown vs $300 Budget" style="max-height: 268px;" />
+    <!-- Crisp inline SVG updated cost chart reflecting live 3x e2-small DB cluster -->
+    <div class="card" style="padding: 12px 16px;">
+      <svg viewBox="0 0 1140 228" width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+        <text x="20" y="20" font-size="13.5" font-weight="800" fill="#0F172A">30-Day Monthly Cost Breakdown (Stockholm · Live 3× e2-small PostGIS Cluster = $146.7/mo)</text>
+        <text x="740" y="20" font-size="13.5" font-weight="800" fill="#0F172A">Budget Check vs. $300 GCP Trial</text>
+
+        <!-- Horizontal bars left -->
+        <text x="235" y="54" text-anchor="end" font-size="11.8" font-weight="600" fill="#334155">GKE Nodes (2× e2-med + disks)</text>
+        <rect x="246" y="40" width="328" height="20" rx="4" fill="#0F172A"/>
+        <text x="582" y="54" font-size="11.8" font-weight="700" fill="#0F172A">$54.60</text>
+
+        <text x="235" y="84" text-anchor="end" font-size="11.8" font-weight="700" fill="#065F46">PostGIS 1W+2R (3× e2-small)</text>
+        <rect x="246" y="70" width="255" height="20" rx="4" fill="#059669"/>
+        <text x="509" y="84" font-size="11.8" font-weight="700" fill="#065F46">$42.42  (+$15.6 vs 1× med)</text>
+
+        <text x="235" y="114" text-anchor="end" font-size="11.8" font-weight="600" fill="#334155">Traffic, Telemetry &amp; Artifacts*</text>
+        <rect x="246" y="100" width="120" height="20" rx="4" fill="#D97706"/>
+        <text x="374" y="114" font-size="11.8" font-weight="700" fill="#334155">$20.00</text>
+
+        <text x="235" y="144" text-anchor="end" font-size="11.8" font-weight="600" fill="#334155">Global HTTPS Load Balancer</text>
+        <rect x="246" y="130" width="108" height="20" rx="4" fill="#2563EB"/>
+        <text x="362" y="144" font-size="11.8" font-weight="700" fill="#334155">$18.00</text>
+
+        <text x="235" y="174" text-anchor="end" font-size="11.8" font-weight="600" fill="#334155">Cloud NAT + Burst + Storage</text>
+        <rect x="246" y="160" width="70" height="20" rx="4" fill="#64748B"/>
+        <text x="324" y="174" font-size="11.8" font-weight="700" fill="#334155">$11.67</text>
+
+        <text x="235" y="204" text-anchor="end" font-size="11.8" font-weight="600" fill="#5B21B6">Cloud Run + Scheduler (Free Tier)</text>
+        <rect x="246" y="190" width="6" height="20" rx="3" fill="#7C3AED"/>
+        <text x="260" y="204" font-size="11.8" font-weight="700" fill="#5B21B6">$0.00</text>
+
+        <!-- Vertical divider -->
+        <line x1="710" y1="32" x2="710" y2="216" stroke="#E2E8F0" stroke-width="1.5"/>
+
+        <!-- Vertical bars right -->
+        <line x1="740" y1="54" x2="1120" y2="54" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <text x="1116" y="48" text-anchor="end" font-size="10.8" font-weight="700" fill="#DC2626">$300 Trial Limit</text>
+
+        <line x1="740" y1="194" x2="1120" y2="194" stroke="#CBD5E1" stroke-width="1.4"/>
+
+        <!-- 7-Day Full -->
+        <rect x="765" y="177" width="60" height="17" rx="4" fill="#059669"/>
+        <text x="795" y="171" text-anchor="middle" font-size="12" font-weight="800" fill="#065F46">$35</text>
+        <text x="795" y="212" text-anchor="middle" font-size="10.8" font-weight="600" fill="#475569">7-Day Stack</text>
+
+        <!-- 30-Day 1W Baseline -->
+        <rect x="860" y="133" width="60" height="61" rx="4" fill="#64748B"/>
+        <text x="890" y="127" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">$131</text>
+        <text x="890" y="212" text-anchor="middle" font-size="10.8" font-weight="600" fill="#475569">30d (1× Med)</text>
+
+        <!-- 30-Day Live 1W+2R -->
+        <rect x="955" y="125" width="60" height="69" rx="4" fill="#2563EB"/>
+        <text x="985" y="119" text-anchor="middle" font-size="12" font-weight="800" fill="#1E40AF">$147</text>
+        <text x="985" y="212" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1E40AF">30d (3× Small)</text>
+
+        <!-- 30-Day No GKE Credit -->
+        <rect x="1050" y="92" width="60" height="102" rx="4" fill="#D97706"/>
+        <text x="1080" y="86" text-anchor="middle" font-size="12" font-weight="800" fill="#92400E">$219</text>
+        <text x="1080" y="212" text-anchor="middle" font-size="10.8" font-weight="600" fill="#475569">30d (No Credit)</text>
+      </svg>
     </div>
 
-    <div class="grid-3" style="flex: 1;">
-      <div class="card card-accent-emerald">
-        <div class="card-title">Budget Governance ($300 Trial)</div>
-        <ul>
-          <li>Full stack in Stockholm (<code>europe-north2</code>): <strong>$31.20 / 7 days</strong> or <strong>$131.08 / 30 days</strong> with GKE free-tier credit ($203 before credit).</li>
-          <li>Serverless Cloud Run + Scheduler run at <strong>$0.00/mo</strong> within free allowances.</li>
-          <li><code>pause-gcp.sh</code> stops all compute billing with zero data loss; billing alerts at 50/80/90/100%.</li>
-        </ul>
-      </div>
+    <div class="grid-3">
       <div class="card card-accent-amber">
-        <div class="card-title">Empirical Cloud Lessons</div>
-        <ul>
-          <li><strong>Profile Stateful Tiers First:</strong> Disabling PostgreSQL JIT gave a <strong>35×</strong> spatial query speedup before scaling pods.</li>
-          <li><strong>Watch Generator Limits:</strong> <code>e2-medium</code> Locust VM exhausted burst credits at 140s (~680 RPS) — use dedicated vCPUs for sustained high-RPS tests.</li>
-          <li><strong>Graceful Pod Draining:</strong> Add K8s <code>preStop: sleep 10</code> to eliminate brief 0.15% 503s during NEG deregistration.</li>
-        </ul>
+        <div class="card-title">ADR-001 · Disable PG JIT</div>
+        <p>Eliminated 303 ms LLVM compile overhead on PostGIS queries → <strong>35× faster</strong>, <strong>19.6× RPS</strong>, 0% errors; codified in IaC.</p>
       </div>
       <div class="card card-accent-blue">
-        <div class="card-title">Next Scaling Horizon</div>
-        <ul>
-          <li><strong>PostGIS Read Replicas:</strong> Streaming standbys (+$26.81/mo each) for spatial discovery reads when <code>sem-db</code> (68–89% CPU at 690 RPS) nears saturation.</li>
-          <li><strong>Cross-Pod Realtime Fan-Out:</strong> PostgreSQL <code>LISTEN/NOTIFY</code> to synchronize SSE notifications across multiple HPA pods.</li>
-          <li><strong>Reproducible Delivery:</strong> All infra, K8s manifests, Locust scripts &amp; raw CSVs versioned in GitHub.</li>
-        </ul>
+        <div class="card-title">ADR-002 · Dedicated Locust VM</div>
+        <p>Upgraded generator from shared <code>e2-medium</code> (saturated at 140s) to <strong><code>e2-standard-4</code> (4 processes)</strong> for unthrottled tests.</p>
       </div>
+      <div class="card card-accent-emerald">
+        <div class="card-title">ADR-003 · 3× <code>e2-small</code> (1W+2R)</div>
+        <p>Live <code>v1.1.0</code> read-replica split gives <strong>+50% CPU &amp; RAM</strong> at <strong>0-byte lag</strong> for +$15.6/mo; full decision log in GitHub.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-emerald" style="margin-top: auto; padding: 9px 15px; font-size: 12.6px;">
+      <strong>Cost Governance &amp; Reproducibility:</strong> <code>pause-gcp.sh</code> stops GKE, NAT &amp; all 3 DB VMs with zero data loss; billing alerts at 50/80/90/100%; all Terraform, K8s manifests, ADR logs &amp; raw benchmark CSVs versioned in GitHub.
     </div>
   </div>
   <div class="slide-footer">
     <span>CMPE 436 Cloud Computing Term Project · Social Event Mapper</span>
-    <span>Mehmet Kaan Ünsel · Slide 11 / 11</span>
+    <span>Mehmet Kaan Ünsel · Slide 10 / 10</span>
   </div>
 </section>
 
 <script>
-  // Optional keyboard navigation when opened in browser
   document.addEventListener('keydown', (e) => {
     const slides = Array.from(document.querySelectorAll('.slide'));
     const cur = slides.findIndex(s => Math.abs(s.getBoundingClientRect().top) < 200);

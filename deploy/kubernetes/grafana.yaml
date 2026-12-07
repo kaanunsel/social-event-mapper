@@ -1,17 +1,4 @@
 apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: sem-grafana-pvc
-  namespace: sem
-spec:
-  accessModes:
-    - ReadWriteOnce
-  storageClassName: standard-rwo
-  resources:
-    requests:
-      storage: 10Gi
----
-apiVersion: v1
 kind: ConfigMap
 metadata:
   name: sem-grafana-datasources
@@ -113,8 +100,7 @@ spec:
               mountPath: /var/lib/grafana/dashboards
       volumes:
         - name: storage
-          persistentVolumeClaim:
-            claimName: sem-grafana-pvc
+          emptyDir: {}
         - name: datasources
           configMap:
             name: sem-grafana-datasources

@@ -17,7 +17,7 @@ Before the first portal release on an existing cluster, apply `deploy/kubernetes
 
 ## Pausing and Resuming Before Demo (Zero Data Loss)
 
-PostGIS data lives on the `sem-db` (primary) and `sem-db-replica-1` / `sem-db-replica-2` (streaming read replicas) persistent disks, and Grafana dashboards live on `sem-grafana-pvc`. Pausing stops compute billing for the DB VMs, Cloud NAT, and GKE cluster without deleting database disks or the global static IP.
+PostGIS data lives on the `sem-db` (primary) and `sem-db-replica-1` / `sem-db-replica-2` (streaming read replicas) persistent disks, and Grafana dashboards are provisioned from `deploy/kubernetes/grafana-dashboards.yaml`. Pausing stops compute billing for the DB VMs, Cloud NAT, and GKE cluster without deleting database disks or the global static IP.
 
 ### Pause all compute
 ```bash

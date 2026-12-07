@@ -51,6 +51,41 @@
     }
     .logout-btn:hover, .logout-btn:focus-visible { background: #1c2a40; color: #f8fafc; }
     main { display: flex; min-height: 0; flex-direction: column; }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #111a2b;
+      border-bottom: 1px solid #2b3850;
+      overflow-x: auto;
+      flex: none;
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid #2b3850;
+      background: #162238;
+      color: #b7c7dc;
+      font-size: 13px;
+      font-weight: 550;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .filter-chip:hover, .filter-chip:focus-visible {
+      background: #1e2f4b;
+      color: #ffffff;
+      border-color: #4b658d;
+    }
+    .filter-chip.active {
+      background: #203657;
+      color: #a8d0ff;
+      border-color: #75b4ff;
+      box-shadow: none;
+    }
     iframe { display: block; width: 100%; flex: 1; border: 0; color-scheme: dark; }
     @media (max-width: 700px) {
       body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
@@ -77,6 +112,15 @@
       <button class="logout-btn" type="submit">Sign out</button>
     </form>
   </aside>
-  <main><iframe src="{{.Frame}}" title="{{.Title}}"></iframe></main>
+  <main>
+    {{if .Filters}}
+      <div class="filter-bar" role="navigation" aria-label="{{.Title}} sources">
+        {{range .Filters}}
+          <a class="filter-chip{{if .Active}} active{{end}}" href="{{.Href}}" {{if .Active}}aria-current="true"{{end}}>{{.Label}}</a>
+        {{end}}
+      </div>
+    {{end}}
+    <iframe src="{{.Frame}}" title="{{.Title}}"></iframe>
+  </main>
 </body>
 </html>

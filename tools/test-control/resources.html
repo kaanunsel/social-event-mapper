@@ -140,12 +140,6 @@
       border: 1px solid rgba(59, 130, 246, 0.35);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .badge-ns {
-      background: rgba(148, 163, 184, 0.12);
-      color: #94a3b8;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
 
     .table-wrapper {
       overflow-x: auto;
@@ -182,7 +176,6 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
     }
-    tr.sem-pod { background: rgba(59, 130, 246, 0.05); }
     .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     .empty-row { color: #8ea2be; font-family: inherit !important; }
   </style>
@@ -201,7 +194,7 @@
         <p class="error">Cluster inventory unavailable.</p>
       {{else}}
         <div class="section-bar">
-          <p>{{len .Nodes}} nodes · {{.Pods}} pods across all namespaces · {{.Unassigned}} awaiting assignment</p>
+          <p>{{len .Nodes}} nodes · {{.Pods}} pods in <code>sem</code> namespace · {{.Unassigned}} awaiting assignment</p>
           {{if .Nodes}}
             <button id="toggle-all-nodes" class="toggle-all" type="button" aria-expanded="true">Collapse all</button>
           {{end}}
@@ -217,8 +210,7 @@
                   <span class="badge badge-warn">{{.Ready}}</span>
                 {{end}}
                 <span class="node-meta">
-                  {{if .SemPods}}<span class="badge badge-ns-sem">sem: {{.SemPods}}</span>{{end}}
-                  <span class="num">{{.Pods}} pods</span>
+                  <span class="badge badge-ns-sem num">{{.Pods}} {{if eq .Pods 1}}pod{{else}}pods{{end}}</span>
                 </span>
               </summary>
               <div class="table-wrapper" tabindex="0" role="region" aria-label="Pods on {{.Name}}">
@@ -226,7 +218,6 @@
                   <thead>
                     <tr>
                       <th>Pod</th>
-                      <th>Namespace</th>
                       <th>Status</th>
                       <th>Ready</th>
                       <th>Restarts</th>
@@ -234,15 +225,8 @@
                   </thead>
                   <tbody>
                     {{range .PodList}}
-                      <tr{{if eq .Namespace "sem"}} class="sem-pod"{{end}}>
+                      <tr>
                         <td>{{.Name}}</td>
-                        <td>
-                          {{if eq .Namespace "sem"}}
-                            <span class="badge badge-ns-sem">{{.Namespace}}</span>
-                          {{else}}
-                            <span class="badge badge-ns">{{.Namespace}}</span>
-                          {{end}}
-                        </td>
                         <td>
                           {{if .Healthy}}
                             <span class="badge badge-ok">{{.Status}}</span>
@@ -256,7 +240,7 @@
                         <td class="num">{{.Restarts}}</td>
                       </tr>
                     {{else}}
-                      <tr><td class="empty-row" colspan="5">No pods assigned to this node.</td></tr>
+                      <tr><td class="empty-row" colspan="4">No sem pods assigned to this node.</td></tr>
                     {{end}}
                   </tbody>
                 </table>
@@ -278,7 +262,6 @@
                   <thead>
                     <tr>
                       <th>Pod</th>
-                      <th>Namespace</th>
                       <th>Status</th>
                       <th>Ready</th>
                       <th>Restarts</th>
@@ -286,15 +269,8 @@
                   </thead>
                   <tbody>
                     {{range .UnassignedPods}}
-                      <tr{{if eq .Namespace "sem"}} class="sem-pod"{{end}}>
+                      <tr>
                         <td>{{.Name}}</td>
-                        <td>
-                          {{if eq .Namespace "sem"}}
-                            <span class="badge badge-ns-sem">{{.Namespace}}</span>
-                          {{else}}
-                            <span class="badge badge-ns">{{.Namespace}}</span>
-                          {{end}}
-                        </td>
                         <td>
                           {{if .Failed}}
                             <span class="badge badge-err">{{.Status}}</span>

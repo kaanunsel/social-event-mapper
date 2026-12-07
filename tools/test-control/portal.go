@@ -19,7 +19,31 @@ const grafanaAudience = "https://portal.socialeventmapper.com/grafana/"
 var portalHTML string
 var portalTemplate = template.Must(template.New("portal").Parse(portalHTML))
 
-type portalPage struct{ Title, Frame string }
+type portalFilter struct {
+	Label  string
+	Href   string
+	Active bool
+}
+
+type portalPage struct {
+	Title   string
+	Frame   string
+	Filters []portalFilter
+}
+
+type logSource struct {
+	Key   string
+	Label string
+	Frame string
+}
+
+var logSources = []logSource{
+	{Key: "app", Label: "Application", Frame: "/grafana/d/sem-logs/logs?kiosk&theme=dark"},
+	{Key: "api", Label: "API", Frame: "/grafana/d/sem-logs-api/api-logs?kiosk&theme=dark"},
+	{Key: "db", Label: "Database", Frame: "/grafana/d/sem-logs-db/database-logs?kiosk&theme=dark"},
+	{Key: "lb", Label: "Load Balancer", Frame: "/grafana/d/sem-logs-lb/load-balancer-logs?kiosk&theme=dark"},
+	{Key: "worker", Label: "Cloud Run Worker", Frame: "/grafana/d/sem-logs-worker/worker-logs?kiosk&theme=dark"},
+}
 
 func (s *Server) registerPortal(ctx context.Context, mux *http.ServeMux) error {
 	s.registerAuth(mux)
@@ -38,19 +62,53 @@ func (s *Server) registerPortal(ctx context.Context, mux *http.ServeMux) error {
 	return nil
 }
 
+func (s *Server) renderPortalPage(w http.ResponseWriter, page portalPage) {
+	w.Header().Set("Content-Security-Policy", "frame-ancestors 'self'; frame-src 'self'")
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	_ = portalTemplate.Execute(w, page)
+}
+
+func resolveLogSource(key string) logSource {
+	for _, src := range logSources {
+		if src.Key == key {
+			return src
+		}
+	}
+	return logSources[0]
+}
+
 func (s *Server) registerPages(mux *http.ServeMux) {
 	for path, page := range map[string]portalPage{
-		"/{$}":       {"Metrics", "/grafana/d/sem-overview/metrics?kiosk&theme=dark"},
-		"/logs":      {"Logs", "/grafana/d/sem-logs/logs?kiosk&theme=dark"},
-		"/resources": {"GCP Resources", "/views/resources"},
-		"/tests":     {"Test Controller", "/views/tests"},
+		"/{$}":       {Title: "Metrics", Frame: "/grafana/d/sem-overview/metrics?kiosk&theme=dark"},
+		"/resources": {Title: "GCP Resources", Frame: "/views/resources"},
+		"/tests":     {Title: "Test Controller", Frame: "/views/tests"},
 	} {
-		mux.HandleFunc("GET "+path, s.withAuth(func(w http.ResponseWriter, r *http.Request) {
-			w.Header().Set("Content-Security-Policy", "frame-ancestors 'self'; frame-src 'self'")
-			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			_ = portalTemplate.Execute(w, page)
+		p := page
+		mux.HandleFunc("GET "+path, s.withAuth(func(w http.ResponseWriter, _ *http.Request) {
+			s.renderPortalPage(w, p)
 		}))
 	}
+
+	mux.HandleFunc("GET /logs", s.withAuth(func(w http.ResponseWriter, r *http.Request) {
+		selected := resolveLogSource(r.URL.Query().Get("source"))
+		filters := make([]portalFilter, 0, len(logSources))
+		for _, src := range logSources {
+			href := "/logs"
+			if src.Key != "app" {
+				href = "/logs?source=" + src.Key
+			}
+			filters = append(filters, portalFilter{
+				Label:  src.Label,
+				Href:   href,
+				Active: src.Key == selected.Key,
+			})
+		}
+		s.renderPortalPage(w, portalPage{
+			Title:   "Logs",
+			Frame:   selected.Frame,
+			Filters: filters,
+		})
+	}))
 }
 
 func grafanaProxy(upstream *url.URL, tokens oauth2.TokenSource) http.HandlerFunc {

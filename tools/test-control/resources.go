@@ -62,7 +62,6 @@ type nodeRow struct {
 	Name    string
 	Ready   string
 	Pods    int
-	SemPods int
 	PodList []podRow
 }
 
@@ -121,14 +120,6 @@ func summarizePod(pod corev1.Pod) podRow {
 
 func sortPodRows(pods []podRow) {
 	sort.Slice(pods, func(a, b int) bool {
-		aSem := pods[a].Namespace == "sem"
-		bSem := pods[b].Namespace == "sem"
-		if aSem != bSem {
-			return aSem
-		}
-		if pods[a].Namespace != pods[b].Namespace {
-			return pods[a].Namespace < pods[b].Namespace
-		}
 		return pods[a].Name < pods[b].Name
 	})
 }
@@ -141,7 +132,7 @@ func (i *inventory) cluster(ctx context.Context, snap *snapshot) error {
 	if err != nil {
 		return err
 	}
-	pods, err := i.kube.Pods("").List(ctx, metav1.ListOptions{})
+	pods, err := i.kube.Pods("sem").List(ctx, metav1.ListOptions{})
 	if err != nil {
 		return err
 	}
@@ -168,17 +159,10 @@ func (i *inventory) cluster(ctx context.Context, snap *snapshot) error {
 		}
 		nodePods := byNode[n.Name]
 		sortPodRows(nodePods)
-		semCount := 0
-		for _, p := range nodePods {
-			if p.Namespace == "sem" {
-				semCount++
-			}
-		}
 		snap.Nodes = append(snap.Nodes, nodeRow{
 			Name:    n.Name,
 			Ready:   ready,
 			Pods:    len(nodePods),
-			SemPods: semCount,
 			PodList: nodePods,
 		})
 	}

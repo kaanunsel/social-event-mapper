@@ -70,14 +70,14 @@ func TestNodeInventory(t *testing.T) {
 	if err := inv.cluster(context.Background(), &snap); err != nil {
 		t.Fatal(err)
 	}
-	if snap.Pods != 3 || snap.Unassigned != 1 || len(snap.UnassignedPods) != 1 || snap.UnassignedPods[0].Name != "waiting" {
-		t.Fatalf("unexpected totals/unassigned: %+v", snap)
+	if snap.Pods != 2 || snap.Unassigned != 1 || len(snap.UnassignedPods) != 1 || snap.UnassignedPods[0].Name != "waiting" {
+		t.Fatalf("unexpected totals/unassigned (kube-system pods must be excluded): %+v", snap)
 	}
-	if len(snap.Nodes) != 2 || snap.Nodes[0].Name != "node-a" || snap.Nodes[0].Ready != "Ready" || snap.Nodes[0].Pods != 2 || snap.Nodes[0].SemPods != 1 {
+	if len(snap.Nodes) != 2 || snap.Nodes[0].Name != "node-a" || snap.Nodes[0].Ready != "Ready" || snap.Nodes[0].Pods != 1 {
 		t.Fatalf("unexpected node-a: %+v", snap.Nodes)
 	}
-	if len(snap.Nodes[0].PodList) != 2 || snap.Nodes[0].PodList[0].Name != "api" || snap.Nodes[0].PodList[0].Ready != "1/1" || snap.Nodes[0].PodList[0].Restarts != 1 || snap.Nodes[0].PodList[1].Name != "dns" {
-		t.Fatalf("unexpected node-a pods (sem should sort first): %+v", snap.Nodes[0].PodList)
+	if len(snap.Nodes[0].PodList) != 1 || snap.Nodes[0].PodList[0].Name != "api" || snap.Nodes[0].PodList[0].Ready != "1/1" || snap.Nodes[0].PodList[0].Restarts != 1 {
+		t.Fatalf("unexpected node-a pods (only sem namespace should be included): %+v", snap.Nodes[0].PodList)
 	}
 	if snap.Nodes[1].Name != "node-b" || snap.Nodes[1].Ready != "Unknown" || snap.Nodes[1].Pods != 0 {
 		t.Fatalf("unexpected node-b: %+v", snap.Nodes[1])
@@ -89,10 +89,14 @@ func TestPortalNavigation(t *testing.T) {
 	mux := http.NewServeMux()
 	s.registerPages(mux)
 	for path, frame := range map[string]string{
-		"/":          "/grafana/d/sem-overview/metrics?kiosk&amp;theme=dark",
-		"/logs":      "/grafana/d/sem-logs/logs?kiosk&amp;theme=dark",
-		"/resources": "/views/resources",
-		"/tests":     "/views/tests",
+		"/":                  "/grafana/d/sem-overview/metrics?kiosk&amp;theme=dark",
+		"/logs":              "/grafana/d/sem-logs/logs?kiosk&amp;theme=dark",
+		"/logs?source=api":   "/grafana/d/sem-logs-api/api-logs?kiosk&amp;theme=dark",
+		"/logs?source=db":    "/grafana/d/sem-logs-db/database-logs?kiosk&amp;theme=dark",
+		"/logs?source=lb":    "/grafana/d/sem-logs-lb/load-balancer-logs?kiosk&amp;theme=dark",
+		"/logs?source=worker":"/grafana/d/sem-logs-worker/worker-logs?kiosk&amp;theme=dark",
+		"/resources":         "/views/resources",
+		"/tests":             "/views/tests",
 	} {
 		r := httptest.NewRequest("GET", path, nil)
 		r.SetBasicAuth("operator", "test")

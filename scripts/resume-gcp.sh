@@ -21,7 +21,7 @@ else
   echo "==> PostGIS VM ${DB_VM} is already RUNNING."
 fi
 
-echo "==> Recreating Cloud NAT, Global Static IP, and GKE cluster via Terraform..."
+echo "==> Recreating Cloud NAT and GKE cluster via Terraform (preserving Global Static IP ${GATEWAY_IP_NAME})..."
 terraform -chdir="${TF_DIR}" init -input=false
 terraform -chdir="${TF_DIR}" apply -auto-approve \
   -target=google_compute_router_nat.nat \
@@ -74,15 +74,15 @@ echo "==> Resuming Cloud Scheduler jobs..."
 gcloud scheduler jobs resume sem-event-lifecycle --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
 gcloud scheduler jobs resume sem-notification-cleanup --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
 
-NEW_GATEWAY_IP="$(gcloud compute addresses describe "${GATEWAY_IP_NAME}" --global --project="${PROJECT_ID}" --format='value(address)')"
+GATEWAY_IP="$(gcloud compute addresses describe "${GATEWAY_IP_NAME}" --global --project="${PROJECT_ID}" --format='value(address)')"
 
 echo ""
 echo "==> System resumed! Current pods:"
 kubectl -n sem get pods
 echo ""
 echo "=================================================================="
-echo "  NEW GATEWAY IP: ${NEW_GATEWAY_IP}"
-echo "  Update DNS A records to point to ${NEW_GATEWAY_IP}:"
+echo "  GATEWAY IP (${GATEWAY_IP_NAME}): ${GATEWAY_IP}"
+echo "  DNS A records:"
 echo "    - socialeventmapper.com"
 echo "    - app.socialeventmapper.com"
 echo "    - monitoring.socialeventmapper.com"

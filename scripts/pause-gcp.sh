@@ -35,13 +35,6 @@ else
   echo "==> Cloud NAT ${NAT} already deleted, skipping."
 fi
 
-if gcloud compute addresses describe "${GATEWAY_IP}" --global --project="${PROJECT_ID}" >/dev/null 2>&1; then
-  echo "==> Deleting unused global static IP ${GATEWAY_IP}..."
-  gcloud compute addresses delete "${GATEWAY_IP}" --global --project="${PROJECT_ID}" --quiet
-else
-  echo "==> Global static IP ${GATEWAY_IP} already deleted, skipping."
-fi
-
 echo "==> Stopping PostGIS VM ${DB_VM} (boot/data disk preserved)..."
 VM_STATUS="$(gcloud compute instances describe "${DB_VM}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)' 2>/dev/null || true)"
 if [[ "${VM_STATUS}" == "RUNNING" ]]; then
@@ -50,4 +43,4 @@ else
   echo "==> PostGIS VM ${DB_VM} is already ${VM_STATUS:-not found}, skipping."
 fi
 
-echo "==> Done! GKE cluster, Cloud NAT, and static IP deleted; PostGIS VM stopped. Persistent disks (sem-db), SSL cert, Secret Manager secrets, and GCS buckets are preserved."
+echo "==> Done! GKE cluster and Cloud NAT deleted; PostGIS VM stopped. Global static IP (${GATEWAY_IP}), persistent disks (sem-db), SSL cert, Secret Manager secrets, and GCS buckets are preserved."

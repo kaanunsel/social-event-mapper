@@ -23,7 +23,7 @@ GATEWAY_IP=$(meta gateway-ip 2>/dev/null || true)
 PROCESSES=$(meta processes 2>/dev/null || nproc)
 
 if [ -n "${GATEWAY_IP}" ]; then
-  echo "${GATEWAY_IP} socialeventmapper.com app.socialeventmapper.com monitoring.socialeventmapper.com tests.socialeventmapper.com" >> /etc/hosts
+  echo "${GATEWAY_IP} socialeventmapper.com portal.socialeventmapper.com" >> /etc/hosts
 fi
 
 FINALIZED=0

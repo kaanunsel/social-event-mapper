@@ -101,15 +101,17 @@ resource "google_compute_global_address" "gateway_ip" {
 }
 
 resource "google_compute_managed_ssl_certificate" "gateway_cert" {
-  name = "sem-gateway-cert"
+  name = "sem-gateway-cert-v2"
 
   managed {
     domains = [
       var.domain,
-      "app.${var.domain}",
-      "monitoring.${var.domain}",
-      "tests.${var.domain}",
+      "portal.${var.domain}",
     ]
+  }
+
+  lifecycle {
+    create_before_destroy = true
   }
 
   depends_on = [google_project_service.apis]

@@ -2,7 +2,7 @@
 
 ## SEM Portal
 
-Open [SEM Portal](https://monitoring.socialeventmapper.com) and sign in as `operator` with the existing controller password. The left menu opens four views.
+Open [SEM Portal](https://portal.socialeventmapper.com) and sign in as `operator` with the existing controller password. The left menu opens four views.
 
 | View | Data and refresh |
 | --- | --- |
@@ -11,7 +11,7 @@ Open [SEM Portal](https://monitoring.socialeventmapper.com) and sign in as `oper
 | GCP Resources | Node names and readiness, assigned pod counts across all namespaces, unassigned pods, zonal SEM VM states, and the Cloud Run worker deployment condition. Reads the APIs every 30 seconds. |
 | Test Controller | Existing smoke, baseline, and stress runs, stop controls, reports, and artifact downloads. |
 
-Grafana runs behind the portal at `/grafana/`. The portal authenticates its requests to Grafana with a Google-signed ID token for its workload identity. Grafana checks the issuer, audience, and controller service account email and grants a Viewer session. The legacy tests hostname redirects to the monitoring hostname.
+Grafana runs behind the portal at `/grafana/`. The portal authenticates its requests to Grafana with a Google-signed ID token for its workload identity. Grafana checks the issuer, audience, and controller service account email and grants a Viewer session.
 
 Before the first portal release on an existing cluster, apply `deploy/kubernetes/portal-inventory.yaml` as a cluster administrator and apply the Terraform binding `google_cloud_run_v2_service_iam_member.portal_worker_status`. The release workflow updates the controller image, Grafana configuration, and gateway routes. The resume script also restores inventory permissions when recreating the cluster.
 

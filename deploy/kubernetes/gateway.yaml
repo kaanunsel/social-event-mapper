@@ -15,7 +15,7 @@ spec:
       tls:
         mode: Terminate
         options:
-          networking.gke.io/pre-shared-certs: sem-gateway-cert
+          networking.gke.io/pre-shared-certs: sem-gateway-cert-v2
       allowedRoutes:
         namespaces:
           from: Same
@@ -30,7 +30,6 @@ spec:
     - name: sem-gateway
   hostnames:
     - "socialeventmapper.com"
-    - "app.socialeventmapper.com"
   rules:
     - matches:
         - path:

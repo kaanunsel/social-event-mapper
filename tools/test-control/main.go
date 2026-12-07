@@ -128,7 +128,7 @@ func main() {
 		zone:             envOr("GCP_ZONE", "europe-north2-a"),
 		resultsBucket:    mustEnv("RESULTS_BUCKET"),
 		instanceTemplate: mustEnv("LOCUST_INSTANCE_TEMPLATE"),
-		targetHost:       envOr("TARGET_HOST", "https://app.socialeventmapper.com"),
+		targetHost:       envOr("TARGET_HOST", "https://socialeventmapper.com"),
 		password:         mustEnv("CONTROLLER_PASSWORD"),
 		gcs:              gcs,
 		instances:        instances,

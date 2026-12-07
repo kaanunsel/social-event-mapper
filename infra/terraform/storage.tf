@@ -10,7 +10,6 @@ resource "google_storage_bucket" "media" {
     origin = [
       "https://${var.domain}",
       "https://www.${var.domain}",
-      "https://app.${var.domain}",
       "http://localhost:5173",
       "http://127.0.0.1:5173",
     ]

@@ -68,7 +68,7 @@ spec:
             - name: GF_INSTALL_PLUGINS
               value: "googlecloud-logging-datasource 1.9.0"
             - name: GF_SERVER_ROOT_URL
-              value: "https://monitoring.socialeventmapper.com/grafana/"
+              value: "https://portal.socialeventmapper.com/grafana/"
             - name: GF_SERVER_SERVE_FROM_SUB_PATH
               value: "true"
             - name: GF_SECURITY_ALLOW_EMBEDDING
@@ -80,7 +80,7 @@ spec:
             - name: GF_AUTH_JWT_JWK_SET_URL
               value: "https://www.googleapis.com/oauth2/v3/certs"
             - name: GF_AUTH_JWT_EXPECT_CLAIMS
-              value: '{"iss":"https://accounts.google.com","aud":"https://monitoring.socialeventmapper.com/grafana/","email":"sem-test-controller@project-72f15835-9e20-4691-877.iam.gserviceaccount.com"}'
+              value: '{"iss":"https://accounts.google.com","aud":"https://portal.socialeventmapper.com/grafana/","email":"sem-test-controller@project-72f15835-9e20-4691-877.iam.gserviceaccount.com"}'
             - name: GF_AUTH_JWT_USERNAME_CLAIM
               value: "sub"
             - name: GF_AUTH_JWT_EMAIL_CLAIM

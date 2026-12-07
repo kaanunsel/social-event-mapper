@@ -41,7 +41,7 @@ flowchart TD
     users --> lb
     lb -->|"/"| web
     lb -->|"/api"| api
-    lb -->|"monitoring."| ctrl
+    lb -->|"portal."| ctrl
     ctrl -->|"/grafana/"| grafana
 
     api --> db
@@ -65,7 +65,7 @@ flowchart LR
 
 | Component | Role |
 |---|---|
-| **HTTPS Load Balancer** | Single entry point (GKE Gateway API). Routes `/` to the web app, `/api` to the API, and `monitoring.socialeventmapper.com` to SEM Portal. |
+| **HTTPS Load Balancer** | Single entry point (GKE Gateway API). Routes `/` to the web app, `/api` to the API, and `portal.socialeventmapper.com` to SEM Portal. |
 | **GKE cluster** | Runs the web app, API, Grafana, OTel Collector, and test controller. Pods scale with HPA; nodes scale with Cluster Autoscaler. |
 | **Database VM** | PostgreSQL 16 + PostGIS on a private Compute Engine VM, reachable only inside the VPC. |
 | **Cloud Storage** | Event/profile images and load-test results. |

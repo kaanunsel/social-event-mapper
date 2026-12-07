@@ -13,7 +13,7 @@ import (
 	"google.golang.org/api/idtoken"
 )
 
-const grafanaAudience = "https://monitoring.socialeventmapper.com/grafana/"
+const grafanaAudience = "https://portal.socialeventmapper.com/grafana/"
 
 //go:embed portal.html
 var portalHTML string

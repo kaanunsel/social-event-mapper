@@ -95,7 +95,7 @@ cat <<EOF > /etc/google-cloud-ops-agent/config.yaml
 logging:
   receivers:
     postgresql_log:
-      type: postgresql
+      type: postgresql_general
       include_paths:
         - /var/log/postgresql/postgresql-*.log
   service:

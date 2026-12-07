@@ -49,7 +49,7 @@ if [ ! -f "$${PG_DATA_DIR}/standby.signal" ]; then
   # Wait until primary accepts replication connections (up to 5 minutes)
   READY=0
   for attempt in $(seq 1 60); do
-    if su - postgres -c "PGPASSWORD='$${REPL_PASSWORD}' psql 'host=${primary_ip} port=5432 user=replicator dbname=replication' -c 'IDENTIFY_SYSTEM'" >/dev/null 2>&1; then
+    if su - postgres -c "PGPASSWORD='$${REPL_PASSWORD}' psql 'host=${primary_ip} port=5432 user=replicator replication=true' -c 'IDENTIFY_SYSTEM'" >/dev/null 2>&1; then
       READY=1
       break
     fi
@@ -89,7 +89,7 @@ cat <<EOF > /etc/google-cloud-ops-agent/config.yaml
 logging:
   receivers:
     postgresql_log:
-      type: postgresql
+      type: postgresql_general
       include_paths:
         - /var/log/postgresql/postgresql-*.log
   service:

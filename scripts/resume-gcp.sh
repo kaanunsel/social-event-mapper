@@ -76,6 +76,7 @@ kubectl apply -f "${K8S_DIR}/api-deployment.yaml"
 kubectl apply -f "${K8S_DIR}/web-deployment.yaml"
 kubectl apply -f "${K8S_DIR}/grafana-dashboards.yaml"
 kubectl apply -f "${K8S_DIR}/grafana.yaml"
+kubectl apply -f "${K8S_DIR}/portal-inventory.yaml"
 kubectl apply -f "${K8S_DIR}/test-controller.yaml"
 kubectl -n sem set env deployment/sem-test-controller \
   "LOCUST_INSTANCE_TEMPLATE=${LOCUST_INSTANCE_TEMPLATE}"
@@ -87,6 +88,8 @@ kubectl -n sem rollout status deployment/sem-api --timeout=300s
 kubectl -n sem rollout status deployment/sem-web --timeout=300s
 kubectl -n sem rollout status deployment/sem-test-controller --timeout=300s
 kubectl -n sem rollout status deployment/sem-grafana --timeout=300s
+
+kubectl apply -f "${K8S_DIR}/portal-routes.yaml"
 
 echo "==> Resuming Cloud Scheduler jobs..."
 gcloud scheduler jobs resume sem-event-lifecycle --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
@@ -104,5 +107,4 @@ echo "  DNS A records:"
 echo "    - socialeventmapper.com"
 echo "    - app.socialeventmapper.com"
 echo "    - monitoring.socialeventmapper.com"
-echo "    - tests.socialeventmapper.com"
 echo "=================================================================="

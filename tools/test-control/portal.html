@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · SEM Portal</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0b1120;
+      color: #e5edf9;
+      font: 15px/1.5 system-ui, sans-serif;
+      display: grid;
+      grid-template-columns: 208px minmax(0, 1fr);
+      height: 100dvh;
+    }
+    aside { background: #111a2b; border-right: 1px solid #2b3850; padding: 28px 14px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.04em;
+      padding: 0 10px 30px;
+    }
+    .mark { width: 23px; height: 23px; border: 5px double #86baff; border-radius: 6px; }
+    nav { display: grid; gap: 5px; }
+    a { color: #b7c7dc; text-decoration: none; padding: 10px 14px; border-radius: 6px; font-weight: 550; }
+    a:hover, a:focus-visible { background: #1c2a40; color: white; }
+    a[aria-current] { background: #203657; color: #a8d0ff; box-shadow: inset 3px 0 #75b4ff; }
+    main { display: flex; min-height: 0; flex-direction: column; }
+    iframe { display: block; width: 100%; flex: 1; border: 0; color-scheme: dark; }
+    @media (max-width: 700px) {
+      body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+      aside { min-width: 0; padding: 10px; border: 0; border-bottom: 1px solid #2b3850; }
+      .brand { padding: 0 5px 8px; font-size: 17px; }
+      nav { display: flex; overflow-x: auto; }
+      a { white-space: nowrap; font-size: 13px; padding: 7px; }
+      .mark { width: 18px; height: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>SEM Portal</div>
+    <nav aria-label="Portal navigation">
+      <a href="/" {{if eq .Title "Metrics"}}aria-current="page"{{end}}>Metrics</a>
+      <a href="/logs" {{if eq .Title "Logs"}}aria-current="page"{{end}}>Logs</a>
+      <a href="/resources" {{if eq .Title "GCP Resources"}}aria-current="page"{{end}}>GCP Resources</a>
+      <a href="/tests" {{if eq .Title "Test Controller"}}aria-current="page"{{end}}>Test Controller</a>
+    </nav>
+  </aside>
+  <main><iframe src="{{.Frame}}" title="{{.Title}}"></iframe></main>
+</body>
+</html>

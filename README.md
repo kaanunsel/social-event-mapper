@@ -21,7 +21,7 @@ flowchart TD
         web["Web App<br/>React + NGINX"]
         api["API<br/>Go / Fiber"]
         grafana["Grafana"]
-        ctrl["Load-Test<br/>Controller"]
+        ctrl["SEM Portal<br/>Test Controller"]
     end
 
     subgraph data["Data Layer (private VPC)"]
@@ -41,8 +41,8 @@ flowchart TD
     users --> lb
     lb -->|"/"| web
     lb -->|"/api"| api
-    lb -->|"monitoring."| grafana
-    lb -->|"tests."| ctrl
+    lb -->|"monitoring."| ctrl
+    ctrl -->|"/grafana/"| grafana
 
     api --> db
     api --> gcs
@@ -65,7 +65,7 @@ flowchart LR
 
 | Component | Role |
 |---|---|
-| **HTTPS Load Balancer** | Single entry point (GKE Gateway API). Routes `/` to the web app, `/api` to the API, and the `monitoring.` / `tests.` subdomains to Grafana and the test controller. |
+| **HTTPS Load Balancer** | Single entry point (GKE Gateway API). Routes `/` to the web app, `/api` to the API, and `monitoring.socialeventmapper.com` to SEM Portal. |
 | **GKE cluster** | Runs the web app, API, Grafana, OTel Collector, and test controller. Pods scale with HPA; nodes scale with Cluster Autoscaler. |
 | **Database VM** | PostgreSQL 16 + PostGIS on a private Compute Engine VM, reachable only inside the VPC. |
 | **Cloud Storage** | Event/profile images and load-test results. |

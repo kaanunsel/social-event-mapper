@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="refresh" content="30">
+  <title>GCP Resources</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: #0b1120;
+      color: #e2e8f0;
+      font: 15px/1.55 system-ui, sans-serif;
+      margin: 0;
+      padding: clamp(16px, 3vw, 40px);
+    }
+    main { max-width: 1100px; margin: auto; }
+    header { border-bottom: 1px solid #334155; padding-bottom: 20px; }
+    h1 { font-size: 26px; margin: 0; }
+    h2 { font-size: 18px; margin: 28px 0 10px; }
+    p { color: #a9b8cd; margin: 5px 0; overflow-wrap: anywhere; }
+    a { color: #93c5fd; }
+    table { width: 100%; border-collapse: collapse; background: #111a2b; border: 1px solid #28364d; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #28364d; overflow-wrap: anywhere; }
+    th { color: #adbed5; font-size: 13px; }
+    td:first-child { font-family: ui-monospace, monospace; }
+    small { color: #a9b8cd; }
+    .error { color: #ffc080; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>GCP Resources</h1>
+      <p>{{.Project}} · {{.Zone}}</p>
+      <small>Checked {{.Updated}} · Refreshes every 30s · <a href="/views/resources">Refresh now</a></small>
+    </header>
+    <h2>GKE cluster</h2>
+    {{if .ClusterError}}
+      <p class="error">Cluster inventory unavailable.</p>
+    {{else}}
+      <p>{{len .Nodes}} nodes · {{.Pods}} pods across all namespaces · {{.Unassigned}} awaiting assignment</p>
+      <table>
+        <thead><tr><th>Node</th><th>Readiness</th><th>Assigned pods</th></tr></thead>
+        <tbody>
+          {{range .Nodes}}
+            <tr><td>{{.Name}}</td><td>{{.Ready}}</td><td>{{.Pods}}</td></tr>
+          {{else}}
+            <tr><td colspan="3">No nodes in this cluster.</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    {{end}}
+    <h2>SEM virtual machines</h2>
+    {{if .VMError}}
+      <p class="error">Compute Engine inventory unavailable.</p>
+    {{else}}
+      <table>
+        <thead><tr><th>Instance</th><th>State</th></tr></thead>
+        <tbody>
+          {{range .VMs}}
+            <tr><td>{{.Name}}</td><td>{{.State}}</td></tr>
+          {{else}}
+            <tr><td colspan="2">No SEM instances in this zone.</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    {{end}}
+    <h2>Cloud Run</h2>
+    {{if .WorkerError}}
+      <p class="error">Worker status unavailable.</p>
+    {{else}}
+      <table>
+        <thead><tr><th>Service</th><th>Deployment condition</th></tr></thead>
+        <tbody><tr><td>{{.Worker.Name}}</td><td>{{.Worker.State}}</td></tr></tbody>
+      </table>
+    {{end}}
+  </main>
+</body>
+</html>

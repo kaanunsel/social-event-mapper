@@ -21,6 +21,7 @@ data:
     apiVersion: 1
     datasources:
       - name: Google Cloud Monitoring
+        uid: sem-monitoring
         type: stackdriver
         access: proxy
         isDefault: true
@@ -28,6 +29,7 @@ data:
           authenticationType: gce
           defaultProject: project-72f15835-9e20-4691-877
       - name: Google Cloud Logging
+        uid: sem-logging
         type: googlecloud-logging-datasource
         access: proxy
         jsonData:
@@ -64,9 +66,29 @@ spec:
               containerPort: 3000
           env:
             - name: GF_INSTALL_PLUGINS
-              value: "googlecloud-logging-datasource"
+              value: "googlecloud-logging-datasource 1.9.0"
             - name: GF_SERVER_ROOT_URL
-              value: "https://monitoring.socialeventmapper.com"
+              value: "https://monitoring.socialeventmapper.com/grafana/"
+            - name: GF_SERVER_SERVE_FROM_SUB_PATH
+              value: "true"
+            - name: GF_SECURITY_ALLOW_EMBEDDING
+              value: "true"
+            - name: GF_AUTH_JWT_ENABLED
+              value: "true"
+            - name: GF_AUTH_JWT_HEADER_NAME
+              value: "X-SEM-Identity"
+            - name: GF_AUTH_JWT_JWK_SET_URL
+              value: "https://www.googleapis.com/oauth2/v3/certs"
+            - name: GF_AUTH_JWT_EXPECT_CLAIMS
+              value: '{"iss":"https://accounts.google.com","aud":"https://monitoring.socialeventmapper.com/grafana/","email":"sem-test-controller@project-72f15835-9e20-4691-877.iam.gserviceaccount.com"}'
+            - name: GF_AUTH_JWT_USERNAME_CLAIM
+              value: "sub"
+            - name: GF_AUTH_JWT_EMAIL_CLAIM
+              value: "email"
+            - name: GF_AUTH_JWT_AUTO_SIGN_UP
+              value: "true"
+            - name: GF_USERS_AUTO_ASSIGN_ORG_ROLE
+              value: "Viewer"
           resources:
             requests:
               cpu: "100m"
@@ -76,7 +98,7 @@ spec:
               memory: "1Gi"
           readinessProbe:
             httpGet:
-              path: /api/health
+              path: /grafana/api/health
               port: 3000
             initialDelaySeconds: 10
             periodSeconds: 10
@@ -134,27 +156,8 @@ spec:
       type: HTTP
       httpHealthCheck:
         port: 3000
-        requestPath: /api/health
+        requestPath: /grafana/api/health
   targetRef:
     group: ""
     kind: Service
     name: sem-grafana
----
-apiVersion: gateway.networking.k8s.io/v1
-kind: HTTPRoute
-metadata:
-  name: sem-monitoring-route
-  namespace: sem
-spec:
-  parentRefs:
-    - name: sem-gateway
-  hostnames:
-    - "monitoring.socialeventmapper.com"
-  rules:
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /
-      backendRefs:
-        - name: sem-grafana
-          port: 80

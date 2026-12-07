@@ -24,37 +24,51 @@ metadata:
 data:
   sem-overview.json: |
     {
-      "title": "Social Event Mapper — Cloud Overview",
+      "title": "Metrics",
       "uid": "sem-overview",
       "schemaVersion": 39,
-      "version": 1,
+      "version": 2,
       "refresh": "30s",
-      "links": [
-        {
-          "title": "Test Control UI",
-          "type": "link",
-          "url": "https://tests.socialeventmapper.com",
-          "targetBlank": true
-        }
-      ],
       "panels": [
         {
           "id": 1,
           "title": "GKE Pod CPU Usage (sem namespace)",
           "type": "timeseries",
-          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
-          "datasource": { "type": "stackdriver", "uid": "" },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 0
+          },
+          "datasource": {
+            "type": "stackdriver",
+            "uid": "sem-monitoring"
+          },
           "targets": [
             {
-              "queryType": "metrics",
-              "metricQuery": {
+              "queryType": "timeSeriesList",
+              "timeSeriesList": {
                 "projectName": "project-72f15835-9e20-4691-877",
-                "metricType": "kubernetes.io/container/cpu/core_usage_time",
                 "perSeriesAligner": "ALIGN_RATE",
                 "crossSeriesReducer": "REDUCE_SUM",
-                "groupBys": ["resource.label.pod_name"],
-                "filters": ["resource.label.namespace_name", "=", "sem"]
-              }
+                "groupBys": [
+                  "resource.label.pod_name"
+                ],
+                "filters": [
+                  "metric.type",
+                  "=",
+                  "kubernetes.io/container/cpu/core_usage_time",
+                  "AND",
+                  "resource.label.namespace_name",
+                  "=",
+                  "sem",
+                  "AND",
+                  "resource.label.cluster_name",
+                  "=",
+                  "sem-gke"
+                ]
+              },
+              "refId": "A"
             }
           ]
         },
@@ -62,38 +76,75 @@ data:
           "id": 2,
           "title": "GKE Pod Memory Usage (sem namespace)",
           "type": "timeseries",
-          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
-          "datasource": { "type": "stackdriver", "uid": "" },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 0
+          },
+          "datasource": {
+            "type": "stackdriver",
+            "uid": "sem-monitoring"
+          },
           "targets": [
             {
-              "queryType": "metrics",
-              "metricQuery": {
+              "queryType": "timeSeriesList",
+              "timeSeriesList": {
                 "projectName": "project-72f15835-9e20-4691-877",
-                "metricType": "kubernetes.io/container/memory/used_bytes",
                 "perSeriesAligner": "ALIGN_MEAN",
                 "crossSeriesReducer": "REDUCE_SUM",
-                "groupBys": ["resource.label.pod_name"],
-                "filters": ["resource.label.namespace_name", "=", "sem"]
-              }
+                "groupBys": [
+                  "resource.label.pod_name"
+                ],
+                "filters": [
+                  "metric.type",
+                  "=",
+                  "kubernetes.io/container/memory/used_bytes",
+                  "AND",
+                  "resource.label.namespace_name",
+                  "=",
+                  "sem",
+                  "AND",
+                  "resource.label.cluster_name",
+                  "=",
+                  "sem-gke"
+                ]
+              },
+              "refId": "A"
             }
           ]
         },
         {
           "id": 3,
-          "title": "Load Balancer Request Count",
+          "title": "Load Balancer Requests per Second",
           "type": "timeseries",
-          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
-          "datasource": { "type": "stackdriver", "uid": "" },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 8
+          },
+          "datasource": {
+            "type": "stackdriver",
+            "uid": "sem-monitoring"
+          },
           "targets": [
             {
-              "queryType": "metrics",
-              "metricQuery": {
+              "queryType": "timeSeriesList",
+              "timeSeriesList": {
                 "projectName": "project-72f15835-9e20-4691-877",
-                "metricType": "loadbalancing.googleapis.com/https/request_count",
                 "perSeriesAligner": "ALIGN_RATE",
                 "crossSeriesReducer": "REDUCE_SUM",
-                "groupBys": ["metric.label.response_code_class"]
-              }
+                "groupBys": [
+                  "metric.label.response_code_class"
+                ],
+                "filters": [
+                  "metric.type",
+                  "=",
+                  "loadbalancing.googleapis.com/https/request_count"
+                ]
+              },
+              "refId": "A"
             }
           ]
         },
@@ -101,18 +152,78 @@ data:
           "id": 4,
           "title": "PostGIS VM CPU Utilization",
           "type": "timeseries",
-          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
-          "datasource": { "type": "stackdriver", "uid": "" },
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 8
+          },
+          "datasource": {
+            "type": "stackdriver",
+            "uid": "sem-monitoring"
+          },
           "targets": [
             {
-              "queryType": "metrics",
-              "metricQuery": {
+              "queryType": "timeSeriesList",
+              "timeSeriesList": {
                 "projectName": "project-72f15835-9e20-4691-877",
-                "metricType": "compute.googleapis.com/instance/cpu/utilization",
                 "perSeriesAligner": "ALIGN_MEAN",
                 "crossSeriesReducer": "REDUCE_MEAN",
-                "groupBys": ["metric.label.instance_name"]
-              }
+                "groupBys": [
+                  "metric.label.instance_name"
+                ],
+                "filters": [
+                  "metric.type",
+                  "=",
+                  "compute.googleapis.com/instance/cpu/utilization",
+                  "AND",
+                  "metric.label.instance_name",
+                  "=~",
+                  "sem-db(-replica-[0-9]+)?"
+                ]
+              },
+              "refId": "A"
+            }
+          ]
+        }
+      ]
+    }
+  sem-logs.json: |
+    {
+      "title": "Logs",
+      "uid": "sem-logs",
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "30s",
+      "time": {
+        "from": "now-1h",
+        "to": "now"
+      },
+      "panels": [
+        {
+          "id": 1,
+          "title": "Application logs · sem",
+          "type": "logs",
+          "gridPos": {
+            "h": 21,
+            "w": 24,
+            "x": 0,
+            "y": 0
+          },
+          "datasource": {
+            "type": "googlecloud-logging-datasource",
+            "uid": "sem-logging"
+          },
+          "options": {
+            "showTime": true,
+            "wrapLogMessage": true,
+            "sortOrder": "Descending"
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "projectId": "project-72f15835-9e20-4691-877",
+              "queryText": "resource.type=\"k8s_container\" AND resource.labels.cluster_name=\"sem-gke\" AND resource.labels.namespace_name=\"sem\""
             }
           ]
         }

@@ -170,3 +170,11 @@ resource "google_cloud_scheduler_job" "cleanup" {
 
   depends_on = [google_cloud_run_v2_service_iam_member.scheduler_invoke_worker]
 }
+
+resource "google_cloud_run_v2_service_iam_member" "portal_worker_status" {
+  project  = var.project_id
+  location = var.region
+  name     = google_cloud_run_v2_service.worker.name
+  role     = "roles/run.viewer"
+  member   = "serviceAccount:${google_service_account.test_controller.email}"
+}

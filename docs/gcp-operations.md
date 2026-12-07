@@ -1,5 +1,20 @@
 # GCP Operations Guide
 
+## SEM Portal
+
+Open [SEM Portal](https://monitoring.socialeventmapper.com) and sign in as `operator` with the existing controller password. The left menu opens four views.
+
+| View | Data and refresh |
+| --- | --- |
+| Metrics | Grafana charts for pod CPU and memory, HTTPS load balancer traffic, and database VM CPU. Refreshes every 30 seconds. |
+| Logs | Cloud Logging entries from containers in the `sem` namespace of `sem-gke`. Opens on the last hour and refreshes every 30 seconds. |
+| GCP Resources | Node names and readiness, assigned pod counts across all namespaces, unassigned pods, zonal SEM VM states, and the Cloud Run worker deployment condition. Reads the APIs every 30 seconds. |
+| Test Controller | Existing smoke, baseline, and stress runs, stop controls, reports, and artifact downloads. |
+
+Grafana runs behind the portal at `/grafana/`. The portal authenticates its requests to Grafana with a Google-signed ID token for its workload identity. Grafana checks the issuer, audience, and controller service account email and grants a Viewer session. The legacy tests hostname redirects to the monitoring hostname.
+
+Before the first portal release on an existing cluster, apply `deploy/kubernetes/portal-inventory.yaml` as a cluster administrator and apply the Terraform binding `google_cloud_run_v2_service_iam_member.portal_worker_status`. The release workflow updates the controller image, Grafana configuration, and gateway routes. The resume script also restores inventory permissions when recreating the cluster.
+
 ## Pausing and Resuming Before Demo (Zero Data Loss)
 
 PostGIS data lives on the `sem-db` (primary) and `sem-db-replica-1` / `sem-db-replica-2` (streaming read replicas) persistent disks, and Grafana dashboards live on `sem-grafana-pvc`. Pausing stops compute billing for the DB VMs, Cloud NAT, and GKE cluster without deleting database disks or the global static IP.

@@ -91,6 +91,13 @@ jobs:
           kubectl -n sem rollout status deployment/sem-web --timeout=300s
           kubectl -n sem rollout status deployment/sem-test-controller --timeout=300s
 
+      - name: Publish portal dashboards and routes
+        run: |
+          kubectl apply -f deploy/kubernetes/grafana-dashboards.yaml
+          kubectl apply -f deploy/kubernetes/grafana.yaml
+          kubectl -n sem rollout status deployment/sem-grafana --timeout=300s
+          kubectl apply -f deploy/kubernetes/portal-routes.yaml
+
       - name: Update Cloud Run worker service
         run: |
           gcloud run services update sem-worker \

@@ -19,6 +19,12 @@ SPAWN_RATE=$(meta spawn-rate)
 DURATION=$(meta duration)
 RESULTS_BUCKET=$(meta results-bucket)
 LOCUSTFILE_GCS=$(meta locustfile-gcs)
+GATEWAY_IP=$(meta gateway-ip 2>/dev/null || true)
+PROCESSES=$(meta processes 2>/dev/null || echo "1")
+
+if [ -n "${GATEWAY_IP}" ]; then
+  echo "${GATEWAY_IP} socialeventmapper.com app.socialeventmapper.com monitoring.socialeventmapper.com tests.socialeventmapper.com" >> /etc/hosts
+fi
 
 FINALIZED=0
 STOPPED_BY_USER=0
@@ -94,9 +100,15 @@ PYEOF
 echo "[$(date -u +%FT%TZ)] Launching Locust headless..."
 
 set +e
+PROC_ARGS=()
+if [ "${PROCESSES}" -gt 1 ]; then
+  PROC_ARGS=(--processes "${PROCESSES}")
+fi
+
 "${WORKDIR}/venv/bin/locust" \
   -f "${WORKDIR}/locustfile.py" \
   --headless \
+  "${PROC_ARGS[@]}" \
   --host="${TARGET_HOST}" \
   -u "${USERS}" \
   -r "${SPAWN_RATE}" \

@@ -1,0 +1,9 @@
+Method,Name,Error,Occurrences
+GET,api GET /me/notifications,HTTPError('504 Server Error: Gateway Timeout for url: api GET /me/notifications'),61
+GET,api GET /events (discover),CatchResponseError('catalog HTTP 504'),103
+GET,api GET /events (discover),HTTPError('504 Server Error: Gateway Timeout for url: api GET /events (discover)'),282
+POST,api POST /auth/login,CatchResponseError('login HTTP 504'),65
+GET,api GET /events/:id (detail),HTTPError('504 Server Error: Gateway Timeout for url: api GET /events/:id (detail)'),69
+POST,api POST /events/:id/join,CatchResponseError('join HTTP 504'),50
+GET,api GET /categories,HTTPError('504 Server Error: Gateway Timeout for url: api GET /categories'),30
+POST,api POST /events/:id/join-request,CatchResponseError('join-request HTTP 504'),47

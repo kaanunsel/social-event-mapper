@@ -1,0 +1,11 @@
+Method,Name,Error,Occurrences
+PATCH,api PATCH /events/:id/leave,CatchResponseError('leave HTTP 503'),3
+DELETE,api DELETE /events/:id/join-requests/me,CatchResponseError('cancel join-request HTTP 503'),1
+POST,api POST /auth/login,CatchResponseError('login HTTP 503'),8
+GET,api GET /events (discover),HTTPError('503 Server Error: Service Unavailable for url: api GET /events (discover)'),52
+GET,api GET /categories,HTTPError('503 Server Error: Service Unavailable for url: api GET /categories'),7
+POST,api POST /events/:id/join-request,CatchResponseError('join-request HTTP 503'),20
+GET,api GET /events (discover),CatchResponseError('catalog HTTP 503'),6
+GET,api GET /events/:id (detail),HTTPError('503 Server Error: Service Unavailable for url: api GET /events/:id (detail)'),34
+POST,api POST /events/:id/join,CatchResponseError('join HTTP 503'),21
+GET,api GET /me/notifications,HTTPError('503 Server Error: Service Unavailable for url: api GET /me/notifications'),28

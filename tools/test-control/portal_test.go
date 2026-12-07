@@ -49,17 +49,38 @@ func TestNodeInventory(t *testing.T) {
 	kube := fake.NewSimpleClientset(
 		&k8s.Node{ObjectMeta: metav1.ObjectMeta{Name: "node-a"}, Status: k8s.NodeStatus{Conditions: []k8s.NodeCondition{{Type: k8s.NodeReady, Status: k8s.ConditionTrue}}}},
 		&k8s.Node{ObjectMeta: metav1.ObjectMeta{Name: "node-b"}},
-		&k8s.Pod{ObjectMeta: metav1.ObjectMeta{Name: "api", Namespace: "sem"}, Spec: k8s.PodSpec{NodeName: "node-a"}},
-		&k8s.Pod{ObjectMeta: metav1.ObjectMeta{Name: "dns", Namespace: "kube-system"}, Spec: k8s.PodSpec{NodeName: "node-a"}},
-		&k8s.Pod{ObjectMeta: metav1.ObjectMeta{Name: "waiting", Namespace: "sem"}},
+		&k8s.Pod{
+			ObjectMeta: metav1.ObjectMeta{Name: "api", Namespace: "sem"},
+			Spec:       k8s.PodSpec{NodeName: "node-a", Containers: []k8s.Container{{Name: "api"}}},
+			Status:     k8s.PodStatus{Phase: k8s.PodRunning, ContainerStatuses: []k8s.ContainerStatus{{Ready: true, RestartCount: 1}}},
+		},
+		&k8s.Pod{
+			ObjectMeta: metav1.ObjectMeta{Name: "dns", Namespace: "kube-system"},
+			Spec:       k8s.PodSpec{NodeName: "node-a", Containers: []k8s.Container{{Name: "dns"}}},
+			Status:     k8s.PodStatus{Phase: k8s.PodRunning, ContainerStatuses: []k8s.ContainerStatus{{Ready: true}}},
+		},
+		&k8s.Pod{
+			ObjectMeta: metav1.ObjectMeta{Name: "waiting", Namespace: "sem"},
+			Spec:       k8s.PodSpec{Containers: []k8s.Container{{Name: "w"}}},
+			Status:     k8s.PodStatus{Phase: k8s.PodPending},
+		},
 	)
 	inv := inventory{kube: kube.CoreV1()}
 	var snap snapshot
 	if err := inv.cluster(context.Background(), &snap); err != nil {
 		t.Fatal(err)
 	}
-	if snap.Pods != 3 || snap.Unassigned != 1 || len(snap.Nodes) != 2 || snap.Nodes[0] != (nodeRow{"node-a", "Ready", 2}) || snap.Nodes[1] != (nodeRow{"node-b", "Unknown", 0}) {
-		t.Fatalf("inventory: %+v", snap)
+	if snap.Pods != 3 || snap.Unassigned != 1 || len(snap.UnassignedPods) != 1 || snap.UnassignedPods[0].Name != "waiting" {
+		t.Fatalf("unexpected totals/unassigned: %+v", snap)
+	}
+	if len(snap.Nodes) != 2 || snap.Nodes[0].Name != "node-a" || snap.Nodes[0].Ready != "Ready" || snap.Nodes[0].Pods != 2 || snap.Nodes[0].SemPods != 1 {
+		t.Fatalf("unexpected node-a: %+v", snap.Nodes)
+	}
+	if len(snap.Nodes[0].PodList) != 2 || snap.Nodes[0].PodList[0].Name != "api" || snap.Nodes[0].PodList[0].Ready != "1/1" || snap.Nodes[0].PodList[0].Restarts != 1 || snap.Nodes[0].PodList[1].Name != "dns" {
+		t.Fatalf("unexpected node-a pods (sem should sort first): %+v", snap.Nodes[0].PodList)
+	}
+	if snap.Nodes[1].Name != "node-b" || snap.Nodes[1].Ready != "Unknown" || snap.Nodes[1].Pods != 0 {
+		t.Fatalf("unexpected node-b: %+v", snap.Nodes[1])
 	}
 }
 

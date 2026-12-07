@@ -7,25 +7,184 @@
   <title>GCP Resources</title>
   <style>
     * { box-sizing: border-box; }
+    :root { color-scheme: dark; }
     body {
       background: #0b1120;
       color: #e2e8f0;
-      font: 15px/1.55 system-ui, sans-serif;
+      font: 15px/1.55 system-ui, -apple-system, sans-serif;
       margin: 0;
       padding: clamp(16px, 3vw, 40px);
     }
-    main { max-width: 1100px; margin: auto; }
+    main { max-width: 1120px; margin: auto; }
     header { border-bottom: 1px solid #334155; padding-bottom: 20px; }
     h1 { font-size: 26px; margin: 0; }
     h2 { font-size: 18px; margin: 28px 0 10px; }
     p { color: #a9b8cd; margin: 5px 0; overflow-wrap: anywhere; }
     a { color: #93c5fd; }
-    table { width: 100%; border-collapse: collapse; background: #111a2b; border: 1px solid #28364d; }
-    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid #28364d; overflow-wrap: anywhere; }
-    th { color: #adbed5; font-size: 13px; }
-    td:first-child { font-family: ui-monospace, monospace; }
     small { color: #a9b8cd; }
     .error { color: #ffc080; }
+
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 6px 0 14px;
+    }
+    .toggle-all {
+      background: #172338;
+      color: #cbd5e1;
+      border: 1px solid #2e405e;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+    }
+    .toggle-all:hover, .toggle-all:focus-visible {
+      background: #20314f;
+      color: #ffffff;
+    }
+    .toggle-all:focus-visible, summary:focus-visible {
+      outline: 2px solid #75b4ff;
+      outline-offset: 2px;
+    }
+
+    .node-list {
+      display: grid;
+      gap: 14px;
+    }
+    details.node-card {
+      background: #111a2b;
+      border: 1px solid #28364d;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    summary.node-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      padding: 14px 16px;
+      background: #152136;
+      user-select: none;
+    }
+    summary.node-summary::-webkit-details-marker { display: none; }
+    summary.node-summary:hover { background: #1a2842; }
+    summary.node-summary::before {
+      content: "";
+      inline-size: 0.65rem;
+      block-size: 0.65rem;
+      flex-shrink: 0;
+      border-inline-end: 2px solid #93c5fd;
+      border-block-end: 2px solid #93c5fd;
+      transform: rotate(-45deg);
+      margin-inline-end: 2px;
+    }
+    details[open] > summary.node-summary::before {
+      transform: rotate(45deg);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      summary.node-summary::before { transition: transform 0.18s ease; }
+    }
+    .node-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 650;
+      color: #f1f5f9;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    .node-meta {
+      margin-inline-start: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #adbed5;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .badge-ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .badge-warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge-err {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .badge-ns-sem {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .badge-ns {
+      background: rgba(148, 163, 184, 0.12);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #111a2b;
+      border: 1px solid #28364d;
+    }
+    details.node-card table {
+      border: 0;
+      border-top: 1px solid #28364d;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 14px;
+      border-bottom: 1px solid #223047;
+      overflow-wrap: anywhere;
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    th {
+      color: #adbed5;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #0f1727;
+    }
+    td:first-child {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+    tr.sem-pod { background: rgba(59, 130, 246, 0.05); }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .empty-row { color: #8ea2be; font-family: inherit !important; }
   </style>
 </head>
 <body>
@@ -35,46 +194,207 @@
       <p>{{.Project}} · {{.Zone}}</p>
       <small>Checked {{.Updated}} · Refreshes every 30s · <a href="/views/resources">Refresh now</a></small>
     </header>
-    <h2>GKE cluster</h2>
-    {{if .ClusterError}}
-      <p class="error">Cluster inventory unavailable.</p>
-    {{else}}
-      <p>{{len .Nodes}} nodes · {{.Pods}} pods across all namespaces · {{.Unassigned}} awaiting assignment</p>
-      <table>
-        <thead><tr><th>Node</th><th>Readiness</th><th>Assigned pods</th></tr></thead>
-        <tbody>
-          {{range .Nodes}}
-            <tr><td>{{.Name}}</td><td>{{.Ready}}</td><td>{{.Pods}}</td></tr>
-          {{else}}
-            <tr><td colspan="3">No nodes in this cluster.</td></tr>
+
+    <section id="gke-nodes-section" aria-labelledby="gke-heading">
+      <h2 id="gke-heading">GKE cluster</h2>
+      {{if .ClusterError}}
+        <p class="error">Cluster inventory unavailable.</p>
+      {{else}}
+        <div class="section-bar">
+          <p>{{len .Nodes}} nodes · {{.Pods}} pods across all namespaces · {{.Unassigned}} awaiting assignment</p>
+          {{if .Nodes}}
+            <button id="toggle-all-nodes" class="toggle-all" type="button" aria-expanded="true">Collapse all</button>
           {{end}}
-        </tbody>
-      </table>
-    {{end}}
+        </div>
+        <div class="node-list">
+          {{range .Nodes}}
+            <details class="node-card" data-node="{{.Name}}" open>
+              <summary class="node-summary">
+                <span class="node-name">{{.Name}}</span>
+                {{if eq .Ready "Ready"}}
+                  <span class="badge badge-ok">Ready</span>
+                {{else}}
+                  <span class="badge badge-warn">{{.Ready}}</span>
+                {{end}}
+                <span class="node-meta">
+                  {{if .SemPods}}<span class="badge badge-ns-sem">sem: {{.SemPods}}</span>{{end}}
+                  <span class="num">{{.Pods}} pods</span>
+                </span>
+              </summary>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Pods on {{.Name}}">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Pod</th>
+                      <th>Namespace</th>
+                      <th>Status</th>
+                      <th>Ready</th>
+                      <th>Restarts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {{range .PodList}}
+                      <tr{{if eq .Namespace "sem"}} class="sem-pod"{{end}}>
+                        <td>{{.Name}}</td>
+                        <td>
+                          {{if eq .Namespace "sem"}}
+                            <span class="badge badge-ns-sem">{{.Namespace}}</span>
+                          {{else}}
+                            <span class="badge badge-ns">{{.Namespace}}</span>
+                          {{end}}
+                        </td>
+                        <td>
+                          {{if .Healthy}}
+                            <span class="badge badge-ok">{{.Status}}</span>
+                          {{else if .Failed}}
+                            <span class="badge badge-err">{{.Status}}</span>
+                          {{else}}
+                            <span class="badge badge-warn">{{.Status}}</span>
+                          {{end}}
+                        </td>
+                        <td class="num">{{.Ready}}</td>
+                        <td class="num">{{.Restarts}}</td>
+                      </tr>
+                    {{else}}
+                      <tr><td class="empty-row" colspan="5">No pods assigned to this node.</td></tr>
+                    {{end}}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          {{else}}
+            <p>No nodes in this cluster.</p>
+          {{end}}
+
+          {{if .UnassignedPods}}
+            <details class="node-card" data-node="__unassigned__" open>
+              <summary class="node-summary">
+                <span class="node-name">Unassigned pods</span>
+                <span class="badge badge-warn">Awaiting scheduling</span>
+                <span class="node-meta"><span class="num">{{len .UnassignedPods}} pods</span></span>
+              </summary>
+              <div class="table-wrapper" tabindex="0" role="region" aria-label="Unassigned pods">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Pod</th>
+                      <th>Namespace</th>
+                      <th>Status</th>
+                      <th>Ready</th>
+                      <th>Restarts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {{range .UnassignedPods}}
+                      <tr{{if eq .Namespace "sem"}} class="sem-pod"{{end}}>
+                        <td>{{.Name}}</td>
+                        <td>
+                          {{if eq .Namespace "sem"}}
+                            <span class="badge badge-ns-sem">{{.Namespace}}</span>
+                          {{else}}
+                            <span class="badge badge-ns">{{.Namespace}}</span>
+                          {{end}}
+                        </td>
+                        <td>
+                          {{if .Failed}}
+                            <span class="badge badge-err">{{.Status}}</span>
+                          {{else}}
+                            <span class="badge badge-warn">{{.Status}}</span>
+                          {{end}}
+                        </td>
+                        <td class="num">{{.Ready}}</td>
+                        <td class="num">{{.Restarts}}</td>
+                      </tr>
+                    {{end}}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          {{end}}
+        </div>
+      {{end}}
+    </section>
+
     <h2>SEM virtual machines</h2>
     {{if .VMError}}
       <p class="error">Compute Engine inventory unavailable.</p>
     {{else}}
-      <table>
-        <thead><tr><th>Instance</th><th>State</th></tr></thead>
-        <tbody>
-          {{range .VMs}}
-            <tr><td>{{.Name}}</td><td>{{.State}}</td></tr>
-          {{else}}
-            <tr><td colspan="2">No SEM instances in this zone.</td></tr>
-          {{end}}
-        </tbody>
-      </table>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="SEM virtual machines">
+        <table>
+          <thead><tr><th>Instance</th><th>State</th></tr></thead>
+          <tbody>
+            {{range .VMs}}
+              <tr><td>{{.Name}}</td><td>{{.State}}</td></tr>
+            {{else}}
+              <tr><td class="empty-row" colspan="2">No SEM instances in this zone.</td></tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
     {{end}}
+
     <h2>Cloud Run</h2>
     {{if .WorkerError}}
       <p class="error">Worker status unavailable.</p>
     {{else}}
-      <table>
-        <thead><tr><th>Service</th><th>Deployment condition</th></tr></thead>
-        <tbody><tr><td>{{.Worker.Name}}</td><td>{{.Worker.State}}</td></tr></tbody>
-      </table>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Cloud Run">
+        <table>
+          <thead><tr><th>Service</th><th>Deployment condition</th></tr></thead>
+          <tbody><tr><td>{{.Worker.Name}}</td><td>{{.Worker.State}}</td></tr></tbody>
+        </table>
+      </div>
     {{end}}
   </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'sem_portal_collapsed_nodes';
+      const cards = Array.from(document.querySelectorAll('details.node-card[data-node]'));
+      const toggleBtn = document.getElementById('toggle-all-nodes');
+      if (!cards.length) return;
+
+      function readCollapsed() {
+        try { return new Set(JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]')); }
+        catch { return new Set(); }
+      }
+      function writeCollapsed(set) {
+        try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set))); }
+        catch {}
+      }
+      function syncButton() {
+        if (!toggleBtn) return;
+        const allOpen = cards.every(function (d) { return d.open; });
+        toggleBtn.setAttribute('aria-expanded', String(allOpen));
+        toggleBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      }
+
+      const collapsed = readCollapsed();
+      cards.forEach(function (card) {
+        const key = card.getAttribute('data-node');
+        if (collapsed.has(key)) card.open = false;
+        card.addEventListener('toggle', function () {
+          const next = readCollapsed();
+          if (card.open) next.delete(key);
+          else next.add(key);
+          writeCollapsed(next);
+          syncButton();
+        });
+      });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          const expand = toggleBtn.getAttribute('aria-expanded') !== 'true';
+          const next = new Set();
+          cards.forEach(function (card) {
+            card.open = expand;
+            if (!expand) next.add(card.getAttribute('data-node'));
+          });
+          writeCollapsed(next);
+          syncButton();
+        });
+      }
+      syncButton();
+    })();
+  </script>
 </body>
 </html>

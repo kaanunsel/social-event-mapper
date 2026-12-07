@@ -4,6 +4,7 @@ import (
 	"context"
 	_ "embed"
 	"errors"
+	"fmt"
 	"html/template"
 	"log/slog"
 	"net/http"
@@ -15,6 +16,7 @@ import (
 	"cloud.google.com/go/compute/apiv1/computepb"
 	"google.golang.org/api/iterator"
 	run "google.golang.org/api/run/v2"
+	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	core "k8s.io/client-go/kubernetes/typed/core/v1"
 	"k8s.io/client-go/rest"
@@ -46,18 +48,89 @@ func newInventory(ctx context.Context, s *Server) (*inventory, error) {
 	return &inventory{s, kube, worker}, nil
 }
 
-type nodeRow struct {
-	Name, Ready string
-	Pods        int
+type podRow struct {
+	Name      string
+	Namespace string
+	Status    string
+	Ready     string
+	Restarts  int32
+	Healthy   bool
+	Failed    bool
 }
+
+type nodeRow struct {
+	Name    string
+	Ready   string
+	Pods    int
+	SemPods int
+	PodList []podRow
+}
+
 type resourceRow struct{ Name, State string }
+
 type snapshot struct {
 	Project, Zone, Updated             string
 	Nodes                              []nodeRow
 	Pods, Unassigned                   int
+	UnassignedPods                     []podRow
 	VMs                                []resourceRow
 	Worker                             resourceRow
 	ClusterError, VMError, WorkerError bool
+}
+
+func summarizePod(pod corev1.Pod) podRow {
+	total := len(pod.Spec.Containers)
+	if total == 0 {
+		total = len(pod.Status.ContainerStatuses)
+	}
+	readyCount := 0
+	var restarts int32
+	for _, cs := range pod.Status.InitContainerStatuses {
+		restarts += cs.RestartCount
+	}
+	status := string(pod.Status.Phase)
+	if status == "" {
+		status = "Unknown"
+	}
+	for _, cs := range pod.Status.ContainerStatuses {
+		restarts += cs.RestartCount
+		if cs.Ready {
+			readyCount++
+		}
+		if cs.State.Waiting != nil && cs.State.Waiting.Reason != "" {
+			status = cs.State.Waiting.Reason
+		} else if cs.State.Terminated != nil && cs.State.Terminated.Reason != "" && pod.Status.Phase != corev1.PodRunning {
+			status = cs.State.Terminated.Reason
+		}
+	}
+	if pod.DeletionTimestamp != nil {
+		status = "Terminating"
+	}
+	healthy := status == "Running" || status == "Succeeded" || status == "Completed"
+	failed := status == "Failed" || strings.Contains(status, "Error") || strings.Contains(status, "CrashLoop") || strings.Contains(status, "BackOff")
+	return podRow{
+		Name:      pod.Name,
+		Namespace: pod.Namespace,
+		Status:    status,
+		Ready:     fmt.Sprintf("%d/%d", readyCount, total),
+		Restarts:  restarts,
+		Healthy:   healthy,
+		Failed:    failed,
+	}
+}
+
+func sortPodRows(pods []podRow) {
+	sort.Slice(pods, func(a, b int) bool {
+		aSem := pods[a].Namespace == "sem"
+		bSem := pods[b].Namespace == "sem"
+		if aSem != bSem {
+			return aSem
+		}
+		if pods[a].Namespace != pods[b].Namespace {
+			return pods[a].Namespace < pods[b].Namespace
+		}
+		return pods[a].Name < pods[b].Name
+	})
 }
 
 func (i *inventory) cluster(ctx context.Context, snap *snapshot) error {
@@ -72,12 +145,14 @@ func (i *inventory) cluster(ctx context.Context, snap *snapshot) error {
 	if err != nil {
 		return err
 	}
-	counts := map[string]int{}
+	byNode := map[string][]podRow{}
 	for _, pod := range pods.Items {
-		counts[pod.Spec.NodeName]++
+		byNode[pod.Spec.NodeName] = append(byNode[pod.Spec.NodeName], summarizePod(pod))
 	}
 	snap.Pods = len(pods.Items)
-	snap.Unassigned = counts[""]
+	snap.UnassignedPods = byNode[""]
+	sortPodRows(snap.UnassignedPods)
+	snap.Unassigned = len(snap.UnassignedPods)
 	for _, n := range nodes.Items {
 		ready := "Unknown"
 		for _, c := range n.Status.Conditions {
@@ -91,7 +166,21 @@ func (i *inventory) cluster(ctx context.Context, snap *snapshot) error {
 				break
 			}
 		}
-		snap.Nodes = append(snap.Nodes, nodeRow{n.Name, ready, counts[n.Name]})
+		nodePods := byNode[n.Name]
+		sortPodRows(nodePods)
+		semCount := 0
+		for _, p := range nodePods {
+			if p.Namespace == "sem" {
+				semCount++
+			}
+		}
+		snap.Nodes = append(snap.Nodes, nodeRow{
+			Name:    n.Name,
+			Ready:   ready,
+			Pods:    len(nodePods),
+			SemPods: semCount,
+			PodList: nodePods,
+		})
 	}
 	sort.Slice(snap.Nodes, func(a, b int) bool { return snap.Nodes[a].Name < snap.Nodes[b].Name })
 	return nil

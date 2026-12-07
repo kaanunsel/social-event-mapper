@@ -64,6 +64,10 @@ resource "google_compute_instance" "db" {
 
   allow_stopping_for_update = true
 
+  lifecycle {
+    ignore_changes = [metadata_startup_script]
+  }
+
   depends_on = [
     google_compute_router_nat.nat,
     google_secret_manager_secret_version.db_password,
@@ -107,6 +111,10 @@ resource "google_compute_instance" "db_replica" {
   })
 
   allow_stopping_for_update = true
+
+  lifecycle {
+    ignore_changes = [metadata_startup_script]
+  }
 
   depends_on = [
     google_compute_instance.db,

@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"crypto/subtle"
 	_ "embed"
 	"encoding/csv"
 	"encoding/json"
@@ -12,7 +11,6 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
-	"net/url"
 	"os"
 	"sort"
 	"strconv"
@@ -162,29 +160,6 @@ func main() {
 	if err := httpSrv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		slog.Error("server error", "error", err)
 		os.Exit(1)
-	}
-}
-
-func (s *Server) withAuth(next http.HandlerFunc) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		user, pass, ok := r.BasicAuth()
-		if !ok || user != "operator" || subtle.ConstantTimeCompare([]byte(pass), []byte(s.password)) != 1 {
-			w.Header().Set("WWW-Authenticate", `Basic realm="SEM Portal"`)
-			http.Error(w, "Unauthorized", http.StatusUnauthorized)
-			return
-		}
-		if r.Method == http.MethodPost && r.Header.Get("Origin") != "" {
-			origin, err := url.Parse(r.Header.Get("Origin"))
-			if err != nil || origin.Host != r.Host {
-				http.Error(w, "Cross-origin request denied", http.StatusForbidden)
-				return
-			}
-		}
-		if !strings.HasPrefix(r.URL.Path, "/grafana/") {
-			w.Header().Set("Cache-Control", "private, no-store")
-		}
-		w.Header().Set("Content-Security-Policy", "frame-ancestors 'self'")
-		next(w, r)
 	}
 }
 

@@ -29,8 +29,11 @@ func TestGrafanaProxyIdentity(t *testing.T) {
 	r := httptest.NewRequest("GET", "/grafana/d/sem-overview/metrics?kiosk", nil)
 	w := httptest.NewRecorder()
 	h(w, r)
-	if w.Code != http.StatusUnauthorized {
-		t.Fatalf("unauthenticated response: %d", w.Code)
+	if w.Code != http.StatusSeeOther || !strings.HasPrefix(w.Header().Get("Location"), "/login?next=") {
+		t.Fatalf("unauthenticated response: %d %q", w.Code, w.Header().Get("Location"))
+	}
+	if w.Header().Get("WWW-Authenticate") != "" {
+		t.Fatalf("unexpected WWW-Authenticate header: %q", w.Header().Get("WWW-Authenticate"))
 	}
 	r.SetBasicAuth("operator", "test")
 	r.Header.Set("X-SEM-Identity", "untrusted")
@@ -77,5 +80,95 @@ func TestPortalNavigation(t *testing.T) {
 		if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `src="`+frame+`"`) || strings.Count(w.Body.String(), `aria-current="page"`) != 1 {
 			t.Errorf("invalid portal page %s", path)
 		}
+	}
+}
+
+func TestLoginSessionFlow(t *testing.T) {
+	s := Server{password: "secret-pass"}
+	mux := http.NewServeMux()
+	s.registerAuth(mux)
+	s.registerPages(mux)
+	mux.HandleFunc("GET /api/runs", s.withAuth(func(w http.ResponseWriter, _ *http.Request) {
+		io.WriteString(w, "[]")
+	}))
+
+	// 1. Browser visit to protected route redirects to /login without WWW-Authenticate
+	r := httptest.NewRequest("GET", "/resources", nil)
+	r.Header.Set("Accept", "text/html")
+	w := httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+	if w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/login?next=%2Fresources" || w.Header().Get("WWW-Authenticate") != "" {
+		t.Fatalf("expected redirect to login, got %d loc=%q www-auth=%q", w.Code, w.Header().Get("Location"), w.Header().Get("WWW-Authenticate"))
+	}
+
+	// 2. API route returns 401 without WWW-Authenticate
+	r = httptest.NewRequest("GET", "/api/runs", nil)
+	w = httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+	if w.Code != http.StatusUnauthorized || w.Header().Get("WWW-Authenticate") != "" {
+		t.Fatalf("expected clean 401 on API, got %d www-auth=%q", w.Code, w.Header().Get("WWW-Authenticate"))
+	}
+
+	// 3. GET /login renders login UI
+	r = httptest.NewRequest("GET", "/login?next=%2Fresources", nil)
+	w = httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `autocomplete="current-password"`) {
+		t.Fatalf("expected login form, got %d", w.Code)
+	}
+
+	// 4. Wrong password returns 401 with error message and no session cookie
+	form := url.Values{"username": {"operator"}, "password": {"wrong"}, "next": {"/resources"}}
+	r = httptest.NewRequest("POST", "/login", strings.NewReader(form.Encode()))
+	r.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	w = httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+	if w.Code != http.StatusUnauthorized || !strings.Contains(w.Body.String(), "Invalid username or password.") || len(w.Result().Cookies()) != 0 {
+		t.Fatalf("unexpected failed login response: %d", w.Code)
+	}
+
+	// 5. Valid credentials set HttpOnly cookie and sanitize open-redirect next
+	form = url.Values{"username": {"operator"}, "password": {"secret-pass"}, "next": {"//evil.example"}}
+	r = httptest.NewRequest("POST", "/login", strings.NewReader(form.Encode()))
+	r.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+	r.Header.Set("X-Forwarded-Proto", "https")
+	w = httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+	if w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/" {
+		t.Fatalf("expected redirect to /, got %d loc=%q", w.Code, w.Header().Get("Location"))
+	}
+	cookies := w.Result().Cookies()
+	if len(cookies) != 1 || cookies[0].Name != sessionCookieName || !cookies[0].HttpOnly || !cookies[0].Secure {
+		t.Fatalf("unexpected session cookie: %+v", cookies)
+	}
+	sessionCookie := cookies[0]
+
+	// 6. Session cookie accesses portal pages and API
+	r = httptest.NewRequest("GET", "/resources", nil)
+	r.AddCookie(sessionCookie)
+	w = httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+	if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `action="/logout"`) {
+		t.Fatalf("expected authenticated portal page, got %d", w.Code)
+	}
+
+	r = httptest.NewRequest("GET", "/api/runs", nil)
+	r.AddCookie(sessionCookie)
+	w = httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+	if w.Code != http.StatusOK || w.Body.String() != "[]" {
+		t.Fatalf("expected authenticated API response, got %d", w.Code)
+	}
+
+	// 7. POST /logout clears cookie and redirects to /login
+	r = httptest.NewRequest("POST", "/logout", nil)
+	r.AddCookie(sessionCookie)
+	w = httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+	if w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/login" {
+		t.Fatalf("expected logout redirect, got %d loc=%q", w.Code, w.Header().Get("Location"))
+	}
+	if cleared := w.Result().Cookies(); len(cleared) != 1 || cleared[0].MaxAge != -1 {
+		t.Fatalf("expected cleared cookie, got %+v", cleared)
 	}
 }

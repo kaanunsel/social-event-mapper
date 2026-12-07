@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · SEM Portal</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(117, 180, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 85%, rgba(56, 139, 253, 0.10), transparent 45%),
+        #0b1120;
+      color: #e5edf9;
+      font: 15px/1.5 system-ui, -apple-system, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: clamp(16px, 4vw, 32px);
+    }
+    main {
+      width: 100%;
+      max-width: 400px;
+      background: #111a2b;
+      border: 1px solid #2b3850;
+      border-radius: 14px;
+      padding: clamp(24px, 5vw, 34px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-block-end: 20px;
+    }
+    .mark {
+      width: 24px;
+      height: 24px;
+      border: 5px double #86baff;
+      border-radius: 6px;
+      flex: none;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 22px;
+      color: #9cb0cc;
+      font-size: 14px;
+    }
+    .alert {
+      margin-block-end: 18px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #7f1d1d;
+      background: rgba(127, 29, 29, 0.28);
+      color: #fecaca;
+      font-size: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-block-end: 18px;
+    }
+    label {
+      font-size: 14px;
+      font-weight: 550;
+      color: #cbd8ea;
+    }
+    .password-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #354764;
+      background: #0b1120;
+      color: #f1f5f9;
+      font: inherit;
+      font-size: max(1rem, 1em);
+      transition: border-color 120ms ease, box-shadow 120ms ease;
+    }
+    .password-row input {
+      padding-inline-end: 74px;
+    }
+    input:hover {
+      border-color: #4f678e;
+    }
+    input:focus-visible {
+      outline: 2px solid #75b4ff;
+      outline-offset: 2px;
+      border-color: #75b4ff;
+    }
+    input:user-invalid {
+      border-color: #f87171;
+    }
+    .toggle-btn {
+      position: absolute;
+      inset-inline-end: 6px;
+      min-height: 36px;
+      min-width: 56px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #9cb0cc;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+    }
+    .toggle-btn:hover {
+      color: #e5edf9;
+      background: #1c2a40;
+    }
+    .toggle-btn:focus-visible {
+      outline: 2px solid #75b4ff;
+      outline-offset: 1px;
+    }
+    .submit-btn {
+      width: 100%;
+      min-height: 48px;
+      margin-block-start: 4px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      font: inherit;
+      font-size: max(1rem, 1em);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 120ms ease;
+    }
+    .submit-btn:hover {
+      background: #1d4ed8;
+    }
+    .submit-btn:focus-visible {
+      outline: 2px solid #93c5fd;
+      outline-offset: 2px;
+    }
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+    .visually-hidden {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      border: 0;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>SEM Portal</div>
+    <h1>Sign in</h1>
+    <p class="subtitle">Observability, GCP resources, and load testing.</p>
+    {{if .Error}}
+      <div class="alert" role="alert" aria-live="polite">{{.Error}}</div>
+    {{end}}
+    <form id="login-form" action="/login" method="POST">
+      <input type="hidden" name="next" value="{{.Next}}">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          value="{{.Username}}"
+          autocomplete="username"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="next"
+          {{if .Error}}aria-invalid="true"{{end}}
+          required
+          autofocus
+        >
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="password-row">
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            enterkeyhint="done"
+            {{if .Error}}aria-invalid="true"{{end}}
+            required
+          >
+          <button
+            id="toggle-password"
+            class="toggle-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Show password"
+            aria-describedby="toggle-warning"
+          >Show</button>
+          <span id="toggle-warning" class="visually-hidden">Warning: this will display your password on the screen.</span>
+        </div>
+      </div>
+      <button id="sign-in-btn" class="submit-btn" type="submit">Sign in</button>
+    </form>
+  </main>
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const pass = document.getElementById('password');
+      const toggle = document.getElementById('toggle-password');
+      const submitBtn = document.getElementById('sign-in-btn');
+      if (toggle && pass) {
+        toggle.addEventListener('click', function () {
+          const showing = pass.type === 'text';
+          pass.type = showing ? 'password' : 'text';
+          toggle.textContent = showing ? 'Show' : 'Hide';
+          toggle.setAttribute('aria-pressed', String(!showing));
+          toggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+        });
+      }
+      if (form && submitBtn) {
+        form.addEventListener('submit', function () {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Signing in…';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

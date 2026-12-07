@@ -15,7 +15,13 @@
       grid-template-columns: 208px minmax(0, 1fr);
       height: 100dvh;
     }
-    aside { background: #111a2b; border-right: 1px solid #2b3850; padding: 28px 14px; }
+    aside {
+      background: #111a2b;
+      border-right: 1px solid #2b3850;
+      padding: 28px 14px;
+      display: flex;
+      flex-direction: column;
+    }
     .brand {
       display: flex;
       align-items: center;
@@ -30,15 +36,31 @@
     a { color: #b7c7dc; text-decoration: none; padding: 10px 14px; border-radius: 6px; font-weight: 550; }
     a:hover, a:focus-visible { background: #1c2a40; color: white; }
     a[aria-current] { background: #203657; color: #a8d0ff; box-shadow: inset 3px 0 #75b4ff; }
+    .logout-form { margin-top: auto; padding-top: 16px; border-top: 1px solid #202d44; }
+    .logout-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: #8ea2be;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 550;
+      cursor: pointer;
+    }
+    .logout-btn:hover, .logout-btn:focus-visible { background: #1c2a40; color: #f8fafc; }
     main { display: flex; min-height: 0; flex-direction: column; }
     iframe { display: block; width: 100%; flex: 1; border: 0; color-scheme: dark; }
     @media (max-width: 700px) {
       body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
-      aside { min-width: 0; padding: 10px; border: 0; border-bottom: 1px solid #2b3850; }
-      .brand { padding: 0 5px 8px; font-size: 17px; }
-      nav { display: flex; overflow-x: auto; }
+      aside { min-width: 0; padding: 10px; border: 0; border-bottom: 1px solid #2b3850; flex-direction: row; align-items: center; gap: 8px; }
+      .brand { padding: 0 5px; font-size: 17px; white-space: nowrap; }
+      nav { display: flex; overflow-x: auto; flex: 1; }
       a { white-space: nowrap; font-size: 13px; padding: 7px; }
       .mark { width: 18px; height: 18px; }
+      .logout-form { margin-top: 0; padding-top: 0; border-top: 0; }
+      .logout-btn { white-space: nowrap; font-size: 13px; padding: 7px 10px; width: auto; }
     }
   </style>
 </head>
@@ -51,6 +73,9 @@
       <a href="/resources" {{if eq .Title "GCP Resources"}}aria-current="page"{{end}}>GCP Resources</a>
       <a href="/tests" {{if eq .Title "Test Controller"}}aria-current="page"{{end}}>Test Controller</a>
     </nav>
+    <form class="logout-form" action="/logout" method="POST">
+      <button class="logout-btn" type="submit">Sign out</button>
+    </form>
   </aside>
   <main><iframe src="{{.Frame}}" title="{{.Title}}"></iframe></main>
 </body>

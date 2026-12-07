@@ -22,6 +22,7 @@ var portalTemplate = template.Must(template.New("portal").Parse(portalHTML))
 type portalPage struct{ Title, Frame string }
 
 func (s *Server) registerPortal(ctx context.Context, mux *http.ServeMux) error {
+	s.registerAuth(mux)
 	tokens, err := idtoken.NewTokenSource(ctx, grafanaAudience)
 	if err != nil {
 		slog.Warn("Grafana identity unavailable", "error", err)

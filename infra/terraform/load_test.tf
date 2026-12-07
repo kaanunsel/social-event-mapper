@@ -30,7 +30,7 @@ resource "google_secret_manager_secret_iam_member" "controller_read_auth" {
 
 resource "google_compute_instance_template" "locust_runner" {
   name_prefix  = "sem-locust-runner-"
-  machine_type = "e2-medium"
+  machine_type = "e2-standard-4"
   region       = var.region
   tags         = ["iap-ssh", "sem-locust-runner"]
 
@@ -56,6 +56,7 @@ resource "google_compute_instance_template" "locust_runner" {
 
   metadata = {
     startup-script-url = "gs://${google_storage_bucket.test_results.name}/scripts/runner-entrypoint.sh"
+    processes          = "4"
   }
 
   lifecycle {

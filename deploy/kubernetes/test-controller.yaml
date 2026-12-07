@@ -30,7 +30,7 @@ spec:
             - name: RESULTS_BUCKET
               value: "sem-test-results-project-72f15835-9e20-4691-877"
             - name: LOCUST_INSTANCE_TEMPLATE
-              value: "https://www.googleapis.com/compute/v1/projects/project-72f15835-9e20-4691-877/global/instanceTemplates/sem-locust-runner-20261115153511328000000001"
+              value: "https://www.googleapis.com/compute/v1/projects/project-72f15835-9e20-4691-877/global/instanceTemplates/sem-locust-runner-20261207141027369100000001"
             - name: TARGET_HOST
               value: "https://app.socialeventmapper.com"
             - name: CONTROLLER_PASSWORD

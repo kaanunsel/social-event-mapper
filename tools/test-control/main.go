@@ -348,6 +348,7 @@ func (s *Server) createRunnerVM(ctx context.Context, m RunManifest) error {
 		{Key: strPtr("duration"), Value: strPtr(m.Duration)},
 		{Key: strPtr("results-bucket"), Value: strPtr(s.resultsBucket)},
 		{Key: strPtr("locustfile-gcs"), Value: strPtr(fmt.Sprintf("gs://%s/scripts/locustfile.py", s.resultsBucket))},
+		{Key: strPtr("processes"), Value: strPtr("4")},
 	}
 	op, err := s.instances.Insert(ctx, &computepb.InsertInstanceRequest{
 		Project:                s.projectID,

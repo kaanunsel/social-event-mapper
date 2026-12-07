@@ -553,8 +553,8 @@
           </div>
           <div class="rule-left" style="padding-left: 14px;">
             <div class="eyebrow">Read Ratio</div>
-            <div class="big-stat c-accent" style="font-size: 24px;">~87%</div>
-            <div class="stat-sub">Spatial discovery skew</div>
+            <div class="big-stat c-accent" style="font-size: 24px;">88.7%</div>
+            <div class="stat-sub">Measured DB tx offload</div>
           </div>
           <div class="rule-left" style="padding-left: 14px;">
             <div class="eyebrow">Schema</div>
@@ -618,7 +618,7 @@
         <text x="91" y="196" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="#1A4BFF">Global L7 LB</text>
         <text x="91" y="216" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#111315">GKE Gateway API</text>
         <text x="91" y="234" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#3A3F47">Managed SSL · Static IP</text>
-        <text x="91" y="256" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.8" font-weight="600" fill="#1A4BFF">app · monitoring · tests</text>
+        <text x="91" y="256" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="#1A4BFF">socialeventmapper · portal</text>
 
         <rect x="8" y="330" width="166" height="74" fill="#FEF6E7" stroke="#A66000" stroke-width="1.6"/>
         <text x="91" y="357" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#A66000">Locust Runner VM</text>
@@ -782,7 +782,7 @@
         <tr>
           <td><strong>HTTPS &amp; Host Routing</strong></td>
           <td><code>GKE Gateway</code> L7 LB</td>
-          <td>Single global IP, Managed SSL, container-native NEGs; strips <code>/api</code> prefix for backend, separates <code>monitoring.*</code> &amp; <code>tests.*</code>.</td>
+          <td>Single global IP, Managed SSL, container-native NEGs; strips <code>/api</code> prefix for backend and routes <code>portal.socialeventmapper.com</code> to unified SEM Portal.</td>
         </tr>
         <tr>
           <td><strong>Web SPA &amp; Go API</strong></td>
@@ -809,22 +809,22 @@
 
     <div class="grid-12" style="align-items: start; border-top: 1.5px solid var(--ink); padding-top: 14px;">
       <div class="col-6">
-        <div class="eyebrow eyebrow-green">Why Downsize &amp; Replicate: 1× e2-medium → 3× e2-small</div>
+        <div class="eyebrow eyebrow-green">Why 3× e2-small (1W+2R) Beats 1× e2-medium</div>
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0 12px;">
           <div>
-            <div class="big-stat c-green" style="font-size: 30px;">+50%</div>
-            <div class="stat-sub">Sustained CPU &amp; RAM<br/>(1→1.5 vCPU, 4→6 GiB)</div>
+            <div class="big-stat c-green" style="font-size: 28px;">+50%</div>
+            <div class="stat-sub">Sustained CPU &amp; RAM<br/>(1.5 vCPU, 6 GiB · 3× burst)</div>
           </div>
           <div class="rule-left" style="padding-left: 12px;">
-            <div class="big-stat c-accent" style="font-size: 30px;">0 B</div>
-            <div class="stat-sub">Live streaming replay lag<br/>across both standbys</div>
+            <div class="big-stat c-accent" style="font-size: 28px;">88.7%</div>
+            <div class="stat-sub">500u DB tx offloaded<br/>(50/50: 290K vs 290K)</div>
           </div>
           <div class="rule-left" style="padding-left: 12px;">
-            <div class="big-stat" style="font-size: 30px;">50/50</div>
-            <div class="stat-sub">Verified GKE read split<br/>(37 vs 38 live tx)</div>
+            <div class="big-stat" style="font-size: 28px;">1.59v</div>
+            <div class="stat-sub">Peak aggregate DB CPU<br/>(&gt;1.0v single e2-medium)</div>
           </div>
         </div>
-        <p class="body-t" style="font-size: 12.6px;">Half the cost of <code>3× e2-medium</code> while adding <code>max_slot_wal_keep_size=2GB</code> to protect 15 GiB disks and Terraform <code>ignore_changes</code> to prevent accidental disk replacement.</p>
+        <p class="body-t" style="font-size: 12.4px;">Half the cost of <code>3× e2-medium</code> (~$42 vs $80/mo), keeps primary ≤70.9% CPU under 1,250 RPS, enables zero-downtime read scaling &amp; hot standbys, and protects disks via <code>max_slot_wal_keep_size=2GB</code>.</p>
       </div>
 
       <div class="col-6 rule-left">
@@ -851,7 +851,7 @@
       <div class="s-num">04 / Observability &amp; Security</div>
       <h2 class="s-title">End-to-End Telemetry &amp; Private-by-Default Security</h2>
     </div>
-    <div class="s-meta">monitoring.socialeventmapper.com</div>
+    <div class="s-meta">portal.socialeventmapper.com</div>
   </div>
 
   <div class="s-body" style="justify-content: space-between;">
@@ -929,7 +929,7 @@
     </div>
 
     <div class="takeaway takeaway-green">
-      <strong>Telemetry-Driven Engineering:</strong> All three architecture decisions (disabling PG JIT, upgrading the Locust VM, and moving to 3× <code>e2-small</code> read replicas) were diagnosed directly from Cloud Monitoring &amp; Grafana metrics.
+      <strong>Telemetry-Driven Engineering:</strong> Every optimization (ADR-001 <code>jit=off</code>, ADR-002 <code>e2-standard-4</code> Locust, ADR-003 <code>3× e2-small</code> read replicas, and ADR-004 500-user HPA+CA validation) was diagnosed and verified directly from Cloud Monitoring, PostgreSQL stats, and Grafana.
     </div>
   </div>
 
@@ -946,76 +946,76 @@
       <div class="s-num">05 / Evaluation Methodology</div>
       <h2 class="s-title">Realistic Locust Stress Test &amp; Generator Upgrade</h2>
     </div>
-    <div class="s-meta">tests.socialeventmapper.com · ADR-002</div>
+    <div class="s-meta">portal.socialeventmapper.com · ADR-002</div>
   </div>
 
   <div class="s-body" style="justify-content: space-between;">
     <div class="grid-12" style="align-items: start;">
       <div class="col-7">
-        <div class="eyebrow eyebrow-accent">End-to-End Traffic Mix (load-tests/locustfile.py)</div>
-        <p class="body-t" style="margin-bottom: 10px;"><strong>420 synthetic users</strong> &amp; <strong>30 Istanbul events</strong> (15 PUBLIC, 15 PROTECTED). Ephemeral Locust VMs drive real TLS/HTTPS traffic through the Global L7 LB:</p>
+        <div class="eyebrow eyebrow-accent">Dual-Tier Traffic Mix (load-tests/locustfile.py · 0 Login Calls)</div>
+        <p class="body-t" style="margin-bottom: 10px;"><strong>420 seeded users</strong> (pre-minted HS256 JWTs; <code>/auth/login</code> excluded to isolate API/UI/DB from bcrypt) &amp; <strong>30 Istanbul events</strong> driven over HTTPS via <code>FastHttpUser</code>:</p>
         <table class="swiss">
           <thead>
             <tr>
               <th>Persona</th>
               <th>Endpoints Exercised</th>
-              <th>Backend Tier</th>
+              <th>Target Tier</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><strong>Auth User</strong> (×5)</td>
-              <td><code>POST /auth/login</code> (on start)</td>
-              <td>bcrypt CPU + Primary</td>
-            </tr>
-            <tr>
-              <td><strong>Auth User</strong></td>
               <td><code>GET /events?lat&amp;lon</code> · <code>/events/:id</code></td>
-              <td>PostGIS Spatial Reads</td>
+              <td><code>sem-api</code> → Read Replicas</td>
             </tr>
             <tr>
               <td><strong>Auth User</strong></td>
-              <td><code>POST /join</code> · <code>/join-request</code> · <code>/leave</code></td>
-              <td>ACID Tx + DB Triggers</td>
+              <td><code>GET /events/:id/comments</code> · <code>/me/notifications</code></td>
+              <td><code>sem-api</code> → Read Replicas</td>
             </tr>
             <tr>
               <td><strong>Auth User</strong></td>
-              <td><code>GET /me/notifications</code></td>
-              <td>Indexed Inbox Read</td>
+              <td><code>POST /join</code> · <code>/join-request</code> · <code>/leave</code> · <code>DELETE</code></td>
+              <td><code>sem-api</code> → Primary (ACID)</td>
             </tr>
             <tr>
-              <td><strong>Guest</strong> (×2)</td>
-              <td><code>GET /</code> · <code>/api/docs/</code> · <code>/categories</code></td>
-              <td>NGINX Web + API Reads</td>
+              <td><strong>Guest</strong> (×4)</td>
+              <td><code>GET /</code> · <code>app.css</code> (239K) · <code>app.js</code> (842K) · <code>/api/docs/</code></td>
+              <td><code>sem-web</code> NGINX (~47% reqs)</td>
+            </tr>
+            <tr>
+              <td><strong>Guest</strong></td>
+              <td><code>GET /events?lat&amp;lon</code> · <code>GET /categories</code></td>
+              <td><code>sem-api</code> → Read Replicas</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <div class="col-5 rule-left" style="display: flex; flex-direction: column; gap: 16px;">
+      <div class="col-5 rule-left" style="display: flex; flex-direction: column; gap: 14px;">
         <div>
-          <div class="eyebrow">Experiment Matrix</div>
-          <h3 class="sec-h">Controlled Stress Phases</h3>
+          <div class="eyebrow">Experiment Matrix (500 Concurrent Users)</div>
+          <h3 class="sec-h">Controlled Verification &amp; Stress Runs</h3>
           <ul class="clean-list">
-            <li><strong>Phase 1 (120u):</strong> Default PostgreSQL JIT ON vs. OLTP-tuned <code>jit = off</code>.</li>
-            <li><strong>Phase 2 (240u):</strong> Fixed 1 API pod vs. HPA <code>1–4</code> pods (@ 70% CPU) + CA <code>2–4</code> nodes.</li>
-            <li><strong>Collected Signals:</strong> RPS, write ops/s, p50/p95/p99, error %, pod CPU/Mem, and VM CPU.</li>
+            <li><strong>Smoke (<code>40u</code>, 90s):</strong> Verified 0 login calls, 88.1% replica offload &amp; telemetry integrity before scaling up.</li>
+            <li><strong>Exp A — Fixed (<code>500u</code>, 10/s, 6m):</strong> HPA OFF (<code>1 API</code>, <code>1 Web</code>) &amp; CA OFF (fixed 2 app nodes; GKE system node <code>bp6l</code> excluded).</li>
+            <li><strong>Exp B — Elastic (<code>500u</code>, 10/s, 6m):</strong> HPA ON (<code>1–4 API</code>, <code>1–3 Web</code> @ 70% CPU) + CA ON (<code>3→4</code> app nodes).</li>
           </ul>
         </div>
 
         <div class="rule-top">
-          <div class="eyebrow eyebrow-red">ADR-002 · Generator Saturation Fix</div>
-          <h3 class="sec-h">e2-medium → e2-standard-4 (4 Procs)</h3>
+          <div class="eyebrow eyebrow-green">ADR-002 · Unthrottled Generator Verified</div>
+          <h3 class="sec-h">e2-standard-4 (4 vCPUs · 4 Procs)</h3>
           <ul class="clean-list">
-            <li>Initial shared-core <code>e2-medium</code> Locust VM exhausted CPU burst credits at <strong>140s (~680 RPS, 102.5% CPU)</strong>, throttling the generator itself.</li>
-            <li>Upgraded instance template to <strong>4 dedicated vCPUs</strong> (<code>e2-standard-4</code>, 4 Locust worker processes) with automated GCS script sync on cluster resume.</li>
+            <li>Replaced shared-core <code>e2-medium</code> (which throttled at 140s) with dedicated <code>e2-standard-4</code> running 4 <code>FastHttpUser</code> workers.</li>
+            <li>Confirmed unthrottled under 500 users / 1,455 peak RPS: generator peaked at only <strong>51.6%</strong> (Exp A) and <strong>56.4%</strong> (Exp B) CPU.</li>
           </ul>
         </div>
       </div>
     </div>
 
     <div class="takeaway">
-      <strong>Self-Cleaning Execution:</strong> <code>sem-test-controller</code> provisions each Locust VM on demand, enforces GCS lease TTL reaping so orphaned VMs never leak cost, and uploads raw CSVs + logs to GCS before auto-deleting the VM.
+      <strong>System-Node Accounting (ADR-004):</strong> Node <code>bp6l</code> hosted 19 cluster-system pods (<code>kube-dns</code>, <code>kube-state-metrics</code>, <code>metrics-server</code>, DaemonSets = 736m/940m CPU, 0 <code>sem</code> pods) and is excluded as a dedicated GKE system node from app-tier node metrics.
     </div>
   </div>
 
@@ -1025,40 +1025,40 @@
   </div>
 </section>
 
-<!-- ==================== SLIDE 7: FINDING #1 — JIT PROFILING ==================== -->
+<!-- ==================== SLIDE 7: FINDING #1 — READ REPLICA OFFLOAD ==================== -->
 <section class="slide">
   <div class="s-head">
     <div>
-      <div class="s-num">06 / Finding #1 — Stateful Profiling</div>
-      <h2 class="s-title">Observability-Driven PostGIS Tuning: 35× Query Speedup</h2>
+      <div class="s-num">06 / Finding #1 — Stateful Data Tier Scaling</div>
+      <h2 class="s-title">Read/Write Splitting: 88.7% Offload Across 3× e2-small</h2>
     </div>
-    <div class="s-meta">120 Users · Live GCP Data · ADR-001</div>
+    <div class="s-meta">500 Users · 450,050 Reqs · 0 Login · ADR-003</div>
   </div>
 
   <div class="s-body" style="justify-content: space-between;">
     <div class="chart-box">
-      <img src="charts/chart1_jit_impact.png" alt="PostgreSQL JIT Profiling Impact" style="max-height: 332px;" />
+      <img src="charts/chart1_db_read_replica.png" alt="PostgreSQL Read Replica Offload and 3x e2-small VM CPU" style="max-height: 334px;" />
     </div>
 
     <div class="grid-12" style="border-top: 1.5px solid var(--ink); padding-top: 12px;">
       <div class="col-3">
-        <div class="eyebrow eyebrow-red">Before (JIT ON)</div>
-        <div class="big-stat c-red" style="font-size: 30px;">46.3% 504s</div>
-        <div class="stat-sub">6.0 RPS · 196.6% DB CPU<br/>303 ms LLVM JIT compile/req</div>
+        <div class="eyebrow eyebrow-green">Replica Offload</div>
+        <div class="big-stat c-green" style="font-size: 30px;">88.7% Tx</div>
+        <div class="stat-sub">97.2% table scans · 50/50 split<br/>289.9K vs 290.4K replica commits</div>
       </div>
       <div class="col-3 rule-left">
-        <div class="eyebrow eyebrow-green">After (jit = off)</div>
-        <div class="big-stat c-green" style="font-size: 30px;">35× Faster</div>
-        <div class="stat-sub">Spatial query 330.9 → 9.45 ms<br/>Median latency 25s → 8 ms</div>
+        <div class="eyebrow eyebrow-accent">Primary Isolation</div>
+        <div class="big-stat c-accent" style="font-size: 30px;">70.9% CPU</div>
+        <div class="stat-sub">100% writes (42.8K rows) · 0 on R<br/>Stays below sustained ceiling</div>
       </div>
       <div class="col-3 rule-left">
-        <div class="eyebrow eyebrow-accent">Throughput Gain</div>
-        <div class="big-stat c-accent" style="font-size: 30px;">19.6× RPS</div>
-        <div class="stat-sub">6.0 → 117.8 RPS · 0.00% errors<br/>DB CPU 196.6% → 19.1%</div>
+        <div class="eyebrow eyebrow-red">vs. 1× e2-medium</div>
+        <div class="big-stat c-red" style="font-size: 30px;">~1.59 vCPU</div>
+        <div class="stat-sub">Aggregate peak DB demand exceeds<br/>1.0 vCPU single-VM sustained cap</div>
       </div>
       <div class="col-3 rule-left">
-        <div class="eyebrow">Amdahl's Law Lesson</div>
-        <p class="body-t" style="font-size: 12.6px; margin-top: 4px;">Fix stateful DB bottlenecks <em>before</em> adding Kubernetes pods. <code>jit = off</code> is now codified permanently in Terraform DB configs.</p>
+        <div class="eyebrow">Consistency Trade-off</div>
+        <p class="body-t" style="font-size: 12.4px; margin-top: 4px;">Async WAL lag stays ms-level (40 B–454 KB); writes, auth &amp; <code>UnitOfWork</code> tx stay pinned to primary while <code>readRouter</code> auto-fails over.</p>
       </div>
     </div>
   </div>
@@ -1074,20 +1074,20 @@
   <div class="s-head">
     <div>
       <div class="s-num">07 / Finding #2 — Multi-Layer Elasticity</div>
-      <h2 class="s-title">Fixed (1 Pod) vs. HPA (1–4 Pods) Under 240 Users</h2>
+      <h2 class="s-title">Fixed (1 API · 1 Web) vs. HPA + CA Under 500 Users</h2>
     </div>
-    <div class="s-meta">0–140s Clean Window · 0.00% Steady Errors</div>
+    <div class="s-meta">6m Full Run · 0.0002% Errors · Excl. Sys Node bp6l · ADR-004</div>
   </div>
 
   <div class="s-body" style="gap: 10px; padding-top: 12px; padding-bottom: 10px;">
     <div class="chart-box" style="padding: 4px;">
-      <img src="charts/chart2_fixed_vs_hpa.png" alt="Fixed vs HPA Comparison" style="max-height: 204px;" />
+      <img src="charts/chart2_fixed_vs_hpa.png" alt="Fixed vs HPA+CA Comparison under 500 Users" style="max-height: 206px;" />
     </div>
     <div class="chart-box" style="padding: 4px;">
-      <img src="charts/chart3_scaling_timeline.png" alt="Live Scaling Timeline 0-140s" style="max-height: 254px;" />
+      <img src="charts/chart3_scaling_timeline.png" alt="Live 0-360s Scaling Timeline" style="max-height: 252px;" />
     </div>
-    <div class="takeaway" style="padding: 8px 14px; font-size: 12.4px;">
-      <strong>Multi-Layer Elasticity → Next Bottleneck Solved:</strong> HPA scaled <code>sem-api</code> to <strong>4 pods</strong> (per-pod CPU <strong>-62%</strong>: 272% → 104%) &amp; CA expanded nodes <strong>3 → 4</strong>, achieving <strong>690.5 peak RPS</strong> &amp; <strong>+46% write ops</strong>. Observing <code>sem-db</code> hit <strong>68–89% CPU</strong> (1.28 vCPU burst) directly motivated our live <code>3× e2-small</code> read-replica rollout.
+    <div class="takeaway takeaway-green" style="padding: 8px 14px; font-size: 12.3px;">
+      <strong>Two-Layer Elasticity Validated:</strong> HPA scaled <code>sem-api</code> <strong>1→4</strong> &amp; <code>sem-web</code> <strong>1→3</strong> while CA added a 4th app node (<code>svxc</code>; system node <code>bp6l</code> excluded), boosting avg RPS <strong>+34.9%</strong> (<strong>+54.3%</strong> steady-state: <code>883→1,362 RPS</code>), cutting median latency <strong>7.7×</strong> (<code>54→7 ms</code>) &amp; p95 <strong>7.0×</strong> (<code>700→100 ms</code>), and eliminating single-node saturation (<code>151%→98%</code> max).
     </div>
   </div>
 
@@ -1110,9 +1110,9 @@
   <div class="s-body" style="justify-content: space-between; gap: 12px;">
     <!-- Compact Modeling Assumptions Bar -->
     <div style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--rule); padding: 7px 12px; display: flex; justify-content: space-between;">
-      <span><strong>Behavior:</strong> 40 API req/DAU/day (87% R / 13% W)</span>
+      <span><strong>Behavior:</strong> 40 API req/DAU/day (88.7% R / 11.3% W)</span>
       <span><strong>Peak:</strong> 4.5× evening/weekend burst</span>
-      <span><strong>API Cap:</strong> ~130 RPS/pod @ 70% HPA</span>
+      <span><strong>API Cap:</strong> ~165 API RPS/pod @ 70% HPA</span>
       <span><strong>Media:</strong> 1.5 MB/DAU/day GCS egress</span>
     </div>
 

@@ -21,6 +21,18 @@ This directory contains verified, non-corrupted load test datasets collected on 
   - Resulting traffic split: ~47–48% `sem-web` (UI/assets/docs), ~52–53% `sem-api` (read-heavy + write endpoints).
 - **Unthrottled Load Generator:** `e2-standard-4` (4 vCPUs, 4 Locust `FastHttpUser` worker processes) peaked at `51.62%` CPU (`exp-a-fixed-500u`) and `56.43%` CPU (`exp-b-hpa-500u`).
 
+## Reporting Notes (System Node Exclusion & Read-Replica Justification)
+
+- **Dedicated GKE System Node Excluded (`gke-sem-gke-sem-pool-b84456f7-bp6l`):** This node hosted 19 cluster-system pods (`kube-dns`, `kube-state-metrics`, `metrics-server`, DaemonSets, etc.) consuming `736m / 940m` (78%) allocatable CPU, leaving only `204m` free (< `250m` `sem-api` request). Zero `sem` pods were ever scheduled on `bp6l` (it stayed flat at `18–20%` CPU). Accordingly, charts and application-tier node metrics exclude `bp6l` as a dedicated GKE system node:
+  - `exp-a-fixed-500u`: **2 fixed app-tier nodes** (`3g7p` peak `29.6%`, `g7cd` saturated at **`151.1%`** peak CPU).
+  - `exp-b-hpa-500u`: **3 → 4 elastic app-tier nodes** (`3g7p` `74.9%`, `g7cd` `75.2%`, `r2qd` `98.2%`, `svxc` `95.0%` — zero node saturation).
+- **Steady-State Comparison (`t = 180s–345s`, post-scaling):**
+  - `exp-a-fixed-500u`: `883.1 RPS`, `p50 = 35.6 ms`, `p95 = 443.6 ms`, `p99 = 846.3 ms`.
+  - `exp-b-hpa-500u`: `1,362.4 RPS` (**+54.3%**), `p50 = 6.7 ms` (**5.3× faster**), `p95 = 38.4 ms` (**11.6× faster**), `p99 = 146.4 ms` (**5.8× faster**).
+- **Why `3× e2-small` (1W + 2R) Outperforms `1× e2-medium`:**
+  - During `exp-b-hpa-500u`, aggregate peak DB CPU reached **~1.59 vCPU** (`sem-db` `70.9%` ≈ 0.35 vCPU, `replica-1` `119.4%` ≈ 0.60 vCPU, `replica-2` `128.7%` ≈ 0.64 vCPU) — exceeding a single `e2-medium`'s **1.0 vCPU sustained limit**.
+  - `3× e2-small` delivers **+50% sustained CPU & RAM** (1.5 vCPU, 6 GiB), **3× burst** (6.0 vCPU), **88.68% transaction / 97.23% scan offload** (50/50 balanced across replicas), complete primary write isolation (`sem-db ≤ 70.9%` CPU, 0 replica writes), online horizontal read scaling, and hot-standby availability at roughly half the cost of `3× e2-medium`.
+
 ## Files Inside Each Run Directory
 
 | File | Description |

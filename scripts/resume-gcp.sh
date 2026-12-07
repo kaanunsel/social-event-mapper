@@ -26,9 +26,19 @@ terraform -chdir="${TF_DIR}" init -input=false
 terraform -chdir="${TF_DIR}" apply -auto-approve \
   -target=google_compute_router_nat.nat \
   -target=google_compute_global_address.gateway_ip \
+  -target=google_compute_instance_template.locust_runner \
   -target=google_container_cluster.primary \
   -target=google_container_node_pool.primary_nodes \
   -target=google_service_account_iam_member.workload_identity
+
+LOCUST_INSTANCE_TEMPLATE="$(terraform -chdir="${TF_DIR}" output -raw locust_instance_template)"
+RESULTS_BUCKET="$(terraform -chdir="${TF_DIR}" output -raw test_results_bucket)"
+
+echo "==> Syncing load-test scripts to gs://${RESULTS_BUCKET}/scripts/..."
+gcloud storage cp \
+  "${REPO_ROOT}/load-tests/locustfile.py" \
+  "${REPO_ROOT}/load-tests/runner-entrypoint.sh" \
+  "gs://${RESULTS_BUCKET}/scripts/" --quiet
 
 echo "==> Connecting to GKE cluster ${CLUSTER}..."
 gcloud container clusters get-credentials "${CLUSTER}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
@@ -61,6 +71,8 @@ kubectl apply -f "${K8S_DIR}/web-deployment.yaml"
 kubectl apply -f "${K8S_DIR}/grafana-dashboards.yaml"
 kubectl apply -f "${K8S_DIR}/grafana.yaml"
 kubectl apply -f "${K8S_DIR}/test-controller.yaml"
+kubectl -n sem set env deployment/sem-test-controller \
+  "LOCUST_INSTANCE_TEMPLATE=${LOCUST_INSTANCE_TEMPLATE}"
 kubectl apply -f "${K8S_DIR}/gateway.yaml"
 
 echo "==> Waiting for rollouts..."

@@ -8,7 +8,6 @@ SCHEDULER_REGION="europe-west1"
 CLUSTER="sem-gke"
 ROUTER="sem-router"
 NAT="sem-nat"
-GATEWAY_IP="sem-gateway-ip"
 DB_PRIMARY_VM="sem-db"
 DB_REPLICA_VMS=("sem-db-replica-1" "sem-db-replica-2")
 
@@ -21,7 +20,7 @@ if gcloud container clusters describe "${CLUSTER}" --zone="${ZONE}" --project="$
   gcloud container clusters get-credentials "${CLUSTER}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
 
   echo "==> Deleting GKE Gateway sem-gateway to cleanly release Global Load Balancer..."
-  kubectl -n sem delete gateway sem-gateway --ignore-not-found --wait=true || true
+  kubectl -n sem delete gateway sem-gateway --ignore-not-found --wait=true --timeout=15m
 
   echo "==> Deleting GKE cluster ${CLUSTER} (stops GKE cluster management fee)..."
   gcloud container clusters delete "${CLUSTER}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
@@ -47,4 +46,4 @@ for vm in "${DB_REPLICA_VMS[@]}" "${DB_PRIMARY_VM}"; do
   fi
 done
 
-echo "==> Done! GKE cluster and Cloud NAT deleted; PostGIS primary and read replica VMs stopped. Global static IP (${GATEWAY_IP}), persistent disks, SSL cert, Secret Manager secrets, and GCS buckets are preserved."
+echo "==> Done! GKE Gateway and its public IP, GKE cluster, and Cloud NAT deleted. PostGIS VMs stopped with their persistent disks."

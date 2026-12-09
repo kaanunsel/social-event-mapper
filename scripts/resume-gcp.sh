@@ -10,7 +10,7 @@ PROJECT_ID="project-72f15835-9e20-4691-877"
 ZONE="europe-north2-a"
 SCHEDULER_REGION="europe-west1"
 CLUSTER="sem-gke"
-GATEWAY_IP_NAME="sem-gateway-ip"
+GATEWAY_NAME="sem-gateway"
 DB_PRIMARY_VM="sem-db"
 DB_REPLICA_VMS=("sem-db-replica-1" "sem-db-replica-2")
 
@@ -27,11 +27,11 @@ for vm in "${DB_PRIMARY_VM}" "${DB_REPLICA_VMS[@]}"; do
   fi
 done
 
-echo "==> Recreating Cloud NAT and GKE cluster via Terraform (preserving Global Static IP ${GATEWAY_IP_NAME})..."
+echo "==> Recreating Cloud NAT and GKE cluster via Terraform..."
 terraform -chdir="${TF_DIR}" init -input=false
 terraform -chdir="${TF_DIR}" apply -auto-approve \
   -target=google_compute_router_nat.nat \
-  -target=google_compute_global_address.gateway_ip \
+  -target=google_compute_managed_ssl_certificate.gateway_cert \
   -target=google_compute_instance_template.locust_runner \
   -target=google_container_cluster.primary \
   -target=google_container_node_pool.primary_nodes \
@@ -81,6 +81,17 @@ kubectl apply -f "${K8S_DIR}/test-controller.yaml"
 kubectl -n sem set env deployment/sem-test-controller \
   "LOCUST_INSTANCE_TEMPLATE=${LOCUST_INSTANCE_TEMPLATE}"
 kubectl apply -f "${K8S_DIR}/gateway.yaml"
+kubectl apply -f "${K8S_DIR}/portal-routes.yaml"
+
+echo "==> Waiting for the Gateway's public IPv4 address..."
+kubectl -n sem wait "gateway/${GATEWAY_NAME}" --for='jsonpath={.status.addresses[*].value}' --timeout=15m
+GATEWAY_IP="$(kubectl -n sem get "gateway/${GATEWAY_NAME}" -o 'jsonpath={.status.addresses[0].value}')"
+if [[ ! "${GATEWAY_IP}" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]; then
+  echo "Could not read a public IPv4 address for ${GATEWAY_NAME}." >&2
+  exit 1
+fi
+printf '\nCloudflare A records (DNS only):\n  socialeventmapper.com -> %s\n  portal.socialeventmapper.com -> %s\n\n' \
+  "${GATEWAY_IP}" "${GATEWAY_IP}"
 
 echo "==> Waiting for rollouts..."
 kubectl -n sem rollout status deployment/sem-otel-collector --timeout=300s
@@ -89,21 +100,11 @@ kubectl -n sem rollout status deployment/sem-web --timeout=300s
 kubectl -n sem rollout status deployment/sem-test-controller --timeout=300s
 kubectl -n sem rollout status deployment/sem-grafana --timeout=300s
 
-kubectl apply -f "${K8S_DIR}/portal-routes.yaml"
-
 echo "==> Resuming Cloud Scheduler jobs..."
 gcloud scheduler jobs resume sem-event-lifecycle --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
 gcloud scheduler jobs resume sem-notification-cleanup --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
 
-GATEWAY_IP="$(gcloud compute addresses describe "${GATEWAY_IP_NAME}" --global --project="${PROJECT_ID}" --format='value(address)')"
-
 echo ""
 echo "==> System resumed! Current pods:"
 kubectl -n sem get pods
-echo ""
-echo "=================================================================="
-echo "  GATEWAY IP (${GATEWAY_IP_NAME}): ${GATEWAY_IP}"
-echo "  DNS A records:"
-echo "    - socialeventmapper.com"
-echo "    - portal.socialeventmapper.com"
-echo "=================================================================="
+printf '\nGateway public IPv4: %s\n' "${GATEWAY_IP}"

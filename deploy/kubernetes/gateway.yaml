@@ -5,9 +5,6 @@ metadata:
   namespace: sem
 spec:
   gatewayClassName: gke-l7-global-external-managed
-  addresses:
-    - type: NamedAddress
-      value: sem-gateway-ip
   listeners:
     - name: https
       protocol: HTTPS

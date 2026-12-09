@@ -52,10 +52,6 @@ output "gke_cluster_name" {
   value = google_container_cluster.primary.name
 }
 
-output "gateway_ip" {
-  value = google_compute_global_address.gateway_ip.address
-}
-
 output "gateway_ssl_cert_name" {
   value = google_compute_managed_ssl_certificate.gateway_cert.name
 }

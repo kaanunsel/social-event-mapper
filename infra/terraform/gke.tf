@@ -94,12 +94,7 @@ resource "google_service_account_iam_member" "workload_identity" {
   depends_on = [google_container_cluster.primary]
 }
 
-# Global static IP and managed SSL certificate for GKE Gateway
-resource "google_compute_global_address" "gateway_ip" {
-  name       = "sem-gateway-ip"
-  depends_on = [google_project_service.apis]
-}
-
+# Managed SSL certificate for the GKE Gateway
 resource "google_compute_managed_ssl_certificate" "gateway_cert" {
   name = "sem-gateway-cert-v2"
 

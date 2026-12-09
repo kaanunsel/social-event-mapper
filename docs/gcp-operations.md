@@ -17,7 +17,7 @@ Before the first portal release on an existing cluster, apply `deploy/kubernetes
 
 ## Pausing and Resuming Before Demo (Zero Data Loss)
 
-PostGIS data lives on the `sem-db` (primary) and `sem-db-replica-1` / `sem-db-replica-2` (streaming read replicas) persistent disks, and Grafana dashboards are provisioned from `deploy/kubernetes/grafana-dashboards.yaml`. Pausing stops compute billing for the DB VMs, Cloud NAT, and GKE cluster without deleting database disks or the global static IP.
+PostGIS data lives on the `sem-db` (primary) and `sem-db-replica-1` / `sem-db-replica-2` (streaming read replicas) persistent disks, and Grafana dashboards are provisioned from `deploy/kubernetes/grafana-dashboards.yaml`. Pausing releases the Gateway's public IPv4 address and retains the database disks.
 
 ### Pause all compute
 ```bash
@@ -25,7 +25,7 @@ PostGIS data lives on the `sem-db` (primary) and `sem-db-replica-1` / `sem-db-re
 ```
 This script:
 1. Pauses Cloud Scheduler jobs (`sem-event-lifecycle`, `sem-notification-cleanup`).
-2. Deletes the GKE Gateway and GKE cluster (`sem-gke`) to stop cluster management and node fees.
+2. Deletes the GKE Gateway, which releases its ephemeral public IPv4 address, and then deletes the GKE cluster (`sem-gke`).
 3. Deletes Cloud NAT (`sem-nat`).
 4. Stops `sem-db-replica-1`, `sem-db-replica-2`, and then `sem-db` (preserving boot/data disks).
 
@@ -35,9 +35,11 @@ This script:
 ```
 This script:
 1. Starts `sem-db` (primary) first, followed by `sem-db-replica-1` and `sem-db-replica-2`.
-2. Recreates Cloud NAT and the GKE cluster via Terraform (preserving `sem-gateway-ip`).
-3. Applies Kubernetes ConfigMap, Secret Manager-backed secrets, workloads, and Gateway, and waits for rollouts.
+2. Recreates Cloud NAT and the GKE cluster via Terraform.
+3. Applies Kubernetes configuration, secrets, workloads, and the Gateway. The script waits for GKE to assign an ephemeral public IPv4 address and prints it before waiting for workload rollouts.
 4. Resumes Cloud Scheduler jobs.
+
+After each resume, use the printed IP for the Cloudflare A records for `socialeventmapper.com` and `portal.socialeventmapper.com`. Use **DNS only** so the Google-managed certificate can validate the domains against the load balancer.
 
 ### Verifying PostgreSQL Read Replicas
 On the primary VM (`sem-db`, `10.10.0.10`):

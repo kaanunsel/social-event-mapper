@@ -6,10 +6,10 @@ Open [SEM Portal](https://portal.socialeventmapper.com) and sign in as `operator
 
 | View | Data and refresh |
 | --- | --- |
-| Metrics | Grafana charts for pod CPU and memory, HTTPS load balancer traffic, and database VM CPU. Refreshes every 30 seconds. |
-| Logs | Cloud Logging entries from containers in the `sem` namespace of `sem-gke`. Opens on the last hour and refreshes every 30 seconds. |
-| GCP Resources | Node names and readiness, assigned pod counts across all namespaces, unassigned pods, zonal SEM VM states, and the Cloud Run worker deployment condition. Reads the APIs every 30 seconds. |
-| Test Controller | Existing smoke, baseline, and stress runs, stop controls, reports, and artifact downloads. |
+| Metrics | Grafana charts for pod CPU and memory, HTTPS load balancer traffic, and database VM CPU. Opens on the last hour and refreshes every 30 seconds. |
+| Logs | Opens with API logs from the last hour. Switch sources above the dashboard and enter text in the search box to filter the selected source. An empty search clears the filter. Logs refresh every 30 seconds. |
+| GCP Resources | Node names and readiness, assigned and unassigned pods in the `sem` namespace, zonal SEM VM states, and the Cloud Run worker deployment condition. Reads the APIs every 3 seconds. |
+| Test Controller | Select Smoke, Baseline, or Stress beside Start Run. The view also lists runs, stop controls, reports, and artifact downloads. |
 
 Grafana runs behind the portal at `/grafana/`. The portal authenticates its requests to Grafana with a Google-signed ID token for its workload identity. Grafana checks the issuer, audience, and controller service account email and grants a Viewer session.
 

@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"net/http/httputil"
 	"net/url"
+	"strconv"
+	"strings"
 
 	"golang.org/x/oauth2"
 	"google.golang.org/api/idtoken"
@@ -29,6 +31,8 @@ type portalPage struct {
 	Title   string
 	Frame   string
 	Filters []portalFilter
+	Source  string
+	Search  string
 }
 
 type logSource struct {
@@ -38,8 +42,8 @@ type logSource struct {
 }
 
 var logSources = []logSource{
-	{Key: "app", Label: "Application", Frame: "/grafana/d/sem-logs/logs?kiosk&theme=dark"},
 	{Key: "api", Label: "API", Frame: "/grafana/d/sem-logs-api/api-logs?kiosk&theme=dark"},
+	{Key: "app", Label: "Application", Frame: "/grafana/d/sem-logs/logs?kiosk&theme=dark"},
 	{Key: "db", Label: "Database", Frame: "/grafana/d/sem-logs-db/database-logs?kiosk&theme=dark"},
 	{Key: "lb", Label: "Load Balancer", Frame: "/grafana/d/sem-logs-lb/load-balancer-logs?kiosk&theme=dark"},
 	{Key: "worker", Label: "Cloud Run Worker", Frame: "/grafana/d/sem-logs-worker/worker-logs?kiosk&theme=dark"},
@@ -91,10 +95,16 @@ func (s *Server) registerPages(mux *http.ServeMux) {
 
 	mux.HandleFunc("GET /logs", s.withAuth(func(w http.ResponseWriter, r *http.Request) {
 		selected := resolveLogSource(r.URL.Query().Get("source"))
+		search := strings.TrimSpace(r.URL.Query().Get("q"))
+		frame := selected.Frame
+		if search != "" {
+			// A quoted global restriction matches text without changing the dashboard's source filter.
+			frame += "&" + url.Values{"var-logSearch": {strconv.Quote(search)}}.Encode()
+		}
 		filters := make([]portalFilter, 0, len(logSources))
 		for _, src := range logSources {
 			href := "/logs"
-			if src.Key != "app" {
+			if src.Key != logSources[0].Key {
 				href = "/logs?source=" + src.Key
 			}
 			filters = append(filters, portalFilter{
@@ -105,8 +115,10 @@ func (s *Server) registerPages(mux *http.ServeMux) {
 		}
 		s.renderPortalPage(w, portalPage{
 			Title:   "Logs",
-			Frame:   selected.Frame,
+			Frame:   frame,
 			Filters: filters,
+			Source:  selected.Key,
+			Search:  search,
 		})
 	}))
 }

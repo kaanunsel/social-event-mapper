@@ -27,8 +27,12 @@ data:
       "title": "Metrics",
       "uid": "sem-overview",
       "schemaVersion": 39,
-      "version": 2,
+      "version": 3,
       "refresh": "30s",
+      "time": {
+        "from": "now-1h",
+        "to": "now"
+      },
       "panels": [
         {
           "id": 1,
@@ -193,11 +197,22 @@ data:
       "title": "Logs",
       "uid": "sem-logs",
       "schemaVersion": 39,
-      "version": 1,
+      "version": 2,
       "refresh": "30s",
       "time": {
         "from": "now-1h",
         "to": "now"
+      },
+      "templating": {
+        "list": [
+          {
+            "name": "logSearch",
+            "type": "textbox",
+            "hide": 2,
+            "query": "logName:*",
+            "current": { "text": "logName:*", "value": "logName:*" }
+          }
+        ]
       },
       "panels": [
         {
@@ -223,7 +238,7 @@ data:
             {
               "refId": "A",
               "projectId": "project-72f15835-9e20-4691-877",
-              "queryText": "resource.type=\"k8s_container\" AND resource.labels.cluster_name=\"sem-gke\" AND resource.labels.namespace_name=\"sem\""
+              "queryText": "(resource.type=\"k8s_container\" AND resource.labels.cluster_name=\"sem-gke\" AND resource.labels.namespace_name=\"sem\") AND ${logSearch:raw}"
             }
           ]
         }
@@ -234,11 +249,22 @@ data:
       "title": "API Logs",
       "uid": "sem-logs-api",
       "schemaVersion": 39,
-      "version": 1,
+      "version": 2,
       "refresh": "30s",
       "time": {
-        "from": "now-6h",
+        "from": "now-1h",
         "to": "now"
+      },
+      "templating": {
+        "list": [
+          {
+            "name": "logSearch",
+            "type": "textbox",
+            "hide": 2,
+            "query": "logName:*",
+            "current": { "text": "logName:*", "value": "logName:*" }
+          }
+        ]
       },
       "panels": [
         {
@@ -264,7 +290,7 @@ data:
             {
               "refId": "A",
               "projectId": "project-72f15835-9e20-4691-877",
-              "queryText": "(resource.type=\"k8s_container\" AND resource.labels.cluster_name=\"sem-gke\" AND resource.labels.namespace_name=\"sem\" AND resource.labels.container_name=\"api\") OR logName=\"projects/project-72f15835-9e20-4691-877/logs/sem-api-otel\""
+              "queryText": "((resource.type=\"k8s_container\" AND resource.labels.cluster_name=\"sem-gke\" AND resource.labels.namespace_name=\"sem\" AND resource.labels.container_name=\"api\") OR logName=\"projects/project-72f15835-9e20-4691-877/logs/sem-api-otel\") AND ${logSearch:raw}"
             }
           ]
         }
@@ -275,11 +301,22 @@ data:
       "title": "Database Logs",
       "uid": "sem-logs-db",
       "schemaVersion": 39,
-      "version": 1,
+      "version": 2,
       "refresh": "30s",
       "time": {
-        "from": "now-6h",
+        "from": "now-1h",
         "to": "now"
+      },
+      "templating": {
+        "list": [
+          {
+            "name": "logSearch",
+            "type": "textbox",
+            "hide": 2,
+            "query": "logName:*",
+            "current": { "text": "logName:*", "value": "logName:*" }
+          }
+        ]
       },
       "panels": [
         {
@@ -305,7 +342,7 @@ data:
             {
               "refId": "A",
               "projectId": "project-72f15835-9e20-4691-877",
-              "queryText": "logName=\"projects/project-72f15835-9e20-4691-877/logs/postgresql_log\""
+              "queryText": "(logName=\"projects/project-72f15835-9e20-4691-877/logs/postgresql_log\") AND ${logSearch:raw}"
             }
           ]
         }
@@ -316,11 +353,22 @@ data:
       "title": "Load Balancer Logs",
       "uid": "sem-logs-lb",
       "schemaVersion": 39,
-      "version": 1,
+      "version": 2,
       "refresh": "30s",
       "time": {
         "from": "now-1h",
         "to": "now"
+      },
+      "templating": {
+        "list": [
+          {
+            "name": "logSearch",
+            "type": "textbox",
+            "hide": 2,
+            "query": "logName:*",
+            "current": { "text": "logName:*", "value": "logName:*" }
+          }
+        ]
       },
       "panels": [
         {
@@ -346,7 +394,7 @@ data:
             {
               "refId": "A",
               "projectId": "project-72f15835-9e20-4691-877",
-              "queryText": "resource.type=\"http_load_balancer\""
+              "queryText": "(resource.type=\"http_load_balancer\") AND ${logSearch:raw}"
             }
           ]
         }
@@ -357,11 +405,22 @@ data:
       "title": "Cloud Run Worker Logs",
       "uid": "sem-logs-worker",
       "schemaVersion": 39,
-      "version": 1,
+      "version": 2,
       "refresh": "30s",
       "time": {
         "from": "now-1h",
         "to": "now"
+      },
+      "templating": {
+        "list": [
+          {
+            "name": "logSearch",
+            "type": "textbox",
+            "hide": 2,
+            "query": "logName:*",
+            "current": { "text": "logName:*", "value": "logName:*" }
+          }
+        ]
       },
       "panels": [
         {
@@ -387,7 +446,7 @@ data:
             {
               "refId": "A",
               "projectId": "project-72f15835-9e20-4691-877",
-              "queryText": "resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"sem-worker\""
+              "queryText": "(resource.type=\"cloud_run_revision\" AND resource.labels.service_name=\"sem-worker\") AND ${logSearch:raw}"
             }
           ]
         }

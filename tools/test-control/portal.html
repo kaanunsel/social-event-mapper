@@ -86,6 +86,26 @@
       border-color: #75b4ff;
       box-shadow: none;
     }
+    .log-search {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #111a2b;
+      border-bottom: 1px solid #2b3850;
+    }
+    .log-search input, .log-search button {
+      min-height: 34px;
+      padding: 5px 12px;
+      border: 1px solid #4b658d;
+      border-radius: 6px;
+      background: #162238;
+      color: #e5edf9;
+      font: inherit;
+    }
+    .log-search input { flex: 1; min-width: 0; max-width: 32rem; }
+    .log-search input::placeholder { color: #8ea2be; }
+    .log-search button { cursor: pointer; }
+    .log-search button:hover, .log-search button:focus-visible { background: #203657; }
     iframe { display: block; width: 100%; flex: 1; border: 0; color-scheme: dark; }
     @media (max-width: 700px) {
       body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
@@ -119,6 +139,11 @@
           <a class="filter-chip{{if .Active}} active{{end}}" href="{{.Href}}" {{if .Active}}aria-current="true"{{end}}>{{.Label}}</a>
         {{end}}
       </div>
+      <form class="log-search" action="/logs" method="get" role="search">
+        <input type="hidden" name="source" value="{{.Source}}">
+        <input type="search" name="q" value="{{.Search}}" aria-label="Search selected logs" placeholder="Search selected logs">
+        <button type="submit">Search</button>
+      </form>
     {{end}}
     <iframe src="{{.Frame}}" title="{{.Title}}"></iframe>
   </main>

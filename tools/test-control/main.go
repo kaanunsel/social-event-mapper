@@ -170,6 +170,7 @@ func (s *Server) handleUI(w http.ResponseWriter, r *http.Request) {
 	_ = uiTemplate.Execute(w, map[string]any{
 		"TargetHost":  s.targetHost,
 		"InitialRuns": template.JS(runsJSON),
+		"Profiles":    []Profile{profiles["smoke"], profiles["baseline"], profiles["stress"]},
 	})
 }
 

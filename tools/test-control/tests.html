@@ -52,11 +52,17 @@
     .card-title { font-size: 1rem; font-weight: 600; margin: 0 0 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
     .row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
 
-    select, button {
+    button, .profile-option span {
       font: inherit; font-size: 0.875rem; border-radius: 8px;
       border: 1px solid var(--border); padding: 0.5rem 0.85rem;
     }
-    select { background: var(--surface-2); color: var(--text); }
+    .profile-options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .profile-option { position: relative; }
+    .profile-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .profile-option span { display: block; background: var(--surface-2); cursor: pointer; }
+    .profile-option:hover span { background: #2d3b4f; }
+    .profile-option input:checked + span { background: #203657; border-color: #75b4ff; color: #a8d0ff; }
+    .profile-option input:focus-visible + span { outline: 2px solid #93c5fd; outline-offset: 2px; }
     button { background: var(--surface-2); color: var(--text); cursor: pointer; font-weight: 500; transition: 0.15s; }
     button:hover:not(:disabled) { background: #2d3b4f; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -138,12 +144,14 @@
     <div class="card">
       <div class="card-title">Start New Load Test</div>
       <form id="startForm" class="row">
-        <label for="profileSelect" class="muted">Profile:</label>
-        <select id="profileSelect" name="profile">
-          <option value="smoke">smoke (10 users, 2/s, 1m)</option>
-          <option value="baseline">baseline (50 users, 5/s, 5m)</option>
-          <option value="stress">stress (150 users, 15/s, 8m)</option>
-        </select>
+        <div class="profile-options" role="radiogroup" aria-label="Load test profile">
+          {{range .Profiles}}
+            <label class="profile-option">
+              <input type="radio" name="profile" value="{{.Name}}" {{if eq .Name "smoke"}}checked{{end}}>
+              <span>{{.Name}} ({{.Users}} users, {{.SpawnRate}}/s, {{.Duration}})</span>
+            </label>
+          {{end}}
+        </div>
         <button id="startBtn" class="btn-primary" type="submit">Start Run</button>
       </form>
       <div id="formAlert" class="alert"></div>
@@ -380,7 +388,7 @@
 
     document.getElementById('startForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const profile = document.getElementById('profileSelect').value;
+      const profile = new FormData(e.currentTarget).get('profile');
       const btn = document.getElementById('startBtn');
       btn.disabled = true;
       try {

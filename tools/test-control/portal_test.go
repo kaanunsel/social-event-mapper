@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"html"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -89,14 +90,16 @@ func TestPortalNavigation(t *testing.T) {
 	mux := http.NewServeMux()
 	s.registerPages(mux)
 	for path, frame := range map[string]string{
-		"/":                  "/grafana/d/sem-overview/metrics?kiosk&amp;theme=dark",
-		"/logs":              "/grafana/d/sem-logs/logs?kiosk&amp;theme=dark",
-		"/logs?source=api":   "/grafana/d/sem-logs-api/api-logs?kiosk&amp;theme=dark",
-		"/logs?source=db":    "/grafana/d/sem-logs-db/database-logs?kiosk&amp;theme=dark",
-		"/logs?source=lb":    "/grafana/d/sem-logs-lb/load-balancer-logs?kiosk&amp;theme=dark",
-		"/logs?source=worker":"/grafana/d/sem-logs-worker/worker-logs?kiosk&amp;theme=dark",
-		"/resources":         "/views/resources",
-		"/tests":             "/views/tests",
+		"/":                    "/grafana/d/sem-overview/metrics?kiosk&amp;theme=dark",
+		"/logs":                "/grafana/d/sem-logs-api/api-logs?kiosk&amp;theme=dark",
+		"/logs?source=unknown": "/grafana/d/sem-logs-api/api-logs?kiosk&amp;theme=dark",
+		"/logs?source=api":     "/grafana/d/sem-logs-api/api-logs?kiosk&amp;theme=dark",
+		"/logs?source=app":     "/grafana/d/sem-logs/logs?kiosk&amp;theme=dark",
+		"/logs?source=db":      "/grafana/d/sem-logs-db/database-logs?kiosk&amp;theme=dark",
+		"/logs?source=lb":      "/grafana/d/sem-logs-lb/load-balancer-logs?kiosk&amp;theme=dark",
+		"/logs?source=worker":  "/grafana/d/sem-logs-worker/worker-logs?kiosk&amp;theme=dark",
+		"/resources":           "/views/resources",
+		"/tests":               "/views/tests",
 	} {
 		r := httptest.NewRequest("GET", path, nil)
 		r.SetBasicAuth("operator", "test")
@@ -105,6 +108,35 @@ func TestPortalNavigation(t *testing.T) {
 		if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), `src="`+frame+`"`) || strings.Count(w.Body.String(), `aria-current="page"`) != 1 {
 			t.Errorf("invalid portal page %s", path)
 		}
+	}
+}
+
+func TestPortalLogSearch(t *testing.T) {
+	s := Server{password: "test"}
+	mux := http.NewServeMux()
+	s.registerPages(mux)
+	search := url.Values{"source": {"app"}, "q": {`error "timeout" + retry&`}}
+	r := httptest.NewRequest("GET", "/logs?"+search.Encode(), nil)
+	r.SetBasicAuth("operator", "test")
+	w := httptest.NewRecorder()
+	mux.ServeHTTP(w, r)
+	if w.Code != http.StatusOK {
+		t.Fatalf("unexpected log page status: %d", w.Code)
+	}
+	body := w.Body.String()
+	for _, expected := range []string{
+		`name="source" value="app"`,
+		`name="q" value="error &#34;timeout&#34; &#43; retry&amp;"`,
+		`href="/logs" >API</a>`,
+		`href="/logs?source=app" aria-current="true">Application</a>`,
+	} {
+		if !strings.Contains(body, expected) {
+			t.Errorf("log page missing %q", expected)
+		}
+	}
+	frame := `/grafana/d/sem-logs/logs?kiosk&theme=dark&var-logSearch=%22error+%5C%22timeout%5C%22+%2B+retry%26%22`
+	if !strings.Contains(html.UnescapeString(body), `src="`+frame+`"`) {
+		t.Error("log dashboard did not receive the quoted search term")
 	}
 }
 

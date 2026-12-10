@@ -21,6 +21,7 @@ Scaling a read-heavy spatial application\\on Google Cloud%
 \smallskip
 Mehmet Kaan \"Unsel \quad 2022400123 \quad Bo\u{g}azi\c{c}i University\par
 GitHub repository: \url{https://github.com/kaanunsel/social-event-mapper}\par
+Demo video: \url{https://youtu.be/xdX5GwJXhr8?si=yvCaxr924BuGQAqT}\par
 \section{Architecture and request flow}
 Social Event Mapper has two very different database workloads. A visitor browsing a map can trigger several searches as the map moves. Joining an event is less frequent, but two users trying to take the last place must see a consistent result. The design gives searches their own database capacity and lets the web and application tiers grow independently during a traffic peak.
 

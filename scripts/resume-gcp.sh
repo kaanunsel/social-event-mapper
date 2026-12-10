@@ -7,20 +7,21 @@ TF_DIR="${REPO_ROOT}/infra/terraform"
 K8S_DIR="${REPO_ROOT}/deploy/kubernetes"
 
 PROJECT_ID="project-72f15835-9e20-4691-877"
+REGION="europe-north2"
 ZONE="europe-north2-a"
 SCHEDULER_REGION="europe-west1"
 CLUSTER="sem-gke"
 GATEWAY_NAME="sem-gateway"
+ROUTER="sem-router"
+NAT="sem-nat"
 DB_PRIMARY_VM="sem-db"
 DB_REPLICA_VMS=("sem-db-replica-1" "sem-db-replica-2")
 
 # Start primary first so streaming standbys can reconnect immediately on boot
 for vm in "${DB_PRIMARY_VM}" "${DB_REPLICA_VMS[@]}"; do
   echo "==> Starting PostGIS VM ${vm}..."
-  VM_STATUS="$(gcloud compute instances describe "${vm}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)' 2>/dev/null || true)"
-  if [[ -z "${VM_STATUS}" ]]; then
-    echo "==> PostGIS VM ${vm} not found, skipping."
-  elif [[ "${VM_STATUS}" != "RUNNING" ]]; then
+  VM_STATUS="$(gcloud compute instances describe "${vm}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)')"
+  if [[ "${VM_STATUS}" != "RUNNING" ]]; then
     gcloud compute instances start "${vm}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
   else
     echo "==> PostGIS VM ${vm} is already RUNNING."
@@ -101,8 +102,25 @@ kubectl -n sem rollout status deployment/sem-test-controller --timeout=300s
 kubectl -n sem rollout status deployment/sem-grafana --timeout=300s
 
 echo "==> Resuming Cloud Scheduler jobs..."
-gcloud scheduler jobs resume sem-event-lifecycle --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
-gcloud scheduler jobs resume sem-notification-cleanup --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
+for job in sem-event-lifecycle sem-notification-cleanup; do
+  JOB_STATE="$(gcloud scheduler jobs describe "${job}" --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --format='value(state)')"
+  case "${JOB_STATE}" in
+    PAUSED) gcloud scheduler jobs resume "${job}" --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet ;;
+    ENABLED) ;;
+    *) echo "Cloud Scheduler job ${job} is ${JOB_STATE:-unavailable}." >&2; exit 1 ;;
+  esac
+done
+
+echo "==> Verifying prerequisites for releases..."
+gcloud compute routers nats describe "${NAT}" --router="${ROUTER}" --region="${REGION}" --project="${PROJECT_ID}" >/dev/null
+gcloud run services describe sem-worker --region="${REGION}" --project="${PROJECT_ID}" >/dev/null
+for vm in "${DB_PRIMARY_VM}" "${DB_REPLICA_VMS[@]}"; do
+  if [[ "$(gcloud compute instances describe "${vm}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)')" != RUNNING ]]; then
+    echo "PostGIS VM ${vm} is not RUNNING." >&2
+    exit 1
+  fi
+done
+kubectl -n sem create configmap sem-release-ready --from-literal=resumed=true --dry-run=client -o yaml | kubectl apply -f -
 
 echo ""
 echo "==> System resumed! Current pods:"

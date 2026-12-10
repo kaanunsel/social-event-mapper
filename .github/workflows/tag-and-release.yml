@@ -2,35 +2,48 @@ name: Tag and Release
 
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: Release version (for example, v1.1.1)
-        required: true
-        type: string
+
+concurrency:
+  group: tag-and-release
+  cancel-in-progress: false
 
 permissions: {}
 
 jobs:
   release:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
-      - name: Check out the selected main commit
+      - name: Check out main and its release history
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
-      - name: Push tag and publish release
+      - name: Verify GCP release readiness
+        uses: ./.github/actions/gcp-release-preflight
+
+      - name: Determine the next version
+        id: version
+        run: |
+          tag=$(python3 scripts/next-release-tag.py)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Create tag and publish release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ inputs.tag }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: |
-          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ || ${#RELEASE_TAG} -gt 128 ]]; then
-            echo "Expected a version tag such as v1.1.1."
+          if git show-ref --verify --quiet "refs/tags/${RELEASE_TAG}"; then
+            echo "::error::Tag ${RELEASE_TAG} already exists outside the selected main history."
             exit 1
           fi
-          git push origin "${GITHUB_SHA}:refs/tags/${RELEASE_TAG}"
-          gh release create "$RELEASE_TAG" --verify-tag --generate-notes
+          gh release create "$RELEASE_TAG" --target "$(git rev-parse HEAD)" --generate-notes
 
   deploy:
     needs: release
@@ -39,4 +52,4 @@ jobs:
       id-token: write
     uses: ./.github/workflows/deploy-release.yml
     with:
-      tag: ${{ inputs.tag }}
+      tag: ${{ needs.release.outputs.tag }}

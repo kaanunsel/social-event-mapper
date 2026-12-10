@@ -24,11 +24,10 @@ PostGIS data lives on the `sem-db` (primary) and `sem-db-replica-1` / `sem-db-re
 ./scripts/pause-gcp.sh
 ```
 This script:
-1. Clears the release readiness marker while the cluster is still reachable.
-2. Pauses Cloud Scheduler jobs (`sem-event-lifecycle`, `sem-notification-cleanup`).
-3. Deletes the GKE Gateway, which releases its ephemeral public IPv4 address, and then deletes the GKE cluster (`sem-gke`).
-4. Deletes Cloud NAT (`sem-nat`).
-5. Stops `sem-db-replica-1`, `sem-db-replica-2`, and then `sem-db` (preserving boot/data disks).
+1. Pauses Cloud Scheduler jobs (`sem-event-lifecycle`, `sem-notification-cleanup`).
+2. Deletes the GKE Gateway, which releases its ephemeral public IPv4 address, and then deletes the GKE cluster (`sem-gke`).
+3. Deletes Cloud NAT (`sem-nat`).
+4. Stops `sem-db-replica-1`, `sem-db-replica-2`, and then `sem-db` (preserving boot/data disks).
 
 ### Resume before demo
 ```bash
@@ -38,7 +37,6 @@ This script:
 1. Starts `sem-db` (primary) first, followed by `sem-db-replica-1` and `sem-db-replica-2`.
 2. Recreates Cloud NAT and the GKE cluster via Terraform.
 3. Applies Kubernetes configuration, secrets, workloads, and the Gateway. The script waits for GKE to assign an ephemeral public IPv4 address and prints it before waiting for workload rollouts.
-4. Resumes the Scheduler jobs, verifies Cloud NAT, Cloud Run and the running database VMs, and marks the cluster ready for releases.
 4. Resumes Cloud Scheduler jobs.
 
 After each resume, use the printed IP for the Cloudflare A records for `socialeventmapper.com` and `portal.socialeventmapper.com`. Use **DNS only** so the Google-managed certificate can validate the domains against the load balancer.
@@ -64,7 +62,9 @@ With the repository owner account, open **Actions → Tag and Release → Run wo
 
 The version comes from the highest stable SemVer tag reachable from `main`. Since that tag, a `BREAKING CHANGE` footer or `!` in the commit header takes precedence and increments the major version. A `feat` increments the minor version. A `fix`, `perf`, or `revert` increments the patch version. Other types do not trigger a release by themselves.
 
-Both workflows require the running `sem-gke` cluster, the readiness marker from `scripts/resume-gcp.sh`, the existing Gateway and deployments, and the existing Cloud Run worker. Tag and Release checks readiness before publishing a tag. Deploy Release checks before pushing images and again before migrations. Run the updated resume script once if the cluster was already active when this check was introduced.
+Both workflows query GCP directly. They require `sem-gke` and all three database VMs to be `RUNNING`, `sem-nat` to appear in the runtime status of `sem-router`, and the Cloud Run service `sem-worker` to report `Ready`. They also check that the existing Kubernetes workloads, Grafana configuration, Gateway, and portal route are present. The checks work with infrastructure started by any method. Tag and Release checks before publishing a tag or release. Deploy Release checks before building and pushing images, then checks again before migrations.
+
+The deployer service account uses the Terraform `github_release_readiness` IAM binding to read Cloud Router status and VM state. The preflight uses read-only API calls.
 
 The workflow:
 1. Authenticates to GCP via Workload Identity Federation (`sem-github-deployer`).

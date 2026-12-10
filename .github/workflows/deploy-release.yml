@@ -70,7 +70,7 @@ jobs:
             --push tools/test-control/
 
       - name: Recheck readiness before migrations
-        run: bash .github/actions/gcp-release-preflight/check-resumed.sh
+        uses: ./.github/actions/gcp-release-preflight
 
       - name: Run DB migrations before backend rollout
         run: |

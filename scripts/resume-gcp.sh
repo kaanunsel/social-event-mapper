@@ -7,13 +7,10 @@ TF_DIR="${REPO_ROOT}/infra/terraform"
 K8S_DIR="${REPO_ROOT}/deploy/kubernetes"
 
 PROJECT_ID="project-72f15835-9e20-4691-877"
-REGION="europe-north2"
 ZONE="europe-north2-a"
 SCHEDULER_REGION="europe-west1"
 CLUSTER="sem-gke"
 GATEWAY_NAME="sem-gateway"
-ROUTER="sem-router"
-NAT="sem-nat"
 DB_PRIMARY_VM="sem-db"
 DB_REPLICA_VMS=("sem-db-replica-1" "sem-db-replica-2")
 
@@ -110,17 +107,6 @@ for job in sem-event-lifecycle sem-notification-cleanup; do
     *) echo "Cloud Scheduler job ${job} is ${JOB_STATE:-unavailable}." >&2; exit 1 ;;
   esac
 done
-
-echo "==> Verifying prerequisites for releases..."
-gcloud compute routers nats describe "${NAT}" --router="${ROUTER}" --region="${REGION}" --project="${PROJECT_ID}" >/dev/null
-gcloud run services describe sem-worker --region="${REGION}" --project="${PROJECT_ID}" >/dev/null
-for vm in "${DB_PRIMARY_VM}" "${DB_REPLICA_VMS[@]}"; do
-  if [[ "$(gcloud compute instances describe "${vm}" --zone="${ZONE}" --project="${PROJECT_ID}" --format='value(status)')" != RUNNING ]]; then
-    echo "PostGIS VM ${vm} is not RUNNING." >&2
-    exit 1
-  fi
-done
-kubectl -n sem create configmap sem-release-ready --from-literal=resumed=true --dry-run=client -o yaml | kubectl apply -f -
 
 echo ""
 echo "==> System resumed! Current pods:"

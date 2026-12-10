@@ -49,6 +49,20 @@ resource "google_service_account_iam_member" "github_wif_binding" {
   member             = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository/kaanunsel/social-event-mapper"
 }
 
+resource "google_project_iam_custom_role" "github_release_readiness" {
+  project     = var.project_id
+  role_id     = "semReleaseReadinessReader"
+  title       = "SEM Release Readiness Reader"
+  description = "Lets GitHub Actions read Cloud NAT status and database VM state before releases."
+  permissions = ["compute.instances.get", "compute.routers.get"]
+}
+
+resource "google_project_iam_member" "github_release_readiness" {
+  project = var.project_id
+  role    = google_project_iam_custom_role.github_release_readiness.name
+  member  = "serviceAccount:${google_service_account.github_deployer.email}"
+}
+
 output "github_workload_identity_provider" {
   value = google_iam_workload_identity_pool_provider.github.name
 }

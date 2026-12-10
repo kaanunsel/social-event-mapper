@@ -13,17 +13,15 @@ DB_REPLICA_VMS=("sem-db-replica-1" "sem-db-replica-2")
 
 EXISTING_CLUSTER="$(gcloud container clusters list --project="${PROJECT_ID}" \
   --filter="name=${CLUSTER} AND location=${ZONE}" --format='value(name)')"
-if [[ -n "${EXISTING_CLUSTER}" ]]; then
-  echo "==> Connecting to GKE cluster ${CLUSTER}..."
-  gcloud container clusters get-credentials "${CLUSTER}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
-  kubectl -n sem delete configmap sem-release-ready --ignore-not-found
-fi
 
 echo "==> Pausing Cloud Scheduler jobs..."
 gcloud scheduler jobs pause sem-event-lifecycle --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
 gcloud scheduler jobs pause sem-notification-cleanup --location="${SCHEDULER_REGION}" --project="${PROJECT_ID}" --quiet || true
 
 if [[ -n "${EXISTING_CLUSTER}" ]]; then
+  echo "==> Connecting to GKE cluster ${CLUSTER}..."
+  gcloud container clusters get-credentials "${CLUSTER}" --zone="${ZONE}" --project="${PROJECT_ID}" --quiet
+
   echo "==> Deleting GKE Gateway sem-gateway to cleanly release Global Load Balancer..."
   kubectl -n sem delete gateway sem-gateway --ignore-not-found --wait=true --timeout=15m
 

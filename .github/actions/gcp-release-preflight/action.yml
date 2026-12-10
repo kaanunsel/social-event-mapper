@@ -13,14 +13,9 @@ runs:
     - name: Set up Cloud SDK
       uses: google-github-actions/setup-gcloud@v2
 
-    - name: Verify GKE is running
+    - name: Check GKE, Cloud NAT, database VMs and Cloud Run
       shell: bash
-      run: |
-        if ! status=$(gcloud container clusters describe sem-gke \
-          --project=project-72f15835-9e20-4691-877 --zone=europe-north2-a --format='value(status)') || [[ "$status" != RUNNING ]]; then
-          echo "::error::SEM GKE is unavailable. Run scripts/resume-gcp.sh before releasing."
-          exit 1
-        fi
+      run: bash "$GITHUB_ACTION_PATH/check-gcp.sh"
 
     - name: Connect to the existing GKE cluster
       uses: google-github-actions/get-gke-credentials@v2
@@ -29,6 +24,6 @@ runs:
         cluster_name: sem-gke
         location: europe-north2-a
 
-    - name: Verify resumed workloads
+    - name: Check existing Kubernetes resources
       shell: bash
-      run: bash "$GITHUB_ACTION_PATH/check-resumed.sh"
+      run: bash "$GITHUB_ACTION_PATH/check-workloads.sh"

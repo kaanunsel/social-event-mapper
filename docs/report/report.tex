@@ -106,9 +106,27 @@ The two replicas split 88.68\% of commits and 97.23\% of scans almost equally. B
 Replication is asynchronous. A map result can lag behind a join confirmation, but capacity checks always see the primary. If a reader fails, the API can use the other reader or the primary. Primary failover is manual, and a zone outage affects all three machines.
 
 \subhead{Two levels of application scaling}
-Roughly half of the test requests fetched web pages or assets. Scaling only the API would leave one web pod serving that traffic. Each service therefore has its own Horizontal Pod Autoscaler (HPA). Its target is 70\% of the processor capacity requested by its pods, leaving room for demand to rise while new pods start. The tested limits were one to four API pods and one to three web pods. At four API pods, the connection limit of 25 per pod still bounds the application's connections to each database machine at 100, below its limit of 150.
+Web pages and assets made up nearly half the test traffic, so the API and web services each have a Horizontal Pod Autoscaler (HPA).
 
-The cluster autoscaler adds worker machines when existing nodes lack space for the requested pods. This matters on small nodes, where Kubernetes services reserve part of the available processor capacity. During testing one node ran only system pods. The application-node counts on the next page exclude that node.
+{\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,
+box/.style={draw=#1,rounded corners=2pt,fill=#1!4,align=center,minimum height=.76cm,text width=3.45cm,inner sep=2pt},
+flow/.style={-{Stealth[length=2mm]},thick}]
+\node[box=ink] (load) at (0,0) {API or web CPU\\above target};
+\node[box=ink] (hpa) at (5,0) {Separate HPAs\\70\% of requested CPU};
+\node[box=ink] (pods) at (10,0) {API pods 1--4\\Web pods 1--3};
+\node[box=sea] (pending) at (10,-1.14) {Pods wait if no node\\has room};
+\node[box=sea] (autoscaler) at (5,-1.14) {Cluster autoscaler};
+\node[box=sea] (worker) at (0,-1.14) {Adds a worker node};
+\draw[flow,ink] (load)--(hpa);
+\draw[flow,ink] (hpa)--(pods);
+\draw[flow,sea] (pods)--(pending);
+\draw[flow,sea] (pending)--(autoscaler);
+\draw[flow,sea] (autoscaler)--(worker);
+\end{tikzpicture}\par
+\small Figure 3. Pod autoscalers respond to CPU load. The cluster autoscaler adds space for pods that cannot be scheduled.\par}
+
+On small nodes, system pods can leave too little CPU for new application pods. Figure~4 excludes the node used only for system pods. At four API pods, the limit of 25 connections per pod caps the application at 100 connections to each database machine, below its limit of 150.
 
 \newpage
 \section{Load tests and results}
@@ -117,9 +135,57 @@ At 120 users, PostgreSQL triggered just-in-time (JIT) compilation for a short sp
 
 At 240 users, throughput flattened after about 140 seconds even though the application still had capacity. The shared-core load generator had used up its processor burst credits. Moving Locust to an on-demand e2-standard-4 machine with four virtual processors and four worker processes removed this limit. Generator utilization peaked at 51.6\% and 56.4\% in the two final runs.
 
-\subhead{A fixed cluster and an elastic cluster under the same workload}
-After a 40-user smoke test, Locust added ten users per second up to 500 concurrent users in each six-minute run. Guests browsed pages and searched the map. Signed-in users also read details and comments, joined events and withdrew requests. The guest and signed-in profiles had weights of four and five. Both runs used the same three database machines and pre-issued credentials so password hashing was outside the test.
+\subhead{Virtual user profiles}
+After a 40-user smoke test, Locust added ten users per second up to 500 concurrent users in each six-minute run. Both runs used the same three database machines and virtual user mix. Signed-in users drew pre-issued tokens from a pool of 420 test accounts. Locust made zero login requests, so the runs excluded password hashing.
 
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule
+\textbf{Locust profile} & \textbf{Tasks and weights within the profile}\\
+\midrule
+\texttt{BrowserGuestUser}\newline 222 guests, class weight 4\newline Pause between tasks 0.15--0.40 s &
+Load the app page (5), CSS (4), JavaScript (3) or API docs (3). Search for events on the public map (4) or list categories (2).\\
+\addlinespace
+\texttt{AuthenticatedEventUser}\newline 278 signed-in users, class weight 5\newline Pause between tasks 0.25--0.65 s &
+Search for events (6), open event details (4), read comments (3), check notifications (2), list categories (1) or load the app page and CSS (2). Join or leave a public event (2), or submit or withdraw a request to join a protected event (2).\\
+\bottomrule
+\end{tabularx}\par
+\small The class weights set the user mix. Task weights set how often each profile selects an action. One action can make more than one request.
+\end{center}
+
+Both profiles searched within 15 km of one of eight locations in Istanbul. Signed-in users also loaded an event list at startup to choose public and protected events. Web pages, assets and documentation accounted for 48.3\% of requests in the fixed run and 46.7\% in the elastic run.
+
+\subhead{How the elastic cluster grew}
+\begin{center}
+\begin{tikzpicture}[x=.033cm,y=.55cm,font=\small\sffamily]
+\node[anchor=west] at (0,4.55){Ready pods and application nodes};
+\foreach \level in {0,1,2,3,4}{
+  \draw[muted!40] (0,\level)--(360,\level);
+  \node[anchor=east,font=\scriptsize\sffamily] at (-3,\level){\level};
+}
+\foreach \time in {0,60,120,180,240,300,360}{
+  \draw[muted!70] (\time,0)--(\time,-.12);
+  \node[below,font=\scriptsize\sffamily] at (\time,-.12){\time};
+}
+\draw[muted,densely dotted,thick] (49,0)--(49,4.12);
+\node[anchor=west,font=\scriptsize\sffamily,fill=white,inner sep=1pt] at (53,.47){500 users};
+\draw[muted,line width=2.5pt,dash dot] (7,3) -| (119,4) -- (352,4);
+\draw[ink,very thick] (7,1) -| (77,2) -| (132,4) -- (352,4);
+\draw[sea,very thick,dashed] (7,1) -| (77,2) -| (105,3) -- (352,3);
+\node[below,font=\scriptsize\sffamily] at (180,-.60){Seconds since Locust started};
+\foreach \x/\shade/\pattern/\labeltext in {
+  39/ink/solid/API pods,130/sea/dashed/Web pods,221/muted/dash dot/Application nodes}{
+  \draw[\shade,\pattern,very thick] (\x,-1.72)--(\x+19,-1.72);
+  \node[anchor=west] at (\x+22,-1.72){\labeltext};
+}
+\end{tikzpicture}\par
+\small Figure 4. Kubernetes samples from the elastic run. The node count excludes the node running only system pods.
+\end{center}
+
+At about 105 seconds, three web pods were ready and two API pods were pending. The fourth application node was ready at about 119 seconds. All four API pods were ready by the sample at 132 seconds.
+
+\newpage
+\subhead{A fixed cluster and an elastic cluster under the same workload}
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
 % Both panels use the same time windows. Each has its own linear scale.
@@ -153,7 +219,7 @@ After a 40-user smoke test, Locust added ten users per second up to 500 concurre
   \node[anchor=west] at (\x+.34,-.82){\mode};
 }
 \end{tikzpicture}\par
-\small Figure 3. Full six-minute runs and the post-scaling window (seconds 180--345). Latency for that window is the average of the sampled 95th percentiles.
+\small Figure 5. Full six-minute runs and the post-scaling window (seconds 180--345). Latency for that window is the average of the sampled 95th percentiles.
 \end{center}
 
 Across the full run, scaling raised average throughput by 34.9\% and cut the 95th percentile from 700 to 100 milliseconds. After scale-out, the elastic cluster served 54.3\% more requests per second. Its busiest application node reached 98.2\% of sustained processor capacity, compared with 151.1\% on the fixed cluster.
@@ -166,12 +232,30 @@ Across the full run, scaling raised average throughput by 34.9\% and cut the 95t
 Ready API pods / web pods at peak & 1 / 1 & 4 / 3\\
 Application nodes, start to finish & 2 to 2 & 3 to 4\\
 Requests / failures & 333,979 / 3 & 450,050 / 1\\
+Median latency (milliseconds) & 54 & 7\\
+99th percentile latency (milliseconds) & 1,200 & 240\\
 Peak sampled API memory (mebibytes) & 130 & 250\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The elastic run started with one more application node and enabled both autoscalers. The measured gains therefore reflect the combined configuration.
+The elastic run started with one more application node and enabled both autoscalers. The measured gains therefore reflect the combined configuration. The three failures in the fixed run came from public joins. The one failure in the elastic run came from a protected join request. All four returned HTTP 500. Locust reached the configured six-minute limit in both runs and exited with a failure status.
+
+\subhead{Where latency fell}
+\begin{center}
+\begin{tabularx}{\linewidth}{Xrr}
+\toprule
+\textbf{Selected requests, 95th percentile (ms)} & \textbf{Fixed} & \textbf{Elastic}\\
+\midrule
+Load the app page & 140 & 14\\
+Search for nearby events & 690 & 150\\
+Open event details & 1,100 & 190\\
+Join a public event & 870 & 95\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+{\small \textit{Load test sources.} Locust profile definitions in \path{load-tests/locustfile.py}. Run logs, request statistics and Kubernetes samples in \path{docs/presentation/data/}.\par}
 
 \newpage
 \section{Estimated monthly cost}

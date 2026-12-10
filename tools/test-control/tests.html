@@ -71,6 +71,13 @@
     .btn-danger { background: rgba(239,68,68,0.16); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
     .btn-danger:hover:not(:disabled) { background: rgba(239,68,68,0.28); }
     .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tabs button[aria-selected="true"] { background: #203657; border-color: #75b4ff; color: #a8d0ff; }
+    .report-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .report-picker select {
+      max-width: 100%; padding: 0.5rem; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--surface-2); color: var(--text); font: inherit;
+    }
 
     .alert {
       margin-top: 0.75rem; padding: 0.65rem 0.9rem; border-radius: 8px;
@@ -83,9 +90,10 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td { padding: 0.62rem 0.7rem; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
     th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.03em; }
-    tbody tr { cursor: pointer; transition: background 0.12s; }
-    tbody tr:hover { background: rgba(255,255,255,0.03); }
-    tbody tr.selected { background: rgba(59,130,246,0.12); }
+    .run-actions { position: sticky; right: 0; background: var(--surface); }
+    .run-actions button + button { margin-left: 0.35rem; }
+    .run-description { white-space: normal; overflow-wrap: anywhere; }
+    #reportRunId { overflow-wrap: anywhere; }
 
     .badge {
       display: inline-flex; align-items: center; gap: 0.35rem;
@@ -141,60 +149,117 @@
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">Start New Load Test</div>
-      <form id="startForm" class="row">
-        <div class="profile-options" role="radiogroup" aria-label="Load test profile">
-          {{range .Profiles}}
-            <label class="profile-option">
-              <input type="radio" name="profile" value="{{.Name}}" {{if eq .Name "smoke"}}checked{{end}}>
-              <span>{{.Name}} ({{.Users}} users, {{.SpawnRate}}/s, {{.Duration}})</span>
-            </label>
-          {{end}}
+    <div class="tabs" role="tablist" aria-label="Test Controller">
+      <button id="testsTab" type="button" role="tab" aria-selected="true" aria-controls="testsPanel">Tests</button>
+      <button id="reportsTab" type="button" role="tab" aria-selected="false" aria-controls="reportsPanel" tabindex="-1">Reports</button>
+    </div>
+
+    <section id="testsPanel" role="tabpanel" aria-labelledby="testsTab">
+      <div class="card">
+        <div class="card-title">Start New Load Test</div>
+        <form id="startForm" class="row">
+          <div class="profile-options" role="radiogroup" aria-label="Load test profile">
+            {{range .Profiles}}
+              <label class="profile-option">
+                <input type="radio" name="profile" value="{{.Name}}" {{if eq .Name "smoke"}}checked{{end}}>
+                <span>{{.Name}} ({{.Users}} users, {{.SpawnRate}}/s, {{.Duration}})</span>
+              </label>
+            {{end}}
+          </div>
+          <button id="startBtn" class="btn-primary" type="submit">Start Run</button>
+        </form>
+        <div id="formAlert" class="alert"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Test Runs</span>
+          <span id="runsCount" class="muted"></span>
         </div>
-        <button id="startBtn" class="btn-primary" type="submit">Start Run</button>
-      </form>
-      <div id="formAlert" class="alert"></div>
-    </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>Profile</th>
+                <th>Status</th>
+                <th>Elapsed / Duration</th>
+                <th>Created</th>
+                <th class="run-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="runsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-    <div class="card">
-      <div class="card-title">
-        <span>Test Runs</span>
-        <span id="runsCount" class="muted"></span>
+    <section id="reportsPanel" role="tabpanel" aria-labelledby="reportsTab" hidden>
+      <div class="card report-picker">
+        <label for="reportRun">Test run</label>
+        <select id="reportRun" disabled></select>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Run ID</th>
-              <th>Profile</th>
-              <th>Status</th>
-              <th>Elapsed / Duration</th>
-              <th>VM</th>
-              <th>Created</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="runsBody"></tbody>
-        </table>
+      <div class="card">
+        <div class="card-title">
+          <span>Test Report — <code id="reportRunId"></code></span>
+          <div class="row" id="reportDownloads"></div>
+        </div>
+        <div id="reportMeta" class="muted" style="margin-bottom:1rem;"></div>
+        <div id="reportContent"></div>
       </div>
-    </div>
-
-    <div id="reportCard" class="card" style="display:none;">
-      <div class="card-title">
-        <span>Test Report — <code id="reportRunId"></code></span>
-        <div class="row" id="reportDownloads"></div>
-      </div>
-      <div id="reportMeta" class="muted" style="margin-bottom:1rem;"></div>
-      <div id="reportContent"></div>
-    </div>
+    </section>
   </div>
 
   <script>
     let runs = {{.InitialRuns}} || [];
-    let selectedRunId = runs.length > 0 ? runs[0].run_id : null;
+    let selectedRunId = null;
     let lastReportRunId = null;
     let lastReportStatus = null;
+    let reportRequest = null;
+    const testsTab = document.getElementById('testsTab');
+    const reportsTab = document.getElementById('reportsTab');
+    const testsPanel = document.getElementById('testsPanel');
+    const reportsPanel = document.getElementById('reportsPanel');
+    const reportRun = document.getElementById('reportRun');
+    const reportContent = document.getElementById('reportContent');
+
+    function activateTab(tab) {
+      const showReports = tab === reportsTab;
+      testsTab.setAttribute('aria-selected', !showReports);
+      reportsTab.setAttribute('aria-selected', showReports);
+      testsTab.tabIndex = showReports ? -1 : 0;
+      reportsTab.tabIndex = showReports ? 0 : -1;
+      testsPanel.hidden = showReports;
+      reportsPanel.hidden = !showReports;
+
+      if (showReports) {
+        updateReport();
+      } else {
+        reportRequest?.abort();
+        reportRequest = null;
+      }
+    }
+
+    for (const tab of [testsTab, reportsTab]) {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        const next = {
+          ArrowLeft: tab === testsTab ? reportsTab : testsTab,
+          ArrowRight: tab === testsTab ? reportsTab : testsTab,
+          Home: testsTab,
+          End: reportsTab,
+        }[event.key];
+        if (!next) return;
+        event.preventDefault();
+        next.focus();
+        activateTab(next);
+      });
+    }
+
+    reportRun.addEventListener('change', () => {
+      selectedRunId = reportRun.value;
+      updateReport();
+    });
 
     function esc(s) {
       return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -236,71 +301,101 @@
       document.getElementById('startBtn').disabled = Boolean(activeRun);
 
       if (runs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="muted">No test runs yet. Start a smoke test above.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="muted">No test runs yet. Start a smoke test above.</td></tr>';
         return;
       }
 
       tbody.innerHTML = runs.map(r => {
-        const sel = r.run_id === selectedRunId ? 'selected' : '';
-        const vmTxt = esc(r.vm_name) + (r.vm_deleted ? ' <span class="muted">(deleted)</span>' : '');
         const stopBtn = (r.status === 'STARTING' || r.status === 'RUNNING')
-          ? '<button class="btn-danger btn-sm" onclick="event.stopPropagation(); stopRun(\'' + esc(r.run_id) + '\')">Stop</button> '
+          ? '<button type="button" class="btn-danger btn-sm" data-action="stop">Stop</button>'
           : '';
-        return '<tr class="' + sel + '" onclick="selectRun(\'' + esc(r.run_id) + '\')">'
-          + '<td><code>' + esc(r.run_id) + '</code></td>'
-          + '<td>' + esc(r.profile) + ' <span class="muted">(' + r.users + 'u, ' + esc(r.duration) + ')</span></td>'
+        return '<tr data-run-id="' + esc(r.run_id) + '">'
+          + '<td class="run-description"><code>' + esc(r.run_id) + '</code></td>'
+          + '<td class="run-description">' + esc(r.profile) + ' <span class="muted">(' + r.users + 'u, ' + esc(r.duration) + ')</span></td>'
           + '<td><span class="badge badge-' + esc(r.status) + '">' + esc(r.status) + '</span></td>'
           + '<td>' + fmtElapsed(r) + '</td>'
-          + '<td>' + vmTxt + '</td>'
-          + '<td>' + fmtTime(r.created_at) + '</td>'
-          + '<td>' + stopBtn + '<button class="btn-sm" onclick="event.stopPropagation(); selectRun(\'' + esc(r.run_id) + '\')">Report</button></td>'
+          + '<td class="run-description">' + esc(fmtTime(r.created_at)) + '</td>'
+          + '<td class="run-actions">' + stopBtn + '<button type="button" class="btn-sm" data-action="report" aria-label="Report for ' + esc(r.run_id) + '">Report</button></td>'
           + '</tr>';
       }).join('');
     }
+
+    document.getElementById('runsBody').addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      const runId = button.closest('tr').dataset.runId;
+      if (button.dataset.action === 'stop') {
+        stopRun(runId);
+      } else {
+        selectedRunId = runId;
+        activateTab(reportsTab);
+        reportsTab.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }
+    });
 
     async function fetchRuns(forceReportReload) {
       try {
         const res = await fetch('/api/runs', { cache: 'no-store' });
         if (!res.ok) return;
         runs = await res.json();
-        if (!selectedRunId && runs.length > 0) {
-          selectedRunId = runs[0].run_id;
-        }
         renderRuns();
         document.getElementById('liveText').textContent = 'Live · updated ' + new Date().toLocaleTimeString();
 
-        if (selectedRunId) {
-          const cur = runs.find(r => r.run_id === selectedRunId);
-          const curStatus = cur ? cur.status : null;
-          if (forceReportReload || lastReportRunId !== selectedRunId || lastReportStatus !== curStatus || isActive(curStatus)) {
-            await fetchReport(selectedRunId);
-          }
-        }
+        if (!reportsPanel.hidden) updateReport(forceReportReload);
       } catch (e) {
         document.getElementById('liveText').textContent = 'Reconnecting...';
       }
     }
 
-    async function selectRun(runId) {
+    function updateReport(forceReload = false) {
+      const run = runs.find(r => r.run_id === selectedRunId) || runs[0];
+      const runId = run?.run_id ?? null;
+      const options = runs.map(r => '<option value="' + esc(r.run_id) + '">' + esc(r.run_id) + '</option>').join('');
+      if (reportRun.innerHTML !== options) reportRun.innerHTML = options;
+      reportRun.disabled = !run;
+      reportRun.value = runId ?? '';
       selectedRunId = runId;
-      renderRuns();
-      await fetchReport(runId);
+
+      const heading = document.getElementById('reportRunId');
+      if (heading.textContent !== (runId ?? '')) {
+        reportRequest?.abort();
+        reportRequest = null;
+        lastReportRunId = null;
+        heading.textContent = runId ?? '';
+        document.getElementById('reportDownloads').replaceChildren();
+        document.getElementById('reportMeta').replaceChildren();
+        reportContent.innerHTML = '<p class="muted" role="status">Loading report…</p>';
+      }
+      if (!run) {
+        reportContent.innerHTML = '<p class="muted">No test reports yet.</p>';
+      } else if (!reportRequest && (forceReload || lastReportRunId !== runId || lastReportStatus !== run.status || isActive(run.status))) {
+        fetchReport(runId);
+      }
     }
 
     async function fetchReport(runId) {
-      const card = document.getElementById('reportCard');
-      card.style.display = 'block';
-      document.getElementById('reportRunId').textContent = runId;
-
-      const res = await fetch('/api/runs/' + encodeURIComponent(runId) + '/report', { cache: 'no-store' });
-      if (!res.ok) {
-        document.getElementById('reportContent').innerHTML = '<p class="muted">Failed to load report.</p>';
-        return;
+      const request = new AbortController();
+      reportRequest = request;
+      try {
+        const res = await fetch('/api/runs/' + encodeURIComponent(runId) + '/report', { cache: 'no-store', signal: request.signal });
+        if (!res.ok) throw new Error('Report request failed');
+        const data = await res.json();
+        if (!request.signal.aborted) renderReport(runId, data);
+      } catch {
+        if (!request.signal.aborted) {
+          lastReportRunId = null;
+          document.getElementById('reportDownloads').replaceChildren();
+          document.getElementById('reportMeta').replaceChildren();
+          reportContent.innerHTML = '<p class="muted" role="status">Failed to load report. Use Refresh to try again.</p>';
+        }
+      } finally {
+        if (reportRequest === request) reportRequest = null;
       }
-      const data = await res.json();
+    }
+
+    function renderReport(runId, data) {
       const m = data.manifest;
-      lastReportRunId = runId;
-      lastReportStatus = m.status;
 
       const files = [
         ['locust_stats.csv', 'stats.csv'],
@@ -310,7 +405,7 @@
         ['manifest.json', 'manifest.json'],
       ];
       document.getElementById('reportDownloads').innerHTML = files.map(([f, label]) =>
-        '<a class="btn-sm" style="background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:0.25rem 0.55rem;" href="/api/runs/' + esc(runId) + '/results/' + f + '">' + label + '</a>'
+        '<a class="btn-sm" style="background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:0.25rem 0.55rem;" href="/api/runs/' + esc(encodeURIComponent(runId)) + '/results/' + f + '">' + label + '</a>'
       ).join('');
 
       document.getElementById('reportMeta').innerHTML =
@@ -377,7 +472,9 @@
           + '<pre class="log-box">' + esc(data.log_tail) + '</pre>';
       }
 
-      document.getElementById('reportContent').innerHTML = html;
+      reportContent.innerHTML = html;
+      lastReportRunId = runId;
+      lastReportStatus = m.status;
     }
 
     function kpi(label, val, sub, valClass) {
@@ -433,7 +530,6 @@
     document.getElementById('refreshBtn').addEventListener('click', () => fetchRuns(true));
 
     renderRuns();
-    if (selectedRunId) fetchReport(selectedRunId);
     setInterval(() => fetchRuns(false), 3000);
   </script>
 </body>

@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,tabularx,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[margin=23mm]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\definecolor{ink}{HTML}{15485B}
+\definecolor{sea}{HTML}{147C78}
+\definecolor{muted}{HTML}{758594}
+\newcommand{\subhead}[1]{\par\medskip\textbf{#1}\par\nobreak}
+\begin{document}
+{\small\sffamily\bfseries CMPE 48A Term Project\hfill Version 2\par}
+{\fontsize{20}{23}\selectfont\bfseries\raggedright
+\ifPDFTeX\pdfliteral direct{0.32 w 2 Tr}\fi
+Scaling a read-heavy spatial application\\on Google Cloud%
+\ifPDFTeX\pdfliteral direct{0 Tr}\fi\par}
+\smallskip
+Mehmet Kaan \"Unsel \quad 2022400123 \quad Bo\u{g}azi\c{c}i University\par
+\section{Architecture and request flow}
+Social Event Mapper has two very different database workloads. A visitor browsing a map can trigger several searches as the map moves. Joining an event is less frequent, but two users trying to take the last place must see a consistent result. The design gives searches their own database capacity and lets the web and application tiers grow independently during a traffic peak.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small\sffamily},
+box/.style={draw=ink,rounded corners=2pt,fill=ink!4,align=center,minimum height=.72cm,minimum width=3cm},
+flow/.style={-{Stealth[length=2mm]},draw=ink,thick},lab/.style={font=\scriptsize\sffamily,fill=white,inner sep=2pt}]
+\node[box] (client) at (0,0) {Web and mobile clients};
+\node[box] (lb) at (5,0) {Global load balancer};
+\node[box] (web) at (10,0) {Web pods};
+\node[box] (store) at (0,-1.65) {Cloud Storage};
+\node[box] (api) at (5,-1.65) {Application pods};
+\node[box] (reads) at (10,-1.65) {Two read replicas};
+\node[box] (scheduler) at (0,-3.3) {Cloud Scheduler};
+\node[box] (worker) at (5,-3.3) {Cloud Run worker};
+\node[box] (primary) at (10,-3.3) {PostGIS primary};
+\draw[flow] (client)--(lb);
+\draw[flow] (lb)--node[lab,above]{web pages}(web);
+\draw[flow] (lb)--node[lab,right]{application requests}(api);
+\draw[flow] (client)--node[lab,left]{upload images}(store);
+\draw[flow] (api)--node[lab,above]{reads}(reads);
+\draw[flow,shorten <=1.5pt,shorten >=1.5pt]
+  (api.south) -- (5,-2.55)
+  -- node[lab,above]{writes} (9.1,-2.55)
+  -- ([xshift=-.9cm]primary.north);
+\draw[flow] (scheduler)--node[lab,above]{schedule}(worker);
+\draw[flow] (worker)--node[lab,above]{updates}(primary);
+\draw[flow] (primary)--node[lab,right]{replication}(reads);
+\end{tikzpicture}\par
+\small Figure 1. Request paths in the Stockholm deployment. Both pod groups run on Google Kubernetes Engine (GKE). The database machines use private addresses.
+\end{center}
+
+A Google-managed API gateway accepts encrypted requests and sends each to the web service or the API. Neither service stores session data on a pod, so any ready copy can serve the next request. For images, the API issues a short-lived signed upload address. The client then sends the file directly to Cloud Storage, keeping image bytes off the application pods.
+
+Cloud Scheduler invokes a Cloud Run service every minute for event lifecycle updates and daily for cleanup. It connects privately to the primary and uses database locks to prevent overlapping jobs. This keeps scheduled work independent of the number of API pods and lets the worker scale to zero between calls. The course brief specifies Google Cloud Functions for the serverless component. The deployed project uses a containerized Cloud Run service for that role.
+
+\subhead{Deployment sequence}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Provision the private network, service identities, secrets, storage buckets and image registry in Google Cloud. Restrict database access to internal connections.
+\item Start the primary database on a persistent disk. Initialize the two standby machines from the primary and start streaming changes to both.
+\item Publish the container images, prepare the database schema and deploy the web and API services on GKE. Connect the gateway, certificate and public domain.
+\item Deploy the scheduled worker and grant the scheduler permission to invoke it. Use Cloud Monitoring for machine metrics, OpenTelemetry for application traces and Grafana for dashboards. Send a small test workload through the public gateway to check routing and replication.
+\end{enumerate}
+
+\newpage
+\section{Sizing the database and application tiers}
+\subhead{One writable primary and two read replicas}
+PostGIS, the spatial extension to PostgreSQL, filters events by radius and orders nearby matches by distance. Even with a spatial index, finding matches and calculating distances takes processor time. A single earlier database machine (e2-medium) already used 68--89\% of its sustained processing capacity in a 240-user test. Serving more map searches on that machine would leave less headroom for joins and ticket checks.
+
+The API alternates lag-tolerant reads between two e2-small replicas. Each has its own processor allocation and cache. All writes and decisions that depend on the latest value, such as checking capacity before accepting a join, go to one primary. Three e2-small virtual machines together provide 1.5 sustained virtual processors and 6 gibibytes of memory. The earlier e2-medium provided one sustained virtual processor and 4 gibibytes. The three machines share one zone to keep replication traffic local.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{500-user elastic run} & \textbf{Primary} & \textbf{Replica 1} & \textbf{Replica 2}\\
+\midrule
+Committed transactions & 74,086 & 289,949 & 290,413\\
+Table scans (millions) & 0.31 & 5.43 & 5.43\\
+Rows inserted, updated or deleted & 42,835 & 0 & 0\\
+Peak processor use\,$^{*}$ & 70.9\% & 119.4\% & 128.7\%\\
+\bottomrule
+\end{tabular}\par
+\small $^{*}$Relative to each machine's sustained allocation. Values above 100\% use temporary burst capacity.
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=.095cm,y=.48cm,font=\small\sffamily]
+\foreach \row/\metric/\primary/\reader in {2/Commits/11.32/44.30,1/Table scans/2.77/48.58,0/Row writes/100/0}{
+  \node[anchor=east] at (-2,\row){\metric};
+  \fill[ink] (0,\row-.31) rectangle (\primary,\row+.31);
+  \fill[sea] (\primary,\row-.31) rectangle (\primary+\reader,\row+.31);
+  \fill[muted!45] (\primary+\reader,\row-.31) rectangle (100,\row+.31);
+}
+\foreach \x/\shade/\role in {0/ink/Primary,34/sea/Replica 1,69/muted!45/Replica 2}{
+  \fill[\shade] (\x,-1.15) rectangle (\x+2.3,-.72);
+  \node[anchor=west] at (\x+3,-.94){\role};
+}
+\end{tikzpicture}\par
+\small Figure 2. Each bar represents 100\% of one type of database activity during the elastic run.
+\end{center}
+
+The two replicas split 88.68\% of commits and 97.23\% of scans almost equally. Both briefly used burst capacity, while the primary handled all writes within its sustained allocation. This supports using both readers at 500 users. A one-reader test would be needed to measure the gain from the second replica alone.
+
+Replication is asynchronous. A map result can lag behind a join confirmation, but capacity checks always see the primary. If a reader fails, the API can use the other reader or the primary. Primary failover is manual, and a zone outage affects all three machines.
+
+\subhead{Two levels of application scaling}
+Roughly half of the test requests fetched web pages or assets. Scaling only the API would leave one web pod serving that traffic. Each service therefore has its own Horizontal Pod Autoscaler (HPA). Its target is 70\% of the processor capacity requested by its pods, leaving room for demand to rise while new pods start. The tested limits were one to four API pods and one to three web pods. At four API pods, the connection limit of 25 per pod still bounds the application's connections to each database machine at 100, below its limit of 150.
+
+The cluster autoscaler adds worker machines when existing nodes lack space for the requested pods. This matters on small nodes, where Kubernetes services reserve part of the available processor capacity. During testing one node ran only system pods. The application-node counts on the next page exclude that node.
+
+\newpage
+\section{Load tests and results}
+\subhead{Removing two bottlenecks before the comparison}
+At 120 users, PostgreSQL triggered just-in-time (JIT) compilation for a short spatial query because its estimated cost was high. Compilation alone took about 303 milliseconds. Disabling JIT cut the measured query time from 330.9 to 9.45 milliseconds. On the same workload, throughput rose from 6.0 to 117.8 requests per second and the error rate fell from 46.3\% to zero.
+
+At 240 users, throughput flattened after about 140 seconds even though the application still had capacity. The shared-core load generator had used up its processor burst credits. Moving Locust to an on-demand e2-standard-4 machine with four virtual processors and four worker processes removed this limit. Generator utilization peaked at 51.6\% and 56.4\% in the two final runs.
+
+\subhead{Virtual user profiles}
+After a 40-user smoke test, Locust added ten users per second up to 500 concurrent users in each six-minute run. Both runs used the same three database machines and virtual user mix. Signed-in users drew pre-issued tokens from a pool of 420 test accounts. Locust made zero login requests, so the runs excluded password hashing.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule
+\textbf{Locust profile} & \textbf{Tasks and weights within the profile}\\
+\midrule
+\texttt{BrowserGuestUser}\newline 222 guests, class weight 4\newline Pause between tasks 0.15--0.40 s &
+Load the app page (5), CSS (4), JavaScript (3) or API docs (3). Search for events on the public map (4) or list categories (2).\\
+\addlinespace
+\texttt{AuthenticatedEventUser}\newline 278 signed-in users, class weight 5\newline Pause between tasks 0.25--0.65 s &
+Search for events (6), open event details (4), read comments (3), check notifications (2), list categories (1) or load the app page and CSS (2). Join or leave a public event (2), or submit or withdraw a request to join a protected event (2).\\
+\bottomrule
+\end{tabularx}\par
+\small The class weights set the user mix. Task weights set how often each profile selects an action. One action can make more than one request.
+\end{center}
+
+Both profiles searched within 15 km of one of eight locations in Istanbul. Signed-in users also loaded an event list at startup to choose public and protected events. Web pages, assets and documentation accounted for 48.3\% of requests in the fixed run and 46.7\% in the elastic run.
+
+\subhead{How the elastic cluster grew}
+\begin{center}
+\begin{tikzpicture}[x=.033cm,y=.55cm,font=\small\sffamily]
+\node[anchor=west] at (0,4.55){Ready pods and application nodes};
+\foreach \level in {0,1,2,3,4}{
+  \draw[muted!40] (0,\level)--(360,\level);
+  \node[anchor=east,font=\scriptsize\sffamily] at (-3,\level){\level};
+}
+\foreach \time in {0,60,120,180,240,300,360}{
+  \draw[muted!70] (\time,0)--(\time,-.12);
+  \node[below,font=\scriptsize\sffamily] at (\time,-.12){\time};
+}
+\draw[muted,densely dotted,thick] (49,0)--(49,4.12);
+\node[anchor=west,font=\scriptsize\sffamily,fill=white,inner sep=1pt] at (53,.47){500 users};
+\draw[muted,line width=2.5pt,dash dot] (7,3) -| (119,4) -- (352,4);
+\draw[ink,very thick] (7,1) -| (77,2) -| (132,4) -- (352,4);
+\draw[sea,very thick,dashed] (7,1) -| (77,2) -| (105,3) -- (352,3);
+\node[below,font=\scriptsize\sffamily] at (180,-.60){Seconds since Locust started};
+\foreach \x/\shade/\pattern/\labeltext in {
+  39/ink/solid/API pods,130/sea/dashed/Web pods,221/muted/dash dot/Application nodes}{
+  \draw[\shade,\pattern,very thick] (\x,-1.72)--(\x+19,-1.72);
+  \node[anchor=west] at (\x+22,-1.72){\labeltext};
+}
+\end{tikzpicture}\par
+\small Figure 3. Kubernetes samples from the elastic run. The node count excludes the node running only system pods.
+\end{center}
+
+At about 105 seconds, three web pods were ready and two API pods were pending. The fourth application node was ready at about 119 seconds. All four API pods were ready by the sample at 132 seconds.
+
+\newpage
+\subhead{A fixed cluster and an elastic cluster under the same workload}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+% Both panels use the same time windows. Each has its own linear scale.
+\foreach \offset/\heading/\unit/\limit in
+  {0/Throughput/{requests per second}/1500,7.4/{95th percentile latency}/milliseconds/800}{
+  \begin{scope}[shift={(\offset,0)}]
+  \node[anchor=west,font=\bfseries\sffamily] at (-.2,3.4){\heading};
+  \node[anchor=west] at (-.2,2.95){\unit};
+  \foreach \fraction in {0,.5,1}{
+    \draw[muted!40] (0,2.45*\fraction) -- (5.15,2.45*\fraction);
+    \pgfmathtruncatemacro{\tickvalue}{\fraction*\limit}
+    \node[anchor=east,font=\scriptsize\sffamily] at (0,2.45*\fraction)
+      {\pgfmathprintnumber[1000 sep={,}]{\tickvalue}};
+  }
+  \ifnum\limit=1500
+    \def\measurements{.75/926.6/muted,1.75/1249.8/sea,3.45/883.1/muted,4.45/1362.4/sea}
+  \else
+    \def\measurements{.75/700/muted,1.75/100/sea,3.45/443.6/muted,4.45/38.4/sea}
+  \fi
+  \foreach \x/\value/\shade in \measurements{
+    \fill[\shade] (\x-.37,0) rectangle (\x+.37,2.45*\value/\limit);
+    \node[above,font=\scriptsize\sffamily,inner sep=2pt] at (\x,2.45*\value/\limit)
+      {\pgfmathprintnumber[1000 sep={,}]{\value}};
+  }
+  \node[below] at (1.25,0){Full run};
+  \node[below] at (3.95,0){After scale-out};
+  \end{scope}
+}
+\foreach \x/\shade/\mode in {4.5/muted/Fixed,6.7/sea/Elastic}{
+  \fill[\shade] (\x,-.94) rectangle (\x+.26,-.7);
+  \node[anchor=west] at (\x+.34,-.82){\mode};
+}
+\end{tikzpicture}\par
+\small Figure 4. Full six-minute runs and the post-scaling window (seconds 180--345). Latency for that window is the average of the sampled 95th percentiles.
+\end{center}
+
+Across the full run, scaling raised average throughput by 34.9\% and cut the 95th percentile from 700 to 100 milliseconds. After scale-out, the elastic cluster served 54.3\% more requests per second. Its busiest application node reached 98.2\% of sustained processor capacity, compared with 151.1\% on the fixed cluster.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+\textbf{Full run} & \textbf{Fixed} & \textbf{Elastic}\\
+\midrule
+Ready API pods / web pods at peak & 1 / 1 & 4 / 3\\
+Application nodes, start to finish & 2 to 2 & 3 to 4\\
+Requests / failures & 333,979 / 3 & 450,050 / 1\\
+Median latency (milliseconds) & 54 & 7\\
+99th percentile latency (milliseconds) & 1,200 & 240\\
+Peak sampled API memory (mebibytes) & 130 & 250\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The elastic run started with one more application node and enabled both autoscalers. The measured gains therefore reflect the combined configuration. The three failures in the fixed run came from public joins. The one failure in the elastic run came from a protected join request. All four returned HTTP 500. Locust reached the configured six-minute limit in both runs and exited with a failure status.
+
+\subhead{Where latency fell}
+\begin{center}
+\begin{tabularx}{\linewidth}{Xrr}
+\toprule
+\textbf{Selected requests, 95th percentile (ms)} & \textbf{Fixed} & \textbf{Elastic}\\
+\midrule
+Load the app page & 140 & 14\\
+Search for nearby events & 690 & 150\\
+Open event details & 1,100 & 190\\
+Join a public event & 870 & 95\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+{\small \textit{Load test sources.} Locust profile definitions in \path{load-tests/locustfile.py}. Run logs, request statistics and Kubernetes samples in \path{docs/presentation/data/}.\par}
+
+\newpage
+\section{Estimated monthly cost}
+The presentation models three production traffic levels in Stockholm at full list prices. Each daily active user makes 40 API requests per day and downloads 1.5 megabytes of media. Peak traffic is estimated at 4.5 times the daily average. These are planning assumptions for a 30-day month. The six-minute tests measure short-term capacity.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{Xrrr}
+\toprule
+\textbf{Daily active users} & \textbf{10,000} & \textbf{50,000} & \textbf{100,000}\\
+\midrule
+Monthly API requests (millions) & 12 & 60 & 120\\
+Estimated peak API requests per second & 21 & 104 & 208\\
+Modeled API pods & 1--2 & 2--4 & 3--7\\
+Average Kubernetes workers & 2.0 & 2.5 & 3.5\\
+\midrule
+\multicolumn{4}{l}{\textit{Estimated monthly cost in US dollars}}\\[2pt]
+Kubernetes control plane and workers & \$128 & \$142 & \$170\\
+Database primary, two replicas and disks & \$48 & \$66 & \$133\\
+Load balancer and web/API data transfer & \$41 & \$130 & \$241\\
+Media storage and outbound data transfer & \$54 & \$269 & \$539\\
+Network address translation, monitoring, logs and Cloud Run & \$16 & \$33 & \$80\\
+\midrule
+\textbf{Monthly total} & \textbf{\$287} & \textbf{\$640} & \textbf{\$1,163}\\
+Cost per 1,000 daily active users & \$28.65 & \$12.81 & \$11.63\\
+\bottomrule
+\end{tabularx}\par
+\end{center}
+
+The smallest scenario uses the tested database machine sizes. At 50,000 users, the model assumes a medium primary and two small readers. At 100,000, it assumes a two-processor standard primary and two medium readers. Its seven-pod API ceiling also exceeds the four-pod test limit. At that scale, storage and media delivery alone account for \$539 per month. Together with load balancing and web/API transfer, the two lines reach \$780, or 67\% of the total.
+
+\subhead{Conclusion}
+The tests point to different scaling decisions for different work. A single primary preserved the order of writes, while two readers shared almost all table scans. Once spatial compilation overhead and generator throttling were removed, increasing application capacity reduced the time by which 95\% of requests completed from 700 to 100 milliseconds at 500 users. For a longer deployment, outbound media traffic becomes the largest modeled cost.
+
+\end{document}

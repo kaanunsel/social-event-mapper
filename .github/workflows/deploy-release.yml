@@ -4,6 +4,11 @@ on:
   push:
     tags:
       - "v*"
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -22,9 +27,20 @@ jobs:
   deploy:
     name: Build, Migrate, and Rolling Deploy
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
+      - name: Validate image tag
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[[:alnum:]_.-]{0,127}$ ]]; then
+            echo "Expected a release tag valid for a Docker image."
+            exit 1
+          fi
+
       - name: Checkout tag
         uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
@@ -38,14 +54,10 @@ jobs:
       - name: Configure Docker for Artifact Registry
         run: gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
 
-      - name: Determine image tag
-        id: meta
-        run: echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
-
       - name: Build and push API image
         run: |
           docker buildx build --platform linux/amd64 \
-            -t "${{ env.REGISTRY }}/api:${{ steps.meta.outputs.tag }}" \
+            -t "${{ env.REGISTRY }}/api:${RELEASE_TAG}" \
             -t "${{ env.REGISTRY }}/api:latest" \
             --push backend/
 
@@ -55,14 +67,14 @@ jobs:
           docker buildx build --platform linux/amd64 \
             -f deploy/web.Dockerfile \
             --build-arg "VITE_GOOGLE_MAPS_WEB_API_KEY=${MAPS_KEY}" \
-            -t "${{ env.REGISTRY }}/web:${{ steps.meta.outputs.tag }}" \
+            -t "${{ env.REGISTRY }}/web:${RELEASE_TAG}" \
             -t "${{ env.REGISTRY }}/web:latest" \
             --push .
 
       - name: Build and push Test Controller image
         run: |
           docker buildx build --platform linux/amd64 \
-            -t "${{ env.REGISTRY }}/test-control:${{ steps.meta.outputs.tag }}" \
+            -t "${{ env.REGISTRY }}/test-control:${RELEASE_TAG}" \
             -t "${{ env.REGISTRY }}/test-control:latest" \
             --push tools/test-control/
 
@@ -75,7 +87,7 @@ jobs:
       - name: Run DB migrations before backend rollout
         run: |
           kubectl -n sem delete job sem-db-migrate --ignore-not-found
-          sed "s|${{ env.REGISTRY }}/api:latest|${{ env.REGISTRY }}/api:${{ steps.meta.outputs.tag }}|g" deploy/kubernetes/migrate-job.yaml | kubectl apply -f -
+          sed "s|${{ env.REGISTRY }}/api:latest|${{ env.REGISTRY }}/api:${RELEASE_TAG}|g" deploy/kubernetes/migrate-job.yaml | kubectl apply -f -
           if ! kubectl -n sem wait --for=condition=complete job/sem-db-migrate --timeout=180s; then
             echo "Migration job failed! Aborting deployment."
             kubectl -n sem logs job/sem-db-migrate --tail=100 || true
@@ -84,9 +96,9 @@ jobs:
 
       - name: Rolling update GKE deployments
         run: |
-          kubectl -n sem set image deployment/sem-api api="${{ env.REGISTRY }}/api:${{ steps.meta.outputs.tag }}"
-          kubectl -n sem set image deployment/sem-web web="${{ env.REGISTRY }}/web:${{ steps.meta.outputs.tag }}"
-          kubectl -n sem set image deployment/sem-test-controller test-controller="${{ env.REGISTRY }}/test-control:${{ steps.meta.outputs.tag }}"
+          kubectl -n sem set image deployment/sem-api api="${{ env.REGISTRY }}/api:${RELEASE_TAG}"
+          kubectl -n sem set image deployment/sem-web web="${{ env.REGISTRY }}/web:${RELEASE_TAG}"
+          kubectl -n sem set image deployment/sem-test-controller test-controller="${{ env.REGISTRY }}/test-control:${RELEASE_TAG}"
           kubectl -n sem rollout status deployment/sem-api --timeout=300s
           kubectl -n sem rollout status deployment/sem-web --timeout=300s
           kubectl -n sem rollout status deployment/sem-test-controller --timeout=300s
@@ -102,5 +114,5 @@ jobs:
         run: |
           gcloud run services update sem-worker \
             --region="${{ env.REGION }}" \
-            --image="${{ env.REGISTRY }}/api:${{ steps.meta.outputs.tag }}" \
+            --image="${{ env.REGISTRY }}/api:${RELEASE_TAG}" \
             --quiet

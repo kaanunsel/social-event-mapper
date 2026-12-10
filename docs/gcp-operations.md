@@ -55,14 +55,10 @@ sudo -u postgres psql -c "SELECT pg_is_in_recovery();"
 
 ## Release & Rolling Deploy via GitHub Actions
 
-Pushing to `main` does **not** deploy to GCP. Deployments are triggered only when you create a tag (`v*`) or publish a GitHub Release (`.github/workflows/deploy-release.yml`).
+Pushing to `main` leaves the deployed version in place. The [Tag and Release](../.github/workflows/tag-and-release.yml) workflow tags a commit from `main`, publishes its GitHub Release with generated notes, and runs the GCP deployment. A direct `v*` tag push also triggers [Deploy Release to GCP](../.github/workflows/deploy-release.yml).
 
 ### How to deploy a new release
-```bash
-git tag v1.0.1
-git push origin v1.0.1
-```
-(Or create a Release in GitHub UI with tag `v1.0.1`.)
+In GitHub, open **Actions → Tag and Release → Run workflow**, select `main`, and enter a new version tag such as `v1.1.1`. To run it from the GitHub CLI, use `gh workflow run tag-and-release.yml --ref main -f tag=v1.1.1`.
 
 The workflow:
 1. Authenticates to GCP via Workload Identity Federation (`sem-github-deployer`).

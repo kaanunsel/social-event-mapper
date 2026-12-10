@@ -13,7 +13,7 @@
 \definecolor{muted}{HTML}{758594}
 \newcommand{\subhead}[1]{\par\medskip\textbf{#1}\par\nobreak}
 \begin{document}
-{\small\sffamily\bfseries CMPE 48A Term Project\hfill Version 2\par}
+{\small\sffamily\bfseries CMPE 48A Term Project\par}
 {\fontsize{20}{23}\selectfont\bfseries\raggedright
 \ifPDFTeX\pdfliteral direct{0.32 w 2 Tr}\fi
 Scaling a read-heavy spatial application\\on Google Cloud%
@@ -106,9 +106,27 @@ The two replicas split 88.68\% of commits and 97.23\% of scans almost equally. B
 Replication is asynchronous. A map result can lag behind a join confirmation, but capacity checks always see the primary. If a reader fails, the API can use the other reader or the primary. Primary failover is manual, and a zone outage affects all three machines.
 
 \subhead{Two levels of application scaling}
-Roughly half of the test requests fetched web pages or assets. Scaling only the API would leave one web pod serving that traffic. Each service therefore has its own Horizontal Pod Autoscaler (HPA). Its target is 70\% of the processor capacity requested by its pods, leaving room for demand to rise while new pods start. The tested limits were one to four API pods and one to three web pods. At four API pods, the connection limit of 25 per pod still bounds the application's connections to each database machine at 100, below its limit of 150.
+Web pages and assets made up nearly half the test traffic, so the API and web services each have a Horizontal Pod Autoscaler (HPA).
 
-The cluster autoscaler adds worker machines when existing nodes lack space for the requested pods. This matters on small nodes, where Kubernetes services reserve part of the available processor capacity. During testing one node ran only system pods. The application-node counts on the next page exclude that node.
+{\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,
+box/.style={draw=#1,rounded corners=2pt,fill=#1!4,align=center,minimum height=.76cm,text width=3.45cm,inner sep=2pt},
+flow/.style={-{Stealth[length=2mm]},thick}]
+\node[box=ink] (load) at (0,0) {API or web CPU\\above target};
+\node[box=ink] (hpa) at (5,0) {Separate HPAs\\70\% of requested CPU};
+\node[box=ink] (pods) at (10,0) {API pods 1--4\\Web pods 1--3};
+\node[box=sea] (pending) at (10,-1.14) {Pods wait if no node\\has room};
+\node[box=sea] (autoscaler) at (5,-1.14) {Cluster autoscaler};
+\node[box=sea] (worker) at (0,-1.14) {Adds a worker node};
+\draw[flow,ink] (load)--(hpa);
+\draw[flow,ink] (hpa)--(pods);
+\draw[flow,sea] (pods)--(pending);
+\draw[flow,sea] (pending)--(autoscaler);
+\draw[flow,sea] (autoscaler)--(worker);
+\end{tikzpicture}\par
+\small Figure 3. Pod autoscalers respond to CPU load. The cluster autoscaler adds space for pods that cannot be scheduled.\par}
+
+On small nodes, system pods can leave too little CPU for new application pods. Figure~4 excludes the node used only for system pods. At four API pods, the limit of 25 connections per pod caps the application at 100 connections to each database machine, below its limit of 150.
 
 \newpage
 \section{Load tests and results}
@@ -161,7 +179,7 @@ Both profiles searched within 15 km of one of eight locations in Istanbul. Signe
   \node[anchor=west] at (\x+22,-1.72){\labeltext};
 }
 \end{tikzpicture}\par
-\small Figure 3. Kubernetes samples from the elastic run. The node count excludes the node running only system pods.
+\small Figure 4. Kubernetes samples from the elastic run. The node count excludes the node running only system pods.
 \end{center}
 
 At about 105 seconds, three web pods were ready and two API pods were pending. The fourth application node was ready at about 119 seconds. All four API pods were ready by the sample at 132 seconds.
@@ -201,7 +219,7 @@ At about 105 seconds, three web pods were ready and two API pods were pending. T
   \node[anchor=west] at (\x+.34,-.82){\mode};
 }
 \end{tikzpicture}\par
-\small Figure 4. Full six-minute runs and the post-scaling window (seconds 180--345). Latency for that window is the average of the sampled 95th percentiles.
+\small Figure 5. Full six-minute runs and the post-scaling window (seconds 180--345). Latency for that window is the average of the sampled 95th percentiles.
 \end{center}
 
 Across the full run, scaling raised average throughput by 34.9\% and cut the 95th percentile from 700 to 100 milliseconds. After scale-out, the elastic cluster served 54.3\% more requests per second. Its busiest application node reached 98.2\% of sustained processor capacity, compared with 151.1\% on the fixed cluster.
